@@ -17,8 +17,9 @@ Cette version s'écarte de l'original sur trois points : moteurs en boucle ferm�
 fab-diy/
 ├── bom/
 │   ├── commandes/           Listes de commande par fournisseur (générées)
+│   ├── variantes/demi-fab/  BOM et listes de commande de la demi-Fab (générées)
 │   ├── fab-diy-bom.csv      Liste d'achat chiffrée : 191 lignes d'origine + ajouts et port, fournisseur, lien, prix TTC
-│   └── chiffrage/           Recherche de prix par lots A à K, appliqués dans l'ordre (détail dans docs/budget.md)
+│   └── chiffrage/           Recherche de prix par lots A à K, appliqués dans l'ordre (détail dans docs/budget.md) ; variantes/ : demi-Fab
 ├── cad/
 │   ├── source/              STEP officiels (Git LFS, ~280 Mo, non versionnés)
 │   ├── pcb-fins-de-course/  Carte des fins de course : Gerber, perçage, aperçu
@@ -33,6 +34,7 @@ fab-diy/
 ├── docs/
 │   ├── notes-de-montage.md  Ce qui diffère du guide de montage officiel pour cette machine, gabarits à faire
 │   ├── plan-d-action.md     Par où commencer : vérifications, devis, commandes, dans l'ordre
+│   ├── demi-fab.md          Variante pour petit garage : la moitié avant (1,8 × 1,6 m), agrandissable plus tard
 │   ├── budget.md            Synthèse du chiffrage France (~7 210 € TTC), fournisseurs alternatifs, variantes, points à régler
 │   ├── verifications.md     Mesures dans le STEP : rainures, cornières, crémaillère, axe Y en tronçons, comptages
 │   ├── profiles-coupe.md    Fiche de coupe et de taraudage des profilés, à joindre au devis
@@ -68,6 +70,7 @@ mkdir -p cad/source && cd cad/source && for f in "FAB V1.0.stp" "FAB-CU V1.0.stp
 uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -r requirements.txt
 
 # 3. Liste d'achat, puis chiffrage (les prix viennent de bom/chiffrage/*.csv)
+#    (produit aussi les variantes de bom/chiffrage/variantes/ dans bom/variantes/)
 python3 scripts/flatten_bom.py && python3 scripts/price_bom.py && python3 scripts/make_orders.py
 
 # 4. Pièces acier (~1 min et ~2 Go de RAM pour le STEP principal)
@@ -85,6 +88,8 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 ## Feuille de route
 
 **Par où commencer : [`docs/plan-d-action.md`](docs/plan-d-action.md).**
+
+**Peu de place ?** La [demi-Fab](docs/demi-fab.md) est la moitié avant de la machine : 1,8 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 730 € TTC, et elle s'agrandit plus tard en Fab complète (≈ 1 650 €).
 
 - [x] Récupérer les fichiers officiels (nomenclatures, STEP, schémas, notice)
 - [x] Liste d'achat aplatie avec catégories
