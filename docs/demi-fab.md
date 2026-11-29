@@ -1,6 +1,6 @@
 # Demi-Fab : la moitié avant, agrandissable plus tard
 
-> **Version retenue : la [demi-Fab inclinée](demi-fab-inclinee.md)**, c'est-à-dire cette demi-Fab avec des pieds de 340 mm, posée à 70° sur un berceau à roulettes. Cette page reste la base : la version inclinée en reprend tout, sauf ce que sa page indique.
+> **Version retenue : la [demi-Fab inclinée](demi-fab-inclinee.md)**, c'est-à-dire la table de cette demi-Fab, sans pieds, posée à 70° sur un berceau à roulettes. Cette page reste la base : la version inclinée en reprend tout, sauf ce que sa page indique.
 
 Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié avant de la machine. Le jour où la place le permet, on ajoute la moitié arrière sans rien démonter.
 

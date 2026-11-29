@@ -10,20 +10,19 @@ Pour le régénérer : `python3 scripts/make_laser_quote.py`.
 **Le dossier correspond à la version retenue, la [demi-Fab inclinée](demi-fab-inclinee.md) :**
 
 - il contient les 8 goussets de 3 mm du berceau (`cad/steel/berceau/dxf/`) ;
-- il ne contient pas les plaques de pied : les pieds sont vissés sur le berceau ;
-- il garde les 14 goussets de la machine, y compris les 6 qui ne serviront qu'à l'agrandissement : les faire découper seuls plus tard coûterait plus cher.
+- il ne contient ni les goussets de pied de la machine ni les plaques de pied : la table n'a pas de pieds, c'est le berceau qui la tient.
 
-Pour une machine à plat, retirer les goussets du berceau et ajouter les 6 plaques de pied (`cad/steel/fab/dxf/Foot_Plate_3060_M6_v2_t10mm_x6.dxf`, trou central à tarauder M12).
+Pour une machine à plat, retirer les goussets du berceau et ajouter les 14 goussets de pied (`cad/steel/fab/dxf/Triangulation_v6_t8mm_x14.dxf`) et les 6 plaques de pied (`cad/steel/fab/dxf/Foot_Plate_3060_M6_v2_t10mm_x6.dxf`, trou central à tarauder M12).
 
 ## Contenu
 
 | Épaisseur | Références | Pièces |
 |---|---:|---:|
 | 10 mm | 1 | 2 |
-| 8 mm | 10 | 28 |
+| 8 mm | 9 | 14 |
 | 3 mm | 4 | 14 |
 | 1,5 mm | 2 | 2 |
-| **Total** | **17** | **46** |
+| **Total** | **16** | **32** |
 
 Acier S235 partout (la nuance n'est pas indiquée par Mekanika : voir [pieces-acier.md](pieces-acier.md)).
 
@@ -43,7 +42,7 @@ Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : 
 >
 > Je souhaite un devis pour la découpe laser d'un lot de pièces en acier S235, pour une machine CNC que je construis à titre personnel.
 >
-> Le lot comprend 46 pièces en 17 références : 2 pièces en 10 mm, 28 en 8 mm, 14 en 3 mm et 2 en 1,5 mm. Les fichiers sont joints, rangés par épaisseur, avec la liste des quantités (liste-decoupe.csv).
+> Le lot comprend 32 pièces en 16 références : 2 pièces en 10 mm, 14 en 8 mm, 14 en 3 mm et 2 en 1,5 mm. Les fichiers sont joints, rangés par épaisseur, avec la liste des quantités (liste-decoupe.csv).
 >
 > - Les plaques sont fournies en DXF à l'échelle 1, en millimètres.
 > - Trois références sont des tôles pliées, fournies en STEP 3D : un support en 3 mm à 1 pli (4 pièces) et les 2 tôles d'un boîtier en 1,5 mm. Merci de me dire si vous faites le pliage, et le développé à partir du STEP.

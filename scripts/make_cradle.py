@@ -1,10 +1,11 @@
 """Demi-Fab inclinée : géométrie du berceau, goussets à découper, plan de côté.
 
-La demi-Fab est montée telle quelle, avec des pieds raccourcis (340 mm au lieu
-de 600) : table, pieds, cadre bas et goussets forment une caisse rigide. Cette
-caisse est posée inclinée sur un berceau à roulettes : deux cadres latéraux en
-triangle (poutre inclinée, poteau arrière, poutre au sol), reliés par des
-longerons, et assemblés par des goussets en acier de 3 mm découpés au laser.
+La table de la demi-Fab (longerons 30×120 et traverses) est posée sur le berceau
+par 6 cales de 120 mm, sans pieds, cadre bas ni goussets : c'est le berceau qui
+la tient. Il se compose de deux cadres latéraux en triangle (poutre inclinée,
+poteau arrière, poutre au sol, assemblés par des goussets en acier de 3 mm), d'un
+cadre arrière (les deux poutres inclinées et deux longerons 60×60 sous les
+longerons de la table) et de longerons au sol, sur 4 roulettes.
 
 Repères :
 - machine : x dans le sens de la pente (x = 0 en bas, côté moteur X), z
@@ -35,7 +36,8 @@ THETA = 70.0          # angle de la table par rapport à l'horizontale (degrés)
 LOW = 300.0           # point le plus bas de la machine au-dessus du sol (mm)
 CEILING = 2400.0      # hauteur sous plafond du garage
 CASTER = 100.0        # hauteur des roulettes (dessous de la poutre au sol)
-LEG = 340.0           # pieds raccourcis (600 dans la demi-Fab à plat)
+STUB = 120.0          # cales entre la table et le berceau (le berceau passe derrière les moteurs Y)
+MIN_GAP = 15.0        # jeu minimal exigé entre le berceau et les pièces mobiles
 BEAM = 60.0           # profilés du berceau : 60×60
 X_TOP = 1500.0        # bout haut de la poutre inclinée (pied haut : x 1425 à 1455)
 X_POST = 1360.0       # le poteau arrière soutient la poutre inclinée à cet endroit
@@ -46,8 +48,8 @@ MARGIN = 10.0         # matière autour des trous (le gousset haut reste sous le
 PLATE = 3.0           # épaisseur des goussets
 
 c, s = math.cos(math.radians(THETA)), math.sin(math.radians(THETA))
-Z_LEG_BOTTOM = 15.0 - LEG                 # bas des pieds (z = -325)
-Z_BEAM_TOP = Z_LEG_BOTTOM                 # la poutre inclinée porte le bas des pieds
+Z_STUB_BOTTOM = 15.0 - STUB              # bas des cales (z = -105)
+Z_BEAM_TOP = Z_STUB_BOTTOM                # le cadre arrière du berceau porte le bas des cales
 Z_BEAM_BOT = Z_BEAM_TOP - BEAM            # face arrière de la poutre inclinée
 
 # Silhouette de la machine en coupe : (nom, x0, x1, z0, z1, style). Cotes du STEP,
@@ -56,9 +58,8 @@ Z_BEAM_BOT = Z_BEAM_TOP - BEAM            # face arrière de la poutre inclinée
 MACHINE = [
     ("Table (longerons 30×120, traverses)", -65, 1505, 14, 135, "table"),
     ("Martyr", 110, 1330, 135, 171, "martyr"),
-    ("Pieds courts", -15, 15, Z_LEG_BOTTOM, 15, "caisse"),
-    ("Pieds courts", 1425, 1455, Z_LEG_BOTTOM, 15, "caisse"),
-    ("Cadre bas", 15, 1425, Z_LEG_BOTTOM, Z_LEG_BOTTOM + 60, "caisse"),
+    ("Cales", -15, 15, Z_STUB_BOTTOM, 15, "caisse"),
+    ("Cales", 1425, 1455, Z_STUB_BOTTOM, 15, "caisse"),
     ("Entraînement Y bas", -159, -22, -72, 100, "portique"),
     ("Moteur Y bas", -217.5, -83, -45, 45, "moteur"),
     ("Entraînement Y haut", 1462, 1599, -72, 100, "portique"),
@@ -73,7 +74,7 @@ MACHINE = [
 MASSES = [
     ("table, rails, crémaillères", 52, 720, 75),
     ("martyr", 41, 720, 153),
-    ("pieds, cadre bas, goussets", 24, 720, -220),
+    ("cales", 1.2, 720, -45),
     ("portique et moteurs", 66, 700, 210),
     ("câbles et chaînes", 5, 700, 300),
 ]
@@ -165,7 +166,9 @@ def centre_of_gravity(g: dict, carriage_x: float) -> tuple[float, float, float]:
     items.append((2 * KG_M_6060 * g["incline_len"] / 1000, (u_foot + top[0]) / 2, (FLOOR_TOP + top[1]) / 2))
     items.append((2 * KG_M_6060 * g["post_len"] / 1000, u_pf + BEAM / 2, (FLOOR_TOP + w_pt) / 2))
     items.append((2 * KG_M_6060 * g["floor_len"] / 1000, sum(g["floor"]) / 2, CASTER + BEAM / 2))
-    items.append((3 * 1.68 * 1.41 + 6, (u_foot + u_pf) / 2, 300))   # longerons, goussets, roulettes
+    items.append((3 * 1.68 * 1.41 + 6, (u_foot + u_pf) / 2, 300))   # longerons au sol, goussets, roulettes
+    for xl in (0.0, 1440.0):                                          # cadre arrière : longerons 60×60
+        items.append((KG_M_6060 * 1.41, *machine_to_room(xl, Z_BEAM_TOP - BEAM / 2, W0)))
     items.append((CONTROL_BOX, u_foot + 290, FLOOR_TOP + 75))
     m = sum(i[0] for i in items)
     return m, sum(i[0] * i[1] for i in items) / m, sum(i[0] * i[2] for i in items) / m
@@ -187,6 +190,59 @@ def report(g: dict) -> dict:
         r[label] = (m, ucg, wcg, front, rear,
                     math.degrees(math.atan2(front, wcg)), math.degrees(math.atan2(rear, wcg)))
     return r
+
+
+def cradle_shapes(g: dict, plates: dict) -> list[tuple[str, list[tuple[float, float]]]]:
+    """Pièces du berceau, en coupe dans le plan d'un cadre latéral (repère garage)."""
+    m2r = lambda pts: [machine_to_room(x, z, W0) for x, z in pts]
+    u_pf, w_pt = g["post"]
+    f0, f1 = g["floor"]
+    ub = g["foot"][0] + 100
+    return [
+        ("poutre inclinée", m2r(rect(g["x_bot"], X_TOP, Z_BEAM_BOT, Z_BEAM_TOP))),
+        ("longeron arrière bas", m2r(rect(-BEAM / 2, BEAM / 2, Z_BEAM_BOT, Z_BEAM_TOP))),
+        ("longeron arrière haut", m2r(rect(1440 - BEAM / 2, 1440 + BEAM / 2, Z_BEAM_BOT, Z_BEAM_TOP))),
+        ("poteau arrière", rect(u_pf, u_pf + BEAM, FLOOR_TOP, w_pt)),
+        ("poutre au sol", rect(f0, f1, CASTER, FLOOR_TOP)),
+        ("gousset bas", outline(plates["bas"])),
+        ("gousset haut", outline(plates["haut"])),
+        ("boîtier de commande", rect(ub, ub + 380, FLOOR_TOP, FLOOR_TOP + 150)),
+    ]
+
+
+def _separated(a, b) -> bool:
+    for poly in (a, b):
+        for i in range(len(poly)):
+            (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % len(poly)]
+            nx, ny = y2 - y1, x1 - x2
+            pa = [nx * x + ny * y for x, y in a]
+            pb = [nx * x + ny * y for x, y in b]
+            if max(pa) < min(pb) or max(pb) < min(pa):
+                return True
+    return False
+
+
+def _seg_dist(p, a, b) -> float:
+    ax_, ay = a
+    dx, dy = b[0] - ax_, b[1] - ay
+    t = max(0.0, min(1.0, ((p[0] - ax_) * dx + (p[1] - ay) * dy) / (dx * dx + dy * dy or 1)))
+    return math.hypot(p[0] - ax_ - t * dx, p[1] - ay - t * dy)
+
+
+def distance(a, b) -> float:
+    """Distance entre deux polygones convexes (0 s'ils se touchent)."""
+    if not _separated(a, b):
+        return 0.0
+    return min(min(_seg_dist(p, q[i], q[(i + 1) % len(q)]) for i in range(len(q)) for p in r)
+               for r, q in ((a, b), (b, a)))
+
+
+def clearances(g: dict, plates: dict) -> list[tuple[float, str, str]]:
+    """Jeux entre le berceau et les pièces mobiles de la machine (dans le plan d'un cadre latéral)."""
+    moving = [(n, [machine_to_room(x, z, W0) for x, z in rect(x0, x1, z0, z1)])
+              for n, x0, x1, z0, z1, style in MACHINE if style not in ("table", "martyr", "caisse")]
+    out = [(distance(a, b), na, nb) for na, a in cradle_shapes(g, plates) for nb, b in moving]
+    return sorted(out)
 
 
 def write_dxf(name: str, holes: list[tuple[float, float]]) -> tuple[float, float]:
@@ -249,10 +305,10 @@ def draw(g: dict, r: dict, plates: dict) -> None:
     ub = g["foot"][0] + 100
     ax.add_patch(Polygon(rect(ub, ub + 380, FLOOR_TOP, FLOOR_TOP + 150), closed=True, fc="#999", ec="#555", zorder=2))
     ax.text(ub + 190, FLOOR_TOP + 75, "boîtier", ha="center", va="center", fontsize=8, color="white", zorder=6)
-    # Le creux de la caisse : le dessous de la table, entre les pieds
-    hu, hw = machine_to_room(880, (Z_LEG_BOTTOM + 60 + 14) / 2, W0)
-    ax.text(hu, hw, "vide : le dessous de la table", ha="center", va="center", rotation=THETA,
-            fontsize=8.5, color="#2f5f8f", style="italic", zorder=6)
+    # Cadre arrière : longerons 60×60 sous les longerons de la table (vus en bout)
+    for xl in (0.0, 1440.0):
+        sq = [machine_to_room(x, z, W0) for x, z in rect(xl - BEAM / 2, xl + BEAM / 2, Z_BEAM_BOT, Z_BEAM_TOP)]
+        ax.add_patch(Polygon(sq, closed=True, fc="#2e8b57", ec="#1e5e3a", lw=1, zorder=4))
     # Centre de gravité
     m, ucg, wcg = r["bas"][:3]
     ax.plot([ucg], [wcg], marker="o", ms=9, mfc="white", mec="black", mew=1.5, zorder=7)
@@ -284,7 +340,7 @@ def draw(g: dict, r: dict, plates: dict) -> None:
     ax.axis("off")
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(fc=colors["table"], label="demi-Fab (table)"),
-                       Patch(fc=colors["caisse"], label="pieds raccourcis et cadre bas"),
+                       Patch(fc=colors["caisse"], label=f"cales de {STUB:.0f} mm"),
                        Patch(fc="#2e8b57", label="berceau (profilés 60×60)"),
                        Patch(fc="#f1c40f", label="goussets acier 3 mm"),
                        Patch(fc=colors["moteur"], label="moteurs")],
@@ -318,13 +374,18 @@ def draw_details(g: dict, plates: dict) -> None:
     for role, u, w in longerons(g):
         ax.add_patch(Rectangle((y_frames[0] + 30, u - 15), 1410, 30,
                                fc="#5b7fa6" if role == "sous le boîtier" else "#8fb0cf", ec="#2f5f8f", zorder=2))
+    for xl, lab in ((0.0, "cadre arrière : longeron bas (sous la table)"), (1440.0, "cadre arrière : longeron haut")):
+        ul = machine_to_room(xl, Z_BEAM_TOP - BEAM / 2, W0)[0]
+        ax.add_patch(Rectangle((y_frames[0] + 30, ul - 30), 1410, 60, fc="none", ec="#1e5e3a", ls="--", lw=1.2, zorder=6))
+        ax.text(-950, ul, lab, ha="center", va="center", fontsize=8, color="#1e5e3a", zorder=7,
+                bbox=dict(fc="white", ec="none", alpha=0.85))
     centre = g["foot"][0] + 290
     ax.add_patch(Rectangle((y_frames[0] + 120, centre - 190), 450, 380, fc="#999", ec="#555", alpha=0.85, zorder=3))
     ax.text(y_frames[0] + 345, centre, "boîtier de\ncommande", ha="center", va="center", fontsize=9, color="white", zorder=5)
     u_pf = g["post"][0]
     for yc in y_frames:
         ax.add_patch(Rectangle((yc - 30, u_pf), 60, 60, fc="#1e5e3a", zorder=5))
-    ax.text(-630, u_pf + 30, "poteaux arrière, reliés par un longeron à mi-hauteur", ha="center", va="center",
+    ax.text(-330, u_pf + 30, "poteaux, reliés à mi-hauteur", ha="center", va="center",
             fontsize=8.5, zorder=6, bbox=dict(fc="white", ec="none", alpha=0.85))
     ax.text(-630, f0 + 40, "côté machine : roulettes avec patin de calage", ha="center", va="center", fontsize=8.5,
             zorder=6, bbox=dict(fc="white", ec="none", alpha=0.85))
@@ -369,7 +430,9 @@ def main() -> None:
         ("Poutre inclinée", "60×60", round(g["incline_len"]), 2, "coupe d'équerre aux deux bouts"),
         ("Poteau arrière", "60×60", round(g["post_len"]), 2, "coupe d'équerre"),
         ("Poutre au sol", "60×60", round(g["floor_len"]), 2, "coupe d'équerre"),
+        ("Longeron du cadre arrière (sous les longerons de la table)", "60×60", 1410, 2, "comme les traverses de la machine"),
         ("Longeron du berceau (2 sous le boîtier, 1 entre les poteaux)", "30×60", 1410, 3, "comme les traverses de la machine"),
+        ("Cale entre la table et le berceau", "30×60", round(STUB), 6, "4 aux coins, 2 au milieu des longerons"),
     ]
     with open(OUT / "decoupe-profiles.csv", "w", newline="") as fh:
         w = csv.writer(fh)
@@ -382,6 +445,10 @@ def main() -> None:
         for k, (a, b) in sizes.items():
             w.writerow([f"Berceau gousset {k}", 4, "flat", f"{PLATE:.1f}", f"{a:.1f} x {b:.1f}", "Berceau",
                         f"dxf/Berceau_gousset_{k}_t3mm_x4.dxf"])
+    gaps = clearances(g, plates)
+    for d, a, b in gaps[:4]:
+        print(f"  jeu {a} / {b} : {d:.0f} mm")
+    assert gaps[0][0] >= MIN_GAP, f"jeu insuffisant : {gaps[0]}"
     print(f"Angle {THETA:.0f}° ; point le plus bas à {LOW:.0f} mm ; haut de la machine à {r['top']:.0f} mm "
           f"({CEILING - r['top']:.0f} mm sous le plafond)")
     print(f"Profondeur hors tout {r['depth']:.0f} mm ; zone utile de {r['work_low']:.0f} à {r['work_high']:.0f} mm de haut")

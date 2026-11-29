@@ -35,7 +35,7 @@ fab-diy/
 ├── docs/
 │   ├── notes-de-montage.md  Ce qui diffère du guide de montage officiel pour cette machine, gabarits à faire
 │   ├── plan-d-action.md     Par où commencer : vérifications, devis, commandes, dans l'ordre
-│   ├── demi-fab-inclinee.md Version retenue : la demi-Fab inclinée à 70° sur un berceau à roulettes
+│   ├── demi-fab-inclinee.md Version retenue : la table de la demi-Fab, sans pieds, à 70° sur un berceau à roulettes
 │   ├── demi-fab.md          Variante pour petit garage : la moitié avant (1,9 × 1,6 m), agrandissable plus tard
 │   ├── budget.md            Synthèse du chiffrage France (~7 210 € TTC), fournisseurs alternatifs, variantes, points à régler
 │   ├── verifications.md     Mesures dans le STEP : rainures, cornières, crémaillère, axe Y en tronçons, comptages
@@ -93,12 +93,12 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 
 **Par où commencer : [`docs/plan-d-action.md`](docs/plan-d-action.md).**
 
-**Version retenue : la [demi-Fab inclinée](docs/demi-fab-inclinee.md)** : la moitié avant de la machine, posée à 70° sur un berceau à roulettes contre un mur. 1,49 m depuis le mur × 1,6 m, 2,13 m de haut, 1330 × 1170 mm de zone de travail, ≈ 6 420 € TTC. Elle s'agrandit plus tard le long du mur. Ses listes de commande sont dans `bom/variantes/demi-fab-inclinee/commandes/`.
+**Version retenue : la [demi-Fab inclinée](docs/demi-fab-inclinee.md)** : la moitié avant de la machine, posée sans pieds, à 70°, sur un berceau à roulettes contre un mur. 1,31 m depuis le mur × 1,6 m, 2,13 m de haut, 1330 × 1170 mm de zone de travail, ≈ 6 200 € TTC. Elle s'agrandit plus tard le long du mur. Ses listes de commande sont dans `bom/variantes/demi-fab-inclinee/commandes/`.
 
 - [x] Récupérer les fichiers officiels (nomenclatures, STEP, schémas, notice)
 - [x] Liste d'achat aplatie avec catégories
 - [x] DXF des plaques acier + STEP des tôles pliées
-- [x] Chiffrer la liste d'achat pour la France : ~7 210 € TTC pour la Fab complète, ≈ 5 730 € pour la demi-Fab, ≈ 6 420 € pour la demi-Fab inclinée, voir `docs/budget.md`
+- [x] Chiffrer la liste d'achat pour la France : ~7 210 € TTC pour la Fab complète, ≈ 5 730 € pour la demi-Fab, ≈ 6 200 € pour la demi-Fab inclinée, voir `docs/budget.md`
 - [x] Goussets : 14, positions relevées dans le STEP (`docs/verifications.md`)
 - [x] Profilés 30×60 de 1410 mm : 11, confirmé par le guide de montage officiel (`docs/verifications.md`, section 9)
 - [x] Fixation des boîtiers : posés à plat sur les deux traverses basses avant, comme dans le guide officiel pour ce châssis. Pattes facultatives, voir `docs/pieces-acier.md`

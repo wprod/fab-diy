@@ -2,11 +2,11 @@
 
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
 
-**Version retenue : la [demi-Fab inclinée](demi-fab-inclinee.md)** : la moitié avant de la machine, posée à 70° sur un berceau à roulettes contre un mur (1,49 m depuis le mur × 1,6 m, 2,13 m de haut, ≈ 6 420 € TTC). Ce plan est écrit pour elle :
+**Version retenue : la [demi-Fab inclinée](demi-fab-inclinee.md)** : la moitié avant de la machine, posée sans pieds, à 70°, sur un berceau à roulettes contre un mur (1,31 m depuis le mur × 1,6 m, 2,13 m de haut, ≈ 6 200 € TTC). Ce plan est écrit pour elle :
 
 - **listes de commande :** [`bom/variantes/demi-fab-inclinee/commandes/`](../bom/variantes/demi-fab-inclinee/commandes/README.md). Les autres listes (`bom/commandes/` pour la Fab complète, `bom/variantes/demi-fab/` pour la demi-Fab à plat) ne sont pas à utiliser ;
 - **fiche de coupe des profilés :** celle de [demi-fab-inclinee.md](demi-fab-inclinee.md), berceau compris ;
-- **dossier de découpe laser :** `cad/steel/devis/`, déjà à jour pour la version inclinée (goussets du berceau ajoutés, plaques de pied retirées).
+- **dossier de découpe laser :** `cad/steel/devis/`, déjà à jour pour la version inclinée (goussets du berceau ajoutés ; goussets de pied et plaques de pied retirés).
 
 ## Étape 1 : lever les derniers doutes (gratuit, une soirée)
 
@@ -27,7 +27,7 @@ Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qu
 | Moteur X à frein, chez StepperOnline : existence, prix, puissance du frein | critères dans [demi-fab-inclinee.md](demi-fab-inclinee.md), « Ce qui reste à vérifier » |
 | 4 roulettes à patin de calage, 100 kg chacune | idem |
 
-Environ 2 300 € du budget sont encore des estimations, dont l'acier découpé (≈ 600 €) : ces devis décident si le budget tient. Le port DamenCNC ne se demandera qu'à l'agrandissement.
+Environ 2 200 € du budget sont encore des estimations, dont l'acier découpé (≈ 500 €) : ces devis décident si le budget tient. Le port DamenCNC ne se demandera qu'à l'agrandissement.
 
 ## Étape 3 : les petites commandes qui débloquent la suite (environ 60 €)
 
@@ -49,10 +49,10 @@ La BOM s'arrête à la machine. Pour s'en servir, il faut aussi :
 
 | Commande | Montant | À préparer avant |
 |---|---:|---|
-| Profilés et accessoires, berceau compris, Dold (aluprofile-express.de) | ~1 600 € port compris | fiche de coupe de [demi-fab-inclinee.md](demi-fab-inclinee.md) : les 2 profilés 30×120 **taraudés aux deux bouts**, les pieds en **340 mm** |
+| Profilés et accessoires, berceau compris, Dold (aluprofile-express.de) | ~1 500 € port compris | fiche de coupe de [demi-fab-inclinee.md](demi-fab-inclinee.md) : les 2 profilés 30×120 **taraudés aux deux bouts**, les **6 cales de 120 mm** |
 | Rails, patins et paliers, Sorotec | ~890 € port compris | confirmation des rails aboutés ; les 4 rails Y d'un coup |
 | Crémaillères de 1 m et pièces mécaniques, Dold Mechatronik | ~750 € port compris | — |
-| Acier découpé, goussets du berceau compris | ~600 € estimés, port compris | devis retenu |
+| Acier découpé, goussets du berceau compris | ~500 € estimés, port compris | devis retenu |
 | Moteurs et drivers, StepperOnline | ~510 € | lien exact du kit NEMA 23 ; stock ; **le moteur X en version à frein** |
 | Contrôleur et licence, PlanetCNC | ~240 € | — |
 | Vis à billes X et Z et autres pièces, AliExpress (entrepôt UE) | ~127 € estimés pour 8 articles | celle de X en **1500 mm hors tout**, pas 1450 ([verifications.md](verifications.md), section 6) |
@@ -71,11 +71,11 @@ Le reste (visserie, électricité, câbles) représente une quinzaine de petites
 
 Suivre le guide officiel Mekanika (support.mekanika.io), avec [notes-de-montage.md](notes-de-montage.md), [demi-fab.md](demi-fab.md) et [demi-fab-inclinee.md](demi-fab-inclinee.md) à côté : ces pages listent tout ce qui diffère pour cette machine. En résumé :
 
-- **ordre de montage de la version inclinée :** le berceau d'abord, puis la caisse (table, pieds de 340 mm, cadre bas, goussets) montée à plat au sol et posée à deux sur le berceau, puis le portique pièce par pièce ([demi-fab-inclinee.md](demi-fab-inclinee.md), « Montage, dans l'ordre ») ;
-- **demi-Fab :** seulement la moitié avant du châssis (4 pieds, 8 goussets), supports de capteurs arrière au bout côté jonction des 30×120 ([demi-fab.md](demi-fab.md), section « Montage ») ;
-- **le châssis est l'ancienne version** : aux étapes 2, 9 et 12 du chapitre 1, le « support du boîtier de commande » n'est pas monté à 500 mm de haut, il devient une troisième traverse basse ([verifications.md](verifications.md), section 9) ;
+- **ordre de montage de la version inclinée :** le berceau d'abord, puis les 6 cales, puis la table (longerons 30×120 et traverses) posée à deux, **planéité vérifiée avant les rails**, puis le portique pièce par pièce ([demi-fab-inclinee.md](demi-fab-inclinee.md), « Montage, dans l'ordre ») ;
+- **pas de pieds, de cadre bas ni de goussets** : au chapitre 1 du guide, seules les étapes de la table (longerons 30×120, traverses, rails, crémaillères) s'appliquent ;
+- **demi-Fab :** seulement la moitié avant de la table, supports de capteurs arrière au bout côté jonction des 30×120 ([demi-fab.md](demi-fab.md), section « Montage ») ;
 - le boîtier de commande se pose sur les deux longerons du berceau, sous la machine ;
-- pour l'agrandissement plus tard : l'axe Y est en deux moitiés ([verifications.md](verifications.md), section 4), et les positions des 14 goussets sont relevées ([verifications.md](verifications.md), section 5) ;
+- pour l'agrandissement plus tard : l'axe Y est en deux moitiés ([verifications.md](verifications.md), section 4) ;
 - les gabarits se font soi-même : 2 barres de MDF de 18 mm longues de 322,5 mm, et le petit gabarit PMMA de `cad/gabarits/` ;
 - la partie 230 V est à faire relire avant la première mise sous tension ([plan-cablage.md](plan-cablage.md)).
 

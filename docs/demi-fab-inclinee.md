@@ -1,36 +1,48 @@
-# Demi-Fab inclinée : la demi-Fab sur un berceau à roulettes
+# Demi-Fab inclinée : la table de la demi-Fab sur un berceau à roulettes
 
-**C'est la version retenue.** La [demi-Fab](demi-fab.md) est montée telle quelle, avec des pieds raccourcis, puis posée inclinée à 70° sur un berceau à roulettes, contre un mur du garage.
+**C'est la version retenue.** La table de la [demi-Fab](demi-fab.md) est posée, sans pieds, sur un berceau à roulettes incliné à 70°, contre un mur du garage. C'est le berceau qui la tient.
 
 ![Demi-Fab inclinée, vue de côté](img/demi-fab-inclinee.png)
 
 | | Demi-Fab inclinée | Demi-Fab à plat |
 |---|---|---|
-| Au sol | **1,49 m depuis le mur** × 1,6 m le long du mur | ≈ 1,9 × 1,6 m, plus un passage sur au moins deux côtés |
-| Place à prévoir | ≈ 2,2 m depuis le mur (machine + 0,7 m pour se tenir devant) × 1,6 m | ≈ 2,5 × 2,2 m |
+| Au sol | **1,31 m depuis le mur** × 1,6 m le long du mur | ≈ 1,9 × 1,6 m, plus un passage sur au moins deux côtés |
+| Place à prévoir | ≈ 2,0 m depuis le mur (machine + 0,7 m pour se tenir devant) × 1,6 m | ≈ 2,5 × 2,2 m |
 | Hauteur | **2,13 m**, soit 27 cm sous ton plafond de 2,40 m | ≈ 1,25 m |
 | Zone de travail | 1330 × 1170 mm, de 0,74 m à 1,77 m de haut | la même, à plat, à ≈ 0,8 m du sol |
 | Accès | par l'avant seulement | tout autour |
-| Prix TTC estimé | **≈ 6 420 €** | ≈ 5 730 € |
+| Prix TTC estimé | **≈ 6 200 €** | ≈ 5 730 € |
 
 Les cotes viennent de `scripts/make_cradle.py`, à partir du modèle 3D et de la fiche des moteurs NEMA 34 (134,5 mm de long, codeur compris).
 
-## Le principe : rien de la demi-Fab ne se perd
+## Le principe : le berceau tient la table
 
-La demi-Fab à plat a 4 pieds de 600 mm, un cadre bas et 8 goussets. Ici, on garde tout, mais **avec des pieds de 340 mm** : table, pieds, cadre bas et goussets forment une caisse rigide de 1,5 × 1,5 m. C'est cette caisse qu'on pose inclinée sur le berceau.
+Sur la Fab à plat, la table repose sur 4 pieds de 600 mm. Les longerons bas, les traverses basses et les 8 goussets ne servent qu'à empêcher ces pieds de se déformer.
 
-Les seules pièces de la demi-Fab qui disparaissent : les pieds réglables, les plaques de pied et les consoles du chemin de câbles (≈ 43 €).
+Ici, il n'y a plus de pieds. **La table** (les 2 longerons 30×120, les 5 traverses, les rails et les crémaillères) **est posée sur le berceau par 6 cales de 120 mm** : 4 aux coins, 2 au milieu des longerons.
+
+- **120 mm est le minimum.** Les ensembles moteur Y du bas et du haut passent juste derrière la table. Avec 120 mm, le berceau reste à 33 mm d'eux ; le script vérifie ce jeu à chaque calcul.
+- **Pieds, longerons bas, traverses basses et goussets disparaissent** de la liste d'achat et du dossier de découpe laser.
+
+### Pourquoi le berceau suffit à tenir la table
+
+- **Le poids qui appuie la table vers l'arrière** (34 % du poids, à 70°) est porté par les longerons 30×120 sur leur grande hauteur, comme à plat. Ils portent donc 3 fois moins qu'à plat, et la crémaillère reste en face de son rail.
+- **Le poids qui tire la table vers le bas de la pente** (94 %) passe par les traverses de la table, puis par les cales jusqu'au berceau. Des cales de 120 mm plient beaucoup moins que des pieds de 600, ou même de 340 mm.
+- **Le berceau est rigide par construction** : deux triangles aux bouts, et un cadre arrière en 60×60 (les deux poutres inclinées et deux longerons sous la table), relié au sol par trois longerons.
+- **Les cales permettent de régler la table** : une fine cale de réglage sous une cale corrige un vrillage au montage.
+
+**À savoir :** c'est une conception propre à ce projet. Mekanika ne l'a ni dessinée ni essayée. La planéité de la table se vérifie au montage (voir plus bas), avant de poser les rails.
 
 ## Pourquoi 70°
 
 | Angle | Profondeur depuis le mur | Part du poids de la plaque qui l'appuie sur la table |
 |---|---:|---:|
-| 60° | ≈ 1,66 m | 50 % |
-| 65° | ≈ 1,58 m | 42 % |
-| **70°** | **≈ 1,49 m** | **34 %** |
-| 75° | ≈ 1,39 m | 26 % |
+| 60° | ≈ 1,57 m | 50 % |
+| 65° | ≈ 1,44 m | 42 % |
+| **70°** | **≈ 1,31 m** | **34 %** |
+| 75° | ≈ 1,19 m | 26 % |
 
-Plus la machine est droite, moins elle prend de place, mais moins la plaque tient seule et plus le haut de la zone de travail monte. À 70°, la plaque repose encore franchement sur la table et le haut de la zone de travail reste à 1,77 m. Sous 2,40 m de plafond, la hauteur ne limite pas : 2,13 m à 70°, guère plus à 75°.
+Plus la machine est droite, moins elle prend de place, mais moins la plaque tient seule et plus le haut de la zone de travail monte. À 70°, la plaque repose encore franchement sur la table et le haut de la zone de travail reste à 1,77 m. La hauteur ne limite pas : 2,13 m à 70°, 2,14 m à 75°.
 
 ## Ce qui change dans la liste d'achat
 
@@ -38,55 +50,59 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab-inclinee.csv`](../bom/chiffrag
 
 | Poste | Écart avec la demi-Fab à plat |
 |---|---:|
-| Berceau : 6 profilés 60×60 et 3 longerons 30×60 | + 423 € |
-| Cornières, écrous, vis du berceau | + 91 € |
+| Berceau : 6 profilés 60×60 (les deux cadres en triangle) | + 343 € |
+| Cadre arrière et longerons au sol, à la place des longerons et traverses basses | + 21 € |
+| Cales de 120 mm à la place des pieds de 600 mm | − 56 € |
+| Goussets : 8 pour le berceau à la place des 14 de la machine | − 87 € (estimé) |
+| Sans pieds réglables, plaques de pied ni consoles | − 43 € |
+| Cornières, écrous, vis du berceau | + 82 € |
 | 4 roulettes à patin de calage | + 100 € (estimé) |
 | Moteur X à frein, relais et câble du frein | + 68 € (estimé) |
-| 8 goussets acier 3 mm | + 36 € (estimé) |
 | Butée de plaque, ancrage au mur | + 20 € (estimé) |
 | Port des profilés : tranche jusqu'à 120 kg | + 20 € |
-| Pieds de 340 mm au lieu de 600 | − 22 € |
-| Sans pieds réglables, plaques de pied ni consoles | − 43 € |
-| **Total** | **+ 693 €** |
+| **Total** | **+ 468 €** |
+
+Pour remettre un jour la machine à plat, il faudrait racheter les pieds, le cadre bas et les goussets (environ 350 €).
 
 ## Le berceau
 
 ![Berceau vu de dessus et goussets](img/berceau-dessus-goussets.png)
 
-- **2 cadres en triangle**, un à chaque bout, sous les pieds de la caisse. Chacun : une poutre inclinée, un poteau arrière vertical et une poutre au sol, en 60×60.
+- **2 cadres en triangle**, un à chaque bout de la table. Chacun : une poutre inclinée, un poteau arrière vertical et une poutre au sol, en 60×60.
+- **Le cadre arrière** : les deux poutres inclinées et 2 longerons 60×60 de 1410 mm, juste derrière les longerons de la table. Les longerons se fixent aux poutres inclinées par 2 cornières de 60 à chaque bout.
 - **Les assemblages en biais** se font par des goussets en acier de 3 mm, un de chaque côté du profilé, vissés par 8 vis M6×12 dans des écrous coulissants. Le pied du poteau est tenu par 2 cornières de 60.
 - **3 longerons 30×60 de 1410 mm** relient les deux cadres : 2 au sol, qui portent le boîtier de commande comme les traverses de la demi-Fab à plat, et 1 entre les poteaux, à mi-hauteur.
+- **6 cales 30×60 de 120 mm**, chacune tenue par 2 cornières de 30 à chaque bout. **Toujours côté intérieur ou sur les côtés, jamais sur la face extérieure** des cales du bas et du haut : les pignons Y passent à 7 mm de cette face, comme le long des pieds de la Fab d'origine.
 - **4 roulettes à patin de calage**, sous les bouts des poutres au sol. Le patin se descend pour travailler : la machine ne doit jamais usiner sur ses roues.
-- **Les pieds de la caisse** se posent sur la face haute des poutres inclinées. Chacun est tenu par 2 cornières de 30, côte à côte sur sa face extérieure : côté intérieur, au bout côté jonction, la traverse basse 60×60 de la caisse repose déjà sur la poutre inclinée.
 
 Les DXF des goussets sont dans `cad/steel/berceau/dxf/` ; ils font partie du dossier de découpe laser.
 
 ## Fiche de coupe des profilés (version complète, à envoyer à Dold)
 
-Même consignes que pour la Fab : coupe en série et d'équerre, ébavurée ; taraudage M6 sur au moins 15 mm.
+Mêmes consignes que pour la Fab : coupe en série et d'équerre, ébavurée ; taraudage M6 sur au moins 15 mm.
 
 | Réf. | Section | Longueur | Qté | Taraudage en bout | Rôle |
 |---|---|---:|---:|---|---|
-| M00058 | 30×120 | 1530 mm | 2 | 4 × M6, **les deux bouts** | Longerons hauts de l'axe Y |
+| M00058 | 30×120 | 1530 mm | 2 | 4 × M6, **les deux bouts** | Longerons de la table (axe Y) |
 | M00061 | 60×60 | 1530 mm | 2 | 4 × M6, les deux bouts | Poutres du portique |
-| M00060 | 60×60 | 1410 mm | 4 | aucun | 3 traverses de table, 1 traverse basse |
-| M00059 | 30×60 | 1410 mm | **9** | aucun | 6 pour la machine (voir [demi-fab.md](demi-fab.md)), 3 longerons du berceau |
-| M00930 | 30×60 | **340 mm** | 4 | 2 × M6, les deux bouts | Pieds raccourcis |
+| M00060 | 60×60 | 1410 mm | **5** | aucun | 3 traverses de table, 2 longerons du cadre arrière |
+| M00059 | 30×60 | 1410 mm | **5** | aucun | 2 traverses de table, 3 longerons au sol |
+| — | 30×60 | **120 mm** | **6** | aucun | Cales |
 | M00055 | 30×30 | 240 mm | 2 | 1 × M6, les deux bouts | Supports de rail de l'axe Z |
-| Berceau | 60×60 | 1743 mm | 2 | aucun | Poutres inclinées |
-| Berceau | 60×60 | 1506 mm | 2 | aucun | Poteaux arrière |
-| Berceau | 60×60 | 1258 mm | 2 | aucun | Poutres au sol |
+| Berceau | 60×60 | 1823 mm | 2 | aucun | Poutres inclinées |
+| Berceau | 60×60 | 1581 mm | 2 | aucun | Poteaux arrière |
+| Berceau | 60×60 | 1286 mm | 2 | aucun | Poutres au sol |
 
-Environ 84 kg de profilés. La plus longue pièce fait 1,75 m : le colis reste sous 2 m.
+Environ 78 kg de profilés. La plus longue pièce fait 1,82 m : le colis reste sous 2 m.
 
 ## Stabilité
 
 | | Chariot en bas | Chariot en haut |
 |---|---|---|
-| Masse totale estimée (machine, berceau, boîtier) | ≈ 253 kg | ≈ 253 kg |
+| Masse totale estimée (machine, berceau, boîtier) | ≈ 239 kg | ≈ 239 kg |
 | Hauteur du centre de gravité | 1,05 m | 1,13 m |
-| Basculement vers l'avant | à partir de 28° d'inclinaison | à partir de 28° |
-| Basculement vers l'arrière | à partir de 33° | à partir de 31° |
+| Basculement vers l'avant | à partir de 35° d'inclinaison | à partir de 34° |
+| Basculement vers l'arrière | à partir de 28° | à partir de 25° |
 
 La machine tient donc seule, avec une bonne marge. **Pendant le travail, la relier au mur** par deux équerres en haut des poteaux, patins descendus : elle ne peut plus ni basculer ni rouler. Pour la déplacer, défaire l'ancrage, relever les patins, et la pousser à deux, chariot en bas, par le bas du berceau.
 
@@ -136,16 +152,17 @@ Seul un tiers de son poids l'appuie sur la table. Elle repose sur une **butée**
 
 ## Montage, dans l'ordre
 
-Les étapes du guide officiel restent valables pièce par pièce ; seul l'ordre change. Pas besoin de basculer la machine entière : les pièces lourdes se montent une fois la caisse en place.
+Les étapes du guide officiel restent valables pièce par pièce ; seul l'ordre change. Aucune pièce lourde n'est à soulever d'un bloc.
 
-1. **Le berceau.** Assembler les 2 cadres à plat au sol, avec leurs goussets, puis les relever et les relier par les 3 longerons. Poser les roulettes, descendre les patins, ancrer au mur.
-2. **La caisse, à plat au sol** : table, pieds de 340 mm, cadre bas et goussets, comme au chapitre 1 du guide. C'est le moment de vérifier les diagonales et la planéité : c'est bien plus simple à plat.
-3. **Poser la caisse sur le berceau, à deux.** Sans rails ni crémaillères, elle pèse environ 55 kg. Visser chaque pied sur sa poutre inclinée avec 2 cornières de 30.
-4. **Rails, crémaillères, supports de capteurs**, sur place.
-5. **Le portique, pièce par pièce :** patins sur les rails d'abord, puis les flasques avec leurs ensembles moteur Y, les poutres, la plaque arrière, les rails X, la vis X, le moteur X à frein, le chariot et l'axe Z. Aucune pièce ne dépasse une quinzaine de kilos.
-6. **Les tests du frein** (ci-dessus), puis la Makita.
-7. **Le martyr** (2 panneaux d'environ 20 kg, à deux) et sa butée.
-8. **Le boîtier de commande** sur ses deux longerons, sous la machine, connecteurs vers le bout gauche. L'arrêt d'urgence se fixe sur la face extérieure de la traverse d'extrémité gauche, vers 1 m de haut.
+1. **Le berceau.** Assembler les 2 cadres en triangle à plat au sol, avec leurs goussets, puis les relever et les relier : 3 longerons au sol et les 2 longerons du cadre arrière. Poser les roulettes, descendre les patins, ancrer au mur.
+2. **Les 6 cales** sur le cadre arrière : 4 aux bouts des poutres inclinées, sous les coins de la table, et 2 au milieu des longerons du cadre arrière.
+3. **La table** (longerons 30×120 et traverses, environ 30 kg), assemblée à plat au sol, diagonales vérifiées, puis posée à deux sur les cales.
+4. **Vérifier la planéité de la table** avant tout le reste : les deux longerons 30×120 doivent être dans le même plan. Avec une règle et des cales d'épaisseur, ou deux fils tendus en croix d'un coin à l'autre, qui doivent se frôler au centre. Corriger par de fines cales de réglage sous les cales de 120 mm.
+5. **Rails, crémaillères, supports de capteurs**, sur place.
+6. **Le portique, pièce par pièce :** patins sur les rails d'abord, puis les flasques avec leurs ensembles moteur Y, les poutres, la plaque arrière, les rails X, la vis X, le moteur X à frein, le chariot et l'axe Z. Aucune pièce ne dépasse une quinzaine de kilos.
+7. **Les tests du frein** (ci-dessus), puis la Makita.
+8. **Le martyr** (2 panneaux d'environ 20 kg, à deux) et sa butée.
+9. **Le boîtier de commande** sur ses deux longerons, sous la machine, connecteurs vers le bout gauche. L'arrêt d'urgence se fixe sur la face extérieure de la traverse d'extrémité gauche, vers 1 m de haut.
 
 ## Réglages
 
@@ -158,7 +175,8 @@ Les étapes du guide officiel restent valables pièce par pièce ; seul l'ordre 
 2. **Les roulettes** : au moins 100 kg chacune, platine à 4 trous, patin de calage intégré, environ 100 mm de haut.
 3. **L'attache de la chaîne Y** : à adapter au montage.
 4. **La notice du driver** : celle qui est publiée est pour la version 3.0, le kit est en 4.1. À relire à la réception pour l'entrée ENA et la sortie alarme.
+5. **La planéité de la table sur le berceau**, au montage, avant de poser les rails (étape 4).
 
 ## Agrandir plus tard
 
-Le long du mur, la Fab complète fait 3,15 m : tes 4 m suffisent. Il faudra la moitié arrière de la caisse (comme pour la demi-Fab, avec des pieds de 340 mm), un troisième cadre de berceau et 3 longerons de plus. Compter environ 1 900 € au lieu des 1 650 € de la demi-Fab à plat : estimation à refaire le moment venu.
+Le long du mur, la Fab complète fait 3,15 m : tes 4 m suffisent. Il faudra la moitié arrière de la table, un troisième cadre de berceau, 2 longerons de cadre arrière, 3 longerons au sol et 4 cales de plus, en plus des barres de crémaillère de 2 m. Compter environ 1 800 € : estimation à refaire le moment venu.

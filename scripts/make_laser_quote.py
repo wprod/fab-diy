@@ -20,8 +20,8 @@ OUT = STEEL / "devis"
 
 # Boîtier VFD : reporté tant que la Makita sert de broche (bom/chiffrage/lot-K-cablage.csv).
 ASSEMBLIES = ["fab", "fab-cu", "berceau"]  # berceau : demi-Fab inclinée (scripts/make_cradle.py)
-QTY = {"Triangulation v6": 14,   # 14 goussets (STEP), la nomenclature en compte 12
-       "Foot Plate 3060 M6 v2": 0}  # demi-Fab inclinée : pieds vissés sur le berceau, pas de plaque de pied
+QTY = {"Triangulation v6": 0,    # demi-Fab inclinée : le berceau tient la table (14 pour une Fab à plat)
+       "Foot Plate 3060 M6 v2": 0}  # demi-Fab inclinée : pas de pieds, donc pas de plaque de pied
 # Reprises après découpe, par début de nom de pièce (relevées dans docs/pieces-acier.md).
 REWORK = {
     "Fab XL - Z_plate": "8 trous Ø5,04 à tarauder M6",

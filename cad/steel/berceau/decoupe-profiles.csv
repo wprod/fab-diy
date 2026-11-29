@@ -1,5 +1,7 @@
 piece,section,longueur_mm,quantite,remarque
-Poutre inclinée,60×60,1743,2,coupe d'équerre aux deux bouts
-Poteau arrière,60×60,1506,2,coupe d'équerre
-Poutre au sol,60×60,1258,2,coupe d'équerre
+Poutre inclinée,60×60,1823,2,coupe d'équerre aux deux bouts
+Poteau arrière,60×60,1581,2,coupe d'équerre
+Poutre au sol,60×60,1286,2,coupe d'équerre
+Longeron du cadre arrière (sous les longerons de la table),60×60,1410,2,comme les traverses de la machine
 "Longeron du berceau (2 sous le boîtier, 1 entre les poteaux)",30×60,1410,3,comme les traverses de la machine
+Cale entre la table et le berceau,30×60,120,6,"4 aux coins, 2 au milieu des longerons"

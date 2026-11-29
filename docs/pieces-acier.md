@@ -55,7 +55,7 @@ Pour faire le développé soi-même : atelier *SheetMetal* de FreeCAD (gratuit) 
     - Drive plate : 4 × Ø4,3, soit un perçage de taraudage M5.
 - **Petits trous dans les plaques épaisses :** en découpe laser, on vise un Ø au moins égal à l'épaisseur. Les Ø4,3 et Ø4,5 dans de l'acier de 8 mm sont à faire **pointer au laser puis percer**, ou à percer soi-même. Demander au découpeur.
 - **Regroupement par épaisseur** (utile pour les devis) :
-  - **8 mm :** 28 pièces, dont 14 goussets.
+  - **8 mm :** 28 pièces, dont 14 goussets (aucun dans la version inclinée : 14 pièces).
   - **10 mm :** 2 gantries et 6 plaques de pied.
   - **3 mm :** 2 plaques plates + 4 pliées.
   - **1,5 mm :** 2 capots pliés pour le boîtier de commande ; 2 de plus pour le boîtier VFD, reportés.
