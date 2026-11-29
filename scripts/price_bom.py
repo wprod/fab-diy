@@ -12,12 +12,17 @@ in an optional `tva_pays` column (e.g. "FR"). Every price is converted to the
 buyer's country, PAYS below (env FAB_PAYS overrides it), by the ratio of the two
 VAT rates.
 
+Variants: each bom/chiffrage/variantes/<name>.csv is applied on top of all the
+lots and written to bom/variantes/<name>/fab-diy-bom.csv. The reference BOM
+(bom/fab-diy-bom.csv) never includes a variant.
+
 Usage (rebuilds the BOM with flatten_bom.py first, so it can be re-run):
     python3 scripts/price_bom.py
 """
 
 from __future__ import annotations
 
+import copy
 import csv
 import os
 import sys
@@ -27,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BOM = ROOT / "bom" / "fab-diy-bom.csv"
 LOTS = sorted((ROOT / "bom" / "chiffrage").glob("lot-*.csv"))
+VARIANTS = sorted((ROOT / "bom" / "chiffrage" / "variantes").glob("*.csv"))
 COPY = ["fournisseur", "produit", "lien", "quantite_achat", "confiance"]
 TVA = {"FR": 0.20, "BE": 0.21, "DE": 0.19, "NL": 0.21}
 PAYS = os.environ.get("FAB_PAYS", "FR")
@@ -46,15 +52,9 @@ def ttc(p: dict, key: str) -> str:
     return f"{num(p.get(key, '')) * (1 + TVA[PAYS]) / (1 + TVA[source]):.2f}"
 
 
-def main() -> None:
-    # Always start from a freshly flattened BOM so the script can be re-run safely
-    # (otherwise shipping and added rows would be appended again on each run).
-    sys.path.insert(0, str(Path(__file__).resolve().parent))  # also works under python -I
-    import flatten_bom
-    flatten_bom.main()
-    with open(BOM, newline="") as fh:
-        reader = csv.DictReader(fh)
-        fields, rows = list(reader.fieldnames or []), list(reader)
+def apply_lots(rows: list[dict], lots: list[Path]) -> tuple[list[dict], list[str]]:
+    """Return the BOM rows priced with `lots` (applied in order) and the unmatched lot lines."""
+    rows = copy.deepcopy(rows)
     by_key = {(r["ref_mekanika"] or r["designation"]): r for r in rows}
     base_notes = {id(r): r.get("notes", "") for r in rows}
 
@@ -62,7 +62,7 @@ def main() -> None:
     # PORT by supplier, AJOUT by designation.
     extras: dict[tuple[str, str], dict] = {}
     unmatched = []
-    for lot in LOTS:
+    for lot in lots:
         with open(lot, newline="", encoding="utf-8-sig") as fh:
             for p in csv.DictReader(fh):
                 ref = (p.get("ref_mekanika") or "").strip()
@@ -97,12 +97,30 @@ def main() -> None:
                 # A later lot replaces an earlier one's notes; the BOM's own note stays.
                 row["notes"] = "; ".join(x for x in (base_notes[id(row)], p.get("notes")) if x)
                 row["statut"] = "chiffre"
+    return rows + list(extras.values()), unmatched
 
-    rows += list(extras.values())
-    with open(BOM, "w", newline="") as fh:
+
+def write(path: Path, fields: list[str], rows: list[dict]) -> float:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+    return sum(num(r.get("total_ttc_eur", "")) for r in rows)
+
+
+def main() -> None:
+    # Always start from a freshly flattened BOM so the script can be re-run safely
+    # (otherwise shipping and added rows would be appended again on each run).
+    sys.path.insert(0, str(Path(__file__).resolve().parent))  # also works under python -I
+    import flatten_bom
+    flatten_bom.main()
+    with open(BOM, newline="") as fh:
+        reader = csv.DictReader(fh)
+        fields, base = list(reader.fieldnames or []), list(reader)
+
+    rows, unmatched = apply_lots(base, LOTS)
+    write(BOM, fields, rows)
 
     by_cat, by_supplier, by_conf = defaultdict(float), defaultdict(float), defaultdict(float)
     for r in rows:
@@ -119,6 +137,13 @@ def main() -> None:
     print(f"\nTOTAL TTC ({PAYS}, TVA {TVA[PAYS]:.0%}) : {total:.2f} EUR  |  lignes non chiffrees : {len(missing)}")
     for m in missing:
         print("  -", m)
+
+    for variant in VARIANTS:
+        vrows, vunmatched = apply_lots(base, LOTS + [variant])
+        unmatched += [u for u in vunmatched if u.startswith(variant.name)]
+        out = ROOT / "bom" / "variantes" / variant.stem / BOM.name
+        vtotal = write(out, fields, vrows)
+        print(f"Variante {variant.stem} : {vtotal:.2f} EUR ({vtotal - total:+.2f}) -> {out.relative_to(ROOT)}")
     if unmatched:
         print("Lignes de chiffrage sans correspondance :", *unmatched, sep="\n  ", file=sys.stderr)
 

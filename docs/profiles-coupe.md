@@ -2,6 +2,7 @@
 
 Tout est en **profilé I, rainure 6** (vérifié dans le STEP, voir [verifications.md](verifications.md)).
 Aucune pièce ne dépasse 1530 mm : l'axe Y est fait de deux tronçons bout à bout.
+Cette fiche est celle de la Fab complète. Pour la demi-Fab, la fiche est dans [demi-fab.md](demi-fab.md).
 
 | Réf. | Section | Longueur | Qté | Taraudage en bout | Rôle |
 |---|---|---:|---:|---|---|

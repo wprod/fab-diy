@@ -91,6 +91,7 @@ Tout cela correspond au [plan de câblage](plan-cablage.md) et à la [carte des 
 | Marche broche | OUT1, 5 s de temporisation | inchangé : OUT1 commande le relais de la Makita |
 | Alarme des drivers | absente | affecter l'entrée IN4 à un arrêt (pause ou arrêt d'urgence), une fois le type de sortie des drivers connu |
 | Vitesses et accélérations | prévues pour des moteurs en boucle ouverte | garder ces valeurs pour commencer, ne les augmenter qu'après essais |
+| Course Y, en [demi-Fab](demi-fab.md) | 5 à 2700 mm | environ 5 à 1170 mm, à relever au premier essai |
 
 ## Premier essai, portique libre
 

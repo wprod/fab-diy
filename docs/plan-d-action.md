@@ -3,6 +3,8 @@
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
 Les listes de commande par fournisseur sont dans [`bom/commandes/`](../bom/commandes/README.md).
 
+**Avant tout : Fab complète ou demi-Fab ?** La [demi-Fab](demi-fab.md) tient dans 1,8 × 1,6 m et s'agrandit plus tard. Si tu la choisis, prends ses listes de commande ([`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md)) et sa fiche de coupe des profilés ; le reste de ce plan ne change pas. Les montants de l'étape 4 sont ceux de la Fab complète.
+
 ## Étape 1 : lever les derniers doutes (gratuit, une soirée)
 
 | À faire | Pourquoi | Où regarder |
