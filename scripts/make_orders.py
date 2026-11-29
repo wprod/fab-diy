@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BOM = ROOT / "bom" / "fab-diy-bom.csv"
 OUT = ROOT / "bom" / "commandes"
 VARIANTES = ROOT / "bom" / "variantes"
+LABELS = {"demi-fab": "demi-Fab (version retenue)"}
 SKIP = {"", "—", "Déjà possédé"}
 COLS = ["ref_mekanika", "designation", "produit", "quantite_achat", "prix_unitaire_ttc_eur",
         "total_ttc_eur", "confiance", "lien", "notes"]
@@ -29,7 +30,7 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")[:60]
 
 
-def orders(bom: Path, out: Path, title: str) -> None:
+def orders(bom: Path, out: Path, title: str, note: str = "") -> None:
     groups: dict[str, list[dict]] = defaultdict(list)
     with open(bom, newline="") as fh:
         for r in csv.DictReader(fh):
@@ -42,7 +43,7 @@ def orders(bom: Path, out: Path, title: str) -> None:
         old.unlink()
     lines = [f"# {title}", "",
              "Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab-diy-bom.csv). "
-             "Prix TTC France, port compris quand il est chiffré.", "",
+             "Prix TTC France, port compris quand il est chiffré.", ""] + ([note, ""] if note else []) + [
              "| Fournisseur | Articles | Total TTC | dont estimé | Liste |", "|---|---:|---:|---:|---|"]
     grand = 0.0
     for name, rows in sorted(groups.items(), key=lambda kv: -sum(float(r["total_ttc_eur"]) for r in kv[1])):
@@ -61,10 +62,14 @@ def orders(bom: Path, out: Path, title: str) -> None:
 
 
 def main() -> None:
-    orders(BOM, OUT, "Listes de commande par fournisseur")
+    orders(BOM, OUT, "Listes de commande par fournisseur : Fab complète",
+           "**Version retenue : la demi-Fab.** Ses listes sont dans "
+           "[`../variantes/demi-fab/commandes/`](../variantes/demi-fab/commandes/README.md). "
+           "Celles-ci, pour la Fab complète, servent de référence pour l'agrandissement.")
     for bom in sorted(VARIANTES.glob("*/fab-diy-bom.csv")):
         name = bom.parent.name
-        orders(bom, bom.parent / "commandes", f"Listes de commande par fournisseur : variante {name}")
+        label = LABELS.get(name, f"variante {name}")
+        orders(bom, bom.parent / "commandes", f"Listes de commande par fournisseur : {label}")
 
 
 if __name__ == "__main__":

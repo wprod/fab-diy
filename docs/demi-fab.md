@@ -85,7 +85,7 @@ Par côté, dans le repère du modèle 3D (Y croît vers l'arrière) :
 - section 24 × 24 mm, ligne primitive à 22 mm de la face d'appui ;
 - trous traversants sur le côté, pour vis M6 avec lamage, comme sur la Dold. L'écartement des trous importe peu, puisqu'elle se visse sur des écrous coulissants. En revanche, une crémaillère trempée se perce mal : ne pas compter percer soi-même.
 
-Elle est comptée à 35 € pièce port compris chez AliExpress, sans prix relevé.
+Elle est comptée à 35 € pièce port compris chez AliExpress, sans prix relevé. Il n'existe pas de version de précision de cette longueur chez les vendeurs déjà retenus : DamenCNC ne vend la Gambini Q6 qu'en 2010,6 mm, et Dold n'a pas de Q6 de 500 mm (vérifié le 29 novembre 2026).
 
 **Le compromis :** un bout chinois est moins précis qu'une crémaillère Q6. Les 50 derniers centimètres de course seront un peu moins réguliers tant que la machine n'est pas agrandie. Pour l'éviter, on peut prendre une deuxième crémaillère Dold de 1 m par côté et la faire recouper à 503 mm par un atelier (la pièce est trempée). Elle reviendrait à environ 300 € pièce, au lieu de 35 €, et serait aussi retirée à l'agrandissement.
 
@@ -124,6 +124,6 @@ Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de pied.
 
 1. Démonter les supports de capteurs de la jonction et les bouts de crémaillère provisoires.
 2. Monter la moitié arrière du châssis, comme au chapitre 1 du guide.
-3. Abouter les rails et poser les barres de 2 m, en alignant la jonction avec la jauge de raccord (M00832). C'est le point le plus délicat : prendre son temps.
+3. Abouter les rails et poser les barres de 2 m, en alignant la jonction avec une jauge de raccord. C'est le point le plus délicat : prendre son temps. La jauge Dold (M00832) suffit ; le gabarit Gambini Q6 de DamenCNC (60 € TTC, à ajouter à la commande des barres) est plus juste, voir le point 18 de [budget.md](budget.md).
 4. Remonter les supports de capteurs au bout arrière. Déplacer le chemin de câbles Y entre le pied du milieu et le pied arrière, rallonger la chaîne à 1,9 m et poser son bout fixe comme dans le guide.
 5. Refaire la mise à niveau par le pied du milieu, puis passer la course Y à 2700 mm dans PlanetCNC.

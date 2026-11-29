@@ -1,9 +1,12 @@
 # Plan d'action : quoi faire, dans quel ordre
 
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
-Les listes de commande par fournisseur sont dans [`bom/commandes/`](../bom/commandes/README.md).
 
-**Avant tout : Fab complète ou demi-Fab ?** La [demi-Fab](demi-fab.md) tient dans 1,8 × 1,6 m et s'agrandit plus tard. Si tu la choisis, prends ses listes de commande ([`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md)) et sa fiche de coupe des profilés ; le reste de ce plan ne change pas. Les montants de l'étape 4 sont ceux de la Fab complète.
+**Version retenue : la [demi-Fab](demi-fab.md)**, la moitié avant de la machine (1,8 × 1,6 m au sol, ≈ 5 730 € TTC), agrandissable plus tard. Ce plan est écrit pour elle :
+
+- **listes de commande :** [`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md). Celles de [`bom/commandes/`](../bom/commandes/README.md) sont pour la Fab complète : ne pas les utiliser ;
+- **fiche de coupe des profilés :** celle de [demi-fab.md](demi-fab.md), pas celle de profiles-coupe.md ;
+- **dossier de découpe laser :** le même que pour la Fab complète. On découpe tout, y compris les 6 goussets et les 2 plaques de pied de l'agrandissement.
 
 ## Étape 1 : lever les derniers doutes (gratuit, une soirée)
 
@@ -19,14 +22,14 @@ Les listes de commande par fournisseur sont dans [`bom/commandes/`](../bom/comma
 |---|---|
 | Découpe laser de l'acier, auprès de 2 ou 3 découpeurs | [devis-decoupe.md](devis-decoupe.md) : zip, liste et message type |
 | Pignon-poulie (2 pièces) et brochage des 2 poulies moteur, auprès d'un atelier d'usinage | [pignon-poulie.md](pignon-poulie.md) |
-| Port DamenCNC pour les crémaillères de 2 m | estimé à 126 €, non publié |
-| Sorotec : confirmer par écrit des rails de 1500 mm rectifiés en bout, pour être mis bout à bout | point 12 de [budget.md](budget.md) |
+| Sorotec : confirmer par écrit des rails de 1500 mm rectifiés en bout, appairés deux par deux pour être mis bout à bout. Les 4 rails Y s'achètent maintenant, même si 2 attendent l'agrandissement | point 12 de [budget.md](budget.md) |
+| Crémaillère provisoire de 0,5 m (2 pièces) : trouver une fiche produit conforme | critères dans [demi-fab.md](demi-fab.md), section « Crémaillères » |
 
-Ces devis portent sur environ 2 000 € d'estimations : ils décident si le budget tient.
+Environ 2 100 € du budget sont encore des estimations, dont l'acier découpé (≈ 590 €) : ces devis décident si le budget tient. Le port DamenCNC ne se demandera qu'à l'agrandissement.
 
 ## Étape 3 : les petites commandes qui débloquent la suite (environ 60 €)
 
-1. **6 embases XLR Neutrik NC3FAV** : vérifier leur sens, puis commander le circuit imprimé des fins de course ([carte-fins-de-course.md](carte-fins-de-course.md)).
+1. **6 embases XLR Neutrik NC3FAV et le circuit imprimé des fins de course**, ensemble : le sens des embases est vérifié sur le plan Neutrik ([carte-fins-de-course.md](carte-fins-de-course.md)).
 2. **Le support Ø65 de la Makita** : mesurer ses trous, à percer dans la plaque porte-broche.
 
 ### À prévoir en plus, hors BOM
@@ -44,9 +47,9 @@ La BOM s'arrête à la machine. Pour s'en servir, il faut aussi :
 
 | Commande | Montant | À préparer avant |
 |---|---:|---|
-| Profilés et accessoires, Dold (aluprofile-express.de) | ~1 690 € | [profiles-coupe.md](profiles-coupe.md) |
-| Crémaillères, DamenCNC et Dold | ~1 400 € port compris | devis de port |
-| Rails, patins et paliers, Sorotec | ~890 € | confirmation des rails aboutés |
+| Profilés et accessoires, Dold (aluprofile-express.de) | ~1 100 € port compris | fiche de coupe de [demi-fab.md](demi-fab.md) : les 2 profilés 30×120 **taraudés aux deux bouts** |
+| Rails, patins et paliers, Sorotec | ~890 € port compris | confirmation des rails aboutés ; les 4 rails Y d'un coup |
+| Crémaillères de 1 m et pièces mécaniques, Dold Mechatronik | ~750 € port compris | — |
 | Acier découpé | ~590 € estimés, port compris | devis retenu |
 | Moteurs et drivers, StepperOnline | ~450 € | lien exact du kit NEMA 23 ; stock |
 | Contrôleur et licence, PlanetCNC | ~240 € | — |
@@ -64,15 +67,15 @@ Le reste (visserie, électricité, câbles) représente une quinzaine de petites
 
 ## Étape 6 : montage
 
-Suivre le guide officiel Mekanika (support.mekanika.io), avec [notes-de-montage.md](notes-de-montage.md) à côté : cette page liste tout ce qui diffère pour cette machine. En résumé :
+Suivre le guide officiel Mekanika (support.mekanika.io), avec [notes-de-montage.md](notes-de-montage.md) et [demi-fab.md](demi-fab.md) à côté : ces pages listent tout ce qui diffère pour cette machine. En résumé :
 
+- **demi-Fab :** seulement la moitié avant du châssis (4 pieds, 8 goussets), supports de capteurs arrière au bout côté jonction des 30×120, chemin de câbles Y entre le pied avant et le pied du milieu ([demi-fab.md](demi-fab.md), section « Montage ») ;
 - **le châssis est l'ancienne version** : aux étapes 2, 9 et 12 du chapitre 1, le « support du boîtier de commande » n'est pas monté à 500 mm de haut, il devient une troisième traverse basse ([verifications.md](verifications.md), section 9) ;
 - le boîtier de commande se pose à plat sur les deux traverses basses avant ;
-- l'axe Y est en deux moitiés, le bout taraudé des 30×120 vers l'extérieur ([verifications.md](verifications.md), section 4) ;
-- les 14 goussets et leurs positions ([verifications.md](verifications.md), section 5) ;
+- pour l'agrandissement plus tard : l'axe Y est en deux moitiés ([verifications.md](verifications.md), section 4), et les positions des 14 goussets sont relevées ([verifications.md](verifications.md), section 5) ;
 - les gabarits se font soi-même : 2 barres de MDF de 18 mm longues de 322,5 mm, et le petit gabarit PMMA de `cad/gabarits/` ;
 - la partie 230 V est à faire relire avant la première mise sous tension ([plan-cablage.md](plan-cablage.md)).
 
 ## Étape 7 : logiciel et premier essai
 
-Installer PlanetCNC sur le Raspberry Pi 5 (l'image de Mekanika est prévue pour le Pi 4B : deux voies sont décrites), importer le profil de Mekanika, puis suivre [reglages-planetcnc.md](reglages-planetcnc.md) : ce qu'il faut adapter, et l'ordre des vérifications avant la première prise d'origine.
+Installer PlanetCNC sur le Raspberry Pi 5 (l'image de Mekanika est prévue pour le Pi 4B : deux voies sont décrites), importer le profil de Mekanika, puis suivre [reglages-planetcnc.md](reglages-planetcnc.md) : ce qu'il faut adapter, et l'ordre des vérifications avant la première prise d'origine. En demi-Fab, la course Y est d'environ 1170 mm au lieu de 2700.

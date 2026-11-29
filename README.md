@@ -89,20 +89,21 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 
 **Par où commencer : [`docs/plan-d-action.md`](docs/plan-d-action.md).**
 
-**Peu de place ?** La [demi-Fab](docs/demi-fab.md) est la moitié avant de la machine : 1,8 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 730 € TTC, et elle s'agrandit plus tard en Fab complète (≈ 1 650 €).
+**Version retenue : la [demi-Fab](docs/demi-fab.md)**, la moitié avant de la machine : 1,8 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 730 € TTC. Elle s'agrandit plus tard en Fab complète (≈ 1 650 €). Ses listes de commande sont dans `bom/variantes/demi-fab/commandes/`.
 
 - [x] Récupérer les fichiers officiels (nomenclatures, STEP, schémas, notice)
 - [x] Liste d'achat aplatie avec catégories
 - [x] DXF des plaques acier + STEP des tôles pliées
-- [x] Chiffrer la liste d'achat pour la France : ~7 210 € TTC, voir `docs/budget.md`
+- [x] Chiffrer la liste d'achat pour la France : ~7 210 € TTC pour la Fab complète, ≈ 5 730 € pour la demi-Fab, voir `docs/budget.md`
 - [x] Goussets : 14, positions relevées dans le STEP (`docs/verifications.md`)
 - [x] Profilés 30×60 de 1410 mm : 11, confirmé par le guide de montage officiel (`docs/verifications.md`, section 9)
 - [x] Fixation des boîtiers : posés à plat sur les deux traverses basses avant, comme dans le guide officiel pour ce châssis. Pattes facultatives, voir `docs/pieces-acier.md`
 - [x] Vérifier rainures, cornières et crémaillère dans le STEP : voir `docs/verifications.md`
 - [ ] Régler les points restants de `docs/budget.md`. Faits : vis X (1500 mm confirmés), poulie Y (5M 80 dents), implantation du boîtier. Plan de câblage rédigé (`docs/plan-cablage.md`, choix faits dans le lot K). Fiche d'usinage du pignon-poulie (`docs/pignon-poulie.md`). Restent : trouver l'atelier (pignon-poulie, brochage des poulies moteur), devis de port
 - [ ] Devis réel découpe laser et pliage. Dossier prêt à envoyer : `docs/devis-decoupe.md`
-- [ ] Profilés : devis coupe à longueur + taraudage M6 aux extrémités. Fiche prête : `docs/profiles-coupe.md`
-- [ ] Électronique : carte des fins de course. Redessinée, Gerber prêts (`docs/carte-fins-de-course.md`) ; à vérifier avec une embase en main, puis à faire fabriquer
+- [x] Choix de la version : demi-Fab, pour un garage (`docs/demi-fab.md`)
+- [ ] Profilés : coupe à longueur + taraudage M6 aux extrémités. Fiche de la demi-Fab prête dans `docs/demi-fab.md`
+- [ ] Électronique : carte des fins de course. Redessinée, Gerber prêts et vérifiés sur le plan Neutrik (`docs/carte-fins-de-course.md`) : à faire fabriquer
 - [x] Choix du contrôle : PlanetCNC Mk3/4 sur le Raspberry Pi 5 (comme l'original), moteurs en boucle fermée
 - [x] Réglages du logiciel : profil PlanetCNC de Mekanika résumé et adapté (`docs/reglages-planetcnc.md`)
 - [ ] Gabarits de montage : cotes relevées (`docs/notes-de-montage.md`). 2 barres de MDF à couper, gabarit PMMA de `cad/gabarits/` à faire découper
