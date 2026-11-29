@@ -249,6 +249,10 @@ def draw(g: dict, r: dict, plates: dict) -> None:
     ub = g["foot"][0] + 100
     ax.add_patch(Polygon(rect(ub, ub + 380, FLOOR_TOP, FLOOR_TOP + 150), closed=True, fc="#999", ec="#555", zorder=2))
     ax.text(ub + 190, FLOOR_TOP + 75, "boîtier", ha="center", va="center", fontsize=8, color="white", zorder=6)
+    # Le creux de la caisse : le dessous de la table, entre les pieds
+    hu, hw = machine_to_room(880, (Z_LEG_BOTTOM + 60 + 14) / 2, W0)
+    ax.text(hu, hw, "vide : le dessous de la table", ha="center", va="center", rotation=THETA,
+            fontsize=8.5, color="#2f5f8f", style="italic", zorder=6)
     # Centre de gravité
     m, ucg, wcg = r["bas"][:3]
     ax.plot([ucg], [wcg], marker="o", ms=9, mfc="white", mec="black", mew=1.5, zorder=7)
