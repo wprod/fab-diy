@@ -30,7 +30,7 @@ Cette page vérifie la place disponible, à partir des volumes relevés dans `ca
 | Driver CL57T (axe Z) | environ 118 × 76 × 34 mm | emplacement du 4e driver | large ; 2 trous à percer |
 | Alimentation LRS-350-48 | 215 × 115 × 30 mm | sur chant dans la bande libre, bornes côté Pi | 30 mm dans 50 mm de large, 115 mm dans 128 mm de haut |
 | Prise 2P+T de la Makita | environ Ø45, 40 mm de profondeur | paroi du fond, derrière le PlanetCNC | 46 mm libres entre la carte et la paroi |
-| Module relais 5 V et bouton marche | petits | module près du rail DIN, bouton Ø22 sur la face connecteurs ou la paroi du fond | — |
+| 2 modules relais 5 V (Makita, et frein du moteur X de la version inclinée) et bouton marche | petits | module près du rail DIN, bouton Ø22 sur la face connecteurs ou la paroi du fond | — |
 | Contacteur 25 A et relais 25 A sur rail DIN | environ 72 × 85 mm, 72 mm de haut rail compris | sur un petit pont au-dessus de l'alimentation 24 V | 72 dans 78 mm, 85 dans 111 mm, 72 dans 88 mm de haut |
 | 4 câbles codeur | câbles de Ø6 environ | 4 presse-étoupes dans la paroi du fond, côté face connecteurs | à côté du ventilateur |
 

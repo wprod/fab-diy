@@ -132,7 +132,7 @@ flowchart LR
 | Puissance du CL57T | alimentation **48 V** séparée. Ne jamais le relier au 72 V |
 | Moteurs | comme l'original, par les XLR 4 broches : A+, A−, B+, B− |
 | Codeurs | câble du kit + rallonge, jusqu'au bornier codeur de chaque driver, par presse-étoupe (voir [boitier-commande.md](boitier-commande.md)) |
-| Alarmes | les 4 sorties ALM en parallèle sur **IN4**, retour au GND |
+| Alarmes | les 4 sorties ALM **en série** sur **IN4**, retour au GND : la boucle est fermée quand tout va bien, et s'ouvre dès qu'un driver est en défaut ou hors tension |
 
 - **Rallonges codeur :** les 4 axes en ont besoin, le câble du kit ne faisant que 1,7 m. X et Y1 ont des câbles moteur de 3,4 m : une rallonge de 3 m suffit. Y2 et Z ont des câbles de 5,3 et 5,7 m : prendre des rallonges de 5 m. Les faire passer dans les chaînes avec les câbles moteur, blindage relié d'un seul côté, au boîtier.
 - **Alarme :** c'est le gain principal de la boucle fermée sur un portique à deux moteurs. Si un driver décroche, la machine s'arrête au lieu de se mettre en travers.
@@ -146,9 +146,19 @@ flowchart LR
 | Sortie du bouton marche | bobine du contacteur (A1) ; A2 au 0 V |
 | GX12 « E-Stop » broches 1 et 2 | contact NF n° 2 de l'arrêt d'urgence, comme l'original |
 
-- Le connecteur « Input 3 » ne va donc plus à l'entrée IN3 du PlanetCNC : il sert à la boucle de la bobine. « Input 2 » reste libre.
+- Le connecteur « Input 3 » ne va donc plus à l'entrée IN3 du PlanetCNC : il sert à la boucle de la bobine. « Input 2 » reste libre ; dans la [demi-Fab inclinée](demi-fab-inclinee.md), il alimente le frein du moteur X.
 - Un seul câble de 4 conducteurs part du bouton d'arrêt d'urgence et se termine par deux fiches GX12 2 broches.
 - Le bouton marche est sur le boîtier de commande (perçage Ø22).
+
+### Demi-Fab inclinée : frein du moteur X
+
+La version retenue est inclinée à 70° : sans frein, le chariot X descendrait à chaque coupure. Détail et tests dans [demi-fab-inclinee.md](demi-fab-inclinee.md).
+
+| De | Vers |
+|---|---|
+| +24 V | contact NO libre du contacteur → contact du module relais 5 V « frein » → GX12 « Input 2 » broche 1 → frein du moteur X → broche 2 → 0 V |
+| ENA de l'axe X et +5 V du PlanetCNC | module relais 5 V « frein » (entrée IN et alimentation) |
+| ENA+ et ENA− du driver X | **non branchés** : le driver reste actif tant qu'il est alimenté |
 
 ### Makita
 
@@ -175,6 +185,6 @@ Ces choix sont dans `bom/chiffrage/lot-K-cablage.csv`. Pour revenir en arrière,
 ## 4. À confirmer sur les notices
 
 - **Palpeur Z :** l'original l'alimente en **5 V**. Celui de la BOM est annoncé « 24 V, 3 fils ». Vérifier qu'il fonctionne en 5 V, ou l'alimenter en 24 V et s'assurer que sa sortie ne renvoie pas 24 V sur IN1.
-- **Bornes des CL86T et CL57T :** noms et ordre des bornes codeur, et type de la sortie alarme (ouverte ou fermée au repos, réglable sur certains modèles). Le câblage en parallèle suppose une sortie qui se ferme en cas de défaut ; si elle s'ouvre, il faut câbler les 4 en série.
+- **Sortie alarme des drivers : réglé d'après la notice du CL86T** (version 3.0, la seule publiée ; le kit est en 4.1). La sortie ALM est passante en marche normale et s'ouvre en défaut ; ce sens se change par logiciel. D'où le câblage des 4 sorties en série. À relire sur la notice livrée, avec les noms et l'ordre des bornes codeur.
 - **Entrées du PlanetCNC :** niveau actif de IN4 et de E-Stop, et type des sorties OUT1 (peut-elle commander directement le module relais ?).
 - **Sections :** 1,5 mm² pour le secteur et le 72 V jusqu'aux drivers, 2,5 mm² entre contacteur, relais et prise de la Makita, 0,25 à 0,5 mm² pour les signaux. Embouts sertis sur tous les fils souples.

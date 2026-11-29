@@ -1,4 +1,4 @@
-# Listes de commande par fournisseur : demi-Fab (version retenue)
+# Listes de commande par fournisseur : demi-Fab à plat
 
 Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab-diy-bom.csv). Prix TTC France, port compris quand il est chiffré.
 
