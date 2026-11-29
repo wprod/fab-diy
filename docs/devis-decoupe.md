@@ -7,6 +7,8 @@ Tout est prêt dans [`cad/steel/devis/`](../cad/steel/devis/) :
 
 Pour le régénérer : `python3 scripts/make_laser_quote.py`.
 
+**Demi-Fab :** le dossier est le même. On découpe tout dès maintenant, y compris les 6 goussets et les 2 plaques de pied qui ne serviront qu'à l'agrandissement : les faire découper seuls plus tard coûterait plus cher ([demi-fab.md](demi-fab.md)).
+
 ## Contenu
 
 | Épaisseur | Références | Pièces |

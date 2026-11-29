@@ -19,6 +19,8 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 
 ## Total
 
+**Version retenue : la [demi-Fab](demi-fab.md), ≈ 5 730 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 477 €, détaillés dans sa page.
+
 | | Montant TTC |
 |---|---|
 | **Total chiffré, port compris** | **≈ 7 210 €** |
