@@ -8,10 +8,10 @@ Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié ava
 |---|---|---|
 | Au sol, hors tout | **≈ 1,8 × 1,6 m** | ≈ 1,8 × 3,15 m |
 | Zone de travail | ≈ 1330 × **1170** mm | 1330 × 2700 mm |
-| Prix TTC estimé | **≈ 5 810 €** | ≈ 7 205 € |
-| Agrandissement, plus tard | ≈ 1 620 € | — |
+| Prix TTC estimé | **≈ 5 730 €** | ≈ 7 205 € |
+| Agrandissement, plus tard | ≈ 1 650 € | — |
 
-Construire en deux fois coûte donc environ **225 € de plus** que tout faire d'un coup (5 810 + 1 620 = 7 430 €). L'écart vient d'un second envoi de profilés, du port des barres de 2 m et de deux bouts de crémaillère provisoires.
+Construire en deux fois coûte donc environ **170 € de plus** que tout faire d'un coup (5 730 + 1 650 ≈ 7 375 €). L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).
 
 Prévoir environ 60 cm libres autour de la machine pour charger une plaque et tourner autour, soit un espace d'environ 2,4 × 2,2 m.
 
@@ -30,13 +30,16 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab.csv`](../bom/chiffrage/variant
 | Poste | Fab complète | Demi-Fab | Économie |
 |---|---|---|---:|
 | Crémaillères | 2 × 2 m DamenCNC + 2 × 1 m Dold, port 126 € | 2 × 1 m Dold + 2 bouts provisoires de 0,5 m | 740 € |
-| Profilés | voir la fiche de coupe plus bas | à peu près la moitié du châssis | 430 € |
-| Cornières, écrous, vis, rondelles | — | sans ceux de la moitié arrière | 128 € |
+| Profilés | voir la fiche de coupe plus bas | 2 profilés sur 4 en 30×120, 6 sur 11 en 30×60, 4 sur 6 en 60×60, 4 pieds | 430 € |
+| Cornières, écrous, vis, rondelles | 38 + 50 cornières, 168 + 368 écrous | 20 + 26 cornières, 118 + 232 écrous | 163 € |
 | Martyr et inserts | 2 panneaux, 50 inserts | 1 panneau coupé en deux, 25 inserts | 67 € |
+| Brosses de protection des longerons | 4 × 1,5 m | 2 × 1,5 m | 29 € |
+| Port des profilés (Dold) | tranche jusqu'à 120 kg | tranche jusqu'à 90 kg | 20 € |
 | Chaîne porte-câbles | 4 sachets | 3 sachets | 20 € |
 | Pieds réglables | 2 lots de 4 | 1 lot de 4 | 7 € |
+| **Total** | | | **1 477 €** |
 
-Les quantités de la moitié arrière ont été comptées pièce par pièce dans le modèle 3D.
+Les quantités de la moitié arrière ont été comptées pièce par pièce dans le modèle 3D : une cornière, une vis ou un écrou compte pour la moitié arrière s'il touche une pièce de la moitié arrière. Les marges de la nomenclature sont gardées.
 
 ## Ce qu'on achète dès maintenant, pour pouvoir agrandir
 
@@ -76,7 +79,13 @@ Par côté, dans le repère du modèle 3D (Y croît vers l'arrière) :
 
 À l'agrandissement, on retire le bout provisoire et on pose la barre de 2 m : on retombe exactement sur la Fab complète.
 
-**Le bout provisoire de 0,5 m** doit avoir la même denture que la Dold : module 2, denture droite, section 24 × 24 mm, ligne primitive à 22 mm de la face d'appui. Il se visse sur des écrous coulissants, donc les trous peuvent être repercés. Il est compté à 35 € pièce chez AliExpress, sans prix relevé.
+**Le bout provisoire de 0,5 m** (une crémaillère de 500 mm convient) doit avoir la même denture que la Dold. À vérifier sur la fiche avant d'acheter :
+
+- module 2, denture droite (pas hélicoïdale) ;
+- section 24 × 24 mm, ligne primitive à 22 mm de la face d'appui ;
+- trous traversants sur le côté, pour vis M6 avec lamage, comme sur la Dold. L'écartement des trous importe peu, puisqu'elle se visse sur des écrous coulissants. En revanche, une crémaillère trempée se perce mal : ne pas compter percer soi-même.
+
+Elle est comptée à 35 € pièce port compris chez AliExpress, sans prix relevé.
 
 **Le compromis :** un bout chinois est moins précis qu'une crémaillère Q6. Les 50 derniers centimètres de course seront un peu moins réguliers tant que la machine n'est pas agrandie. Pour l'éviter, on peut prendre une deuxième crémaillère Dold de 1 m par côté et la faire recouper à 503 mm par un atelier (la pièce est trempée). Elle reviendrait à environ 300 € pièce, au lieu de 35 €, et serait aussi retirée à l'agrandissement.
 
@@ -86,7 +95,9 @@ On suit le guide officiel et [notes-de-montage.md](notes-de-montage.md), pour la
 
 - **Châssis (chapitre 1) :** 4 pieds, 2 longerons bas, les 2 traverses basses avant et la traverse basse 60×60 à la jonction, puis 3 traverses de table 60×60 et 2 traverses 30×60. 8 goussets : 4 dans le sens de la longueur (pieds avant et pieds du milieu, côté avant), et 4 en travers (contre chaque pied).
 - **Supports de capteurs arrière :** au bout côté jonction des 30×120, avec 4 vis M6×20, comme à l'avant. Le capteur Y1+ s'y monte.
-- **Chaîne porte-câbles Y :** environ 1,1 m au lieu de 1,9. Son point fixe va au milieu de la course, et environ 0,8 m de chemin de câbles suffit. Longueurs à ajuster au montage.
+- **Chemin de câbles Y (chapitre 9, étape 3) :** le guide le pose entre le pied du milieu et le pied arrière, à 150 mm sous le longeron. Ici, le poser de la même façon entre le **pied avant et le pied du milieu** : l'écart est le même (1470 mm), le chemin de câbles de 1,5 m et ses 2 supports ne changent pas.
+- **Chaîne porte-câbles Y (étapes 4 et 6) :** environ 1,2 m au lieu de 1,9. Comme dans le guide, son bout fixe se pose dans le chemin de câbles, au milieu de la course (environ 0,7 m derrière le pied avant), et elle s'étend vers l'arrière. Vérifier qu'elle suit le portique d'un bout à l'autre avant de serrer les colliers.
+- **Brosses de 30 mm (chapitre 8, étape 7) :** dans la rainure du dessus des 2 longerons 30×120.
 - **Mise à niveau :** par les 4 pieds.
 
 ## Réglages PlanetCNC
@@ -99,12 +110,12 @@ La zone de travail fait environ 1330 × 1170 mm. Une plaque de 2500 × 1220 se c
 
 ## L'agrandissement, le jour venu
 
-**À acheter (≈ 1 620 €) :**
+**À acheter (≈ 1 650 €) :**
 
-- profilés : 2 × 30×120 de 1530 (taraudés à un seul bout, comme dans la Fab complète), 5 × 30×60 de 1410, 2 × 60×60 de 1410, 2 pieds de 600 ;
+- profilés : 2 × 30×120 de 1530 (taraudés à un seul bout, comme dans la Fab complète), 5 × 30×60 de 1410, 2 × 60×60 de 1410, 2 pieds de 600, avec leur port (≈ 530 €) ;
 - 2 barres Gambini de 2 m chez DamenCNC, avec leur port (≈ 810 €) ;
-- 12 cornières de 30, 18 cornières de 60, environ 170 écrous coulissants, des vis et des rondelles M6 ;
-- 1 lot de pieds réglables, 1 sachet de chaîne porte-câbles, 1,5 m de chemin de câbles ;
+- 18 cornières de 30, 24 cornières de 60, 50 écrous coulissants M5 et 136 M6, environ 140 vis M6×16 et 140 rondelles larges (≈ 180 €) ;
+- 3 m de brosse de 30 mm, 1 sachet de chaîne porte-câbles, 1 lot de pieds réglables ;
 - 1 panneau de MDF et 25 inserts pour le martyr.
 
 Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de pied.
@@ -114,5 +125,5 @@ Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de pied.
 1. Démonter les supports de capteurs de la jonction et les bouts de crémaillère provisoires.
 2. Monter la moitié arrière du châssis, comme au chapitre 1 du guide.
 3. Abouter les rails et poser les barres de 2 m, en alignant la jonction avec la jauge de raccord (M00832). C'est le point le plus délicat : prendre son temps.
-4. Remonter les supports de capteurs au bout arrière, rallonger la chaîne Y et déplacer son point fixe à la jonction, comme dans le guide.
+4. Remonter les supports de capteurs au bout arrière. Déplacer le chemin de câbles Y entre le pied du milieu et le pied arrière, rallonger la chaîne à 1,9 m et poser son bout fixe comme dans le guide.
 5. Refaire la mise à niveau par le pied du milieu, puis passer la course Y à 2700 mm dans PlanetCNC.

@@ -4,7 +4,7 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 
 | Fournisseur | Articles | Total TTC | dont estimé | Liste |
 |---|---:|---:|---:|---|
-| Dold Mechatronik (aluprofile-express.de) | 14 | 1151 € | 109 € | [`dold-mechatronik-aluprofile-express-de.csv`](dold-mechatronik-aluprofile-express-de.csv) |
+| Dold Mechatronik (aluprofile-express.de) | 14 | 1097 € | 89 € | [`dold-mechatronik-aluprofile-express-de.csv`](dold-mechatronik-aluprofile-express-de.csv) |
 | Sorotec (Blue Line) | 6 | 857 € | 0 € | [`sorotec-blue-line.csv`](sorotec-blue-line.csv) |
 | Dold Mechatronik | 9 | 754 € | 25 € | [`dold-mechatronik.csv`](dold-mechatronik.csv) |
 | Découpe laser en ligne (Laserboost / Fractory / Xometry) - devis à faire | 16 | 562 € | 562 € | [`decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv`](decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv) |
@@ -12,12 +12,12 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | AliExpress | 23 | 345 € | 345 € | [`aliexpress.csv`](aliexpress.csv) |
 | PlanetCNC (planet-cnc.com) | 3 | 240 € | 15 € | [`planetcnc-planet-cnc-com.csv`](planetcnc-planet-cnc-com.csv) |
 | Reichelt (reichelt.com/be) | 30 | 181 € | 115 € | [`reichelt-reichelt-com-be.csv`](reichelt-reichelt-com-be.csv) |
-| Motedis (motedis.fr) | 27 | 150 € | 17 € | [`motedis-motedis-fr.csv`](motedis-motedis-fr.csv) |
-| Achat local (bricolage / grossiste électrique) | 6 | 146 € | 146 € | [`achat-local-bricolage-grossiste-electrique.csv`](achat-local-bricolage-grossiste-electrique.csv) |
+| Motedis (motedis.fr) | 27 | 149 € | 17 € | [`motedis-motedis-fr.csv`](motedis-motedis-fr.csv) |
 | TME (tme.eu/fr, Pologne, UE) | 17 | 143 € | 45 € | [`tme-tme-eu-fr-pologne-ue.csv`](tme-tme-eu-fr-pologne-ue.csv) |
 | Reichelt / RS / Conrad | 5 | 143 € | 143 € | [`reichelt-rs-conrad.csv`](reichelt-rs-conrad.csv) |
 | Dold Mechatronik (pignon) + AliExpress (poulie) + atelier d'usinage local | 1 | 138 € | 138 € | [`dold-mechatronik-pignon-aliexpress-poulie-atelier-d-usinage-.csv`](dold-mechatronik-pignon-aliexpress-poulie-atelier-d-usinage-.csv) |
 | AliExpress (vendeur entrepôt UE si dispo) | 8 | 127 € | 127 € | [`aliexpress-vendeur-entrepot-ue-si-dispo.csv`](aliexpress-vendeur-entrepot-ue-si-dispo.csv) |
+| Achat local (bricolage / grossiste électrique) | 6 | 117 € | 117 € | [`achat-local-bricolage-grossiste-electrique.csv`](achat-local-bricolage-grossiste-electrique.csv) |
 | Motedis | 3 | 73 € | 0 € | [`motedis.csv`](motedis.csv) |
 | Dold Mechatronik + atelier local | 1 | 59 € | 59 € | [`dold-mechatronik-atelier-local.csv`](dold-mechatronik-atelier-local.csv) |
 | Leroy Merlin (retrait en magasin) | 1 | 50 € | 50 € | [`leroy-merlin-retrait-en-magasin.csv`](leroy-merlin-retrait-en-magasin.csv) |
@@ -34,4 +34,4 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | JLCPCB | 2 | 10 € | 10 € | [`jlcpcb.csv`](jlcpcb.csv) |
 | Reichelt / Kubii | 1 | 6 € | 6 € | [`reichelt-kubii.csv`](reichelt-kubii.csv) |
 | Impression 3D maison (filament PETG) | 1 | 3 € | 3 € | [`impression-3d-maison-filament-petg.csv`](impression-3d-maison-filament-petg.csv) |
-| **Total** | | **5813 €** | | |
+| **Total** | | **5729 €** | | |

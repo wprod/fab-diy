@@ -26,7 +26,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | dont estimations | 2 278 € (acier découpé, sécurité électrique, articles AliExpress, port) |
 | Avec 10 % d'imprévus (fils, outillage, oublis) | ≈ 7 930 € |
 | Variante économique (voir plus bas) | ≈ 5 660 € |
-| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, agrandissable | ≈ 5 810 € (+ ≈ 1 620 € pour l'agrandir) |
+| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, agrandissable | ≈ 5 730 € (+ ≈ 1 650 € pour l'agrandir) |
 | Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 430 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
 

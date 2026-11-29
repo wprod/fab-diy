@@ -89,7 +89,7 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 
 **Par où commencer : [`docs/plan-d-action.md`](docs/plan-d-action.md).**
 
-**Peu de place ?** La [demi-Fab](docs/demi-fab.md) est la moitié avant de la machine : 1,8 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 810 € TTC, et elle s'agrandit plus tard en Fab complète (≈ 1 620 €).
+**Peu de place ?** La [demi-Fab](docs/demi-fab.md) est la moitié avant de la machine : 1,8 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 730 € TTC, et elle s'agrandit plus tard en Fab complète (≈ 1 650 €).
 
 - [x] Récupérer les fichiers officiels (nomenclatures, STEP, schémas, notice)
 - [x] Liste d'achat aplatie avec catégories
