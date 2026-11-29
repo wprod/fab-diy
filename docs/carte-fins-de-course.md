@@ -8,7 +8,7 @@ Elle est redessinée ici à partir du schéma et des perçages de la tôle du bo
 
 ![Aperçu de la carte](../cad/pcb-fins-de-course/apercu.png)
 
-**État : dessinée et vérifiée par le script, pas encore fabriquée ni essayée.** Lire « À vérifier avant de commander ».
+**État : dessinée, vérifiée par le script, sur le plan Neutrik et par un lecteur Gerber indépendant. Prête à commander, pas encore fabriquée ni essayée.**
 
 ## Ce que fait la carte
 
@@ -81,10 +81,15 @@ La carte fait **99,5 × 51 mm**, en 2 couches. Les embases sont sur la face avan
 
 **Ne pas prendre de NC3FAV1 ni de NC3FAV1-0.** Ces variantes relient la broche 1 au corps de la fiche et à la face avant, donc au châssis. Or la broche 1 porte le signal du capteur : les 4 sorties seraient en court-circuit avec la tôle. La BOM désignait une NC3FAV1-0 ; elle est corrigée.
 
-## À vérifier avant de commander
+## Vérifications faites
 
-1. **Sens des embases.** L'empreinte vient de la bibliothèque KiCad (`Connector_Audio`, série NC3FAV). La carte suppose le loquet en haut, avec les trous de fixation en haut à gauche et en bas à droite vus de l'extérieur, ce qui correspond à la tôle. Je n'ai pas pu consulter la fiche Neutrik depuis cette session. Avec une embase en main, loquet en haut et vue de face : vérifier que les broches 1 et 2 sont à la même hauteur, écartées de 7,62 mm, que la broche 3 est 4,45 mm plus bas, et que les oreilles de fixation sont en haut à gauche et en bas à droite. Si la broche 3 est en haut, la carte est à refaire tournée de 180°.
-2. **Ouvrir le zip dans une visionneuse Gerber** (celle de JLCPCB à l'import, ou gerbv) et comparer avec l'aperçu ci-dessus. Les fichiers sont écrits par un script maison, pas par un logiciel de CAO.
+1. **Sens des embases : conforme au plan du fabricant.** Plan Neutrik ST-NC3FAV (indice C) et modèle 3D de neutrik.com, lus le 29 novembre 2026 :
+   - la carte est parallèle à la tôle, à 19,5 mm derrière elle, et les broches sortent droit vers l'arrière ;
+   - vue côté composants, c'est-à-dire depuis l'extérieur du boîtier : broche 2 à gauche, broche 1 à droite, à ±3,81 mm de l'axe, broche 3 à 4,45 mm en dessous ;
+   - perçages : Ø1,6 pour les broches 1 et 2, Ø1,2 pour la broche 3. Ce sont ceux de la carte ;
+   - loquet en haut, trous de fixation en haut à gauche et en bas à droite vus de face, à 19,8 mm d'entraxe : c'est la tôle (±9,9 mm) ;
+   - montage par l'arrière de la tôle, sans contact de masse : c'est bien la NC3FAV qu'il faut.
+2. **Lecture indépendante des Gerber.** Les fichiers du zip ont été relus par la bibliothèque gerbonara, qui n'a rien à voir avec le script qui les écrit. Le cuivre des deux faces, la sérigraphie et le contour sont identiques à l'aperçu ci-dessus. Le fichier de perçage contient 30 trous : 12 de Ø1,6, 16 de Ø1,2 et 2 de Ø1,3, tous dans le contour. JLCPCB affiche aussi un aperçu à l'import : y jeter un œil reste utile.
 3. **Borniers :** vérifier le pas et le diamètre des broches des modèles achetés.
 4. **Sérigraphie :** la face arrière porte les repères 1 à 4, « + », « − » et le nom des axes.
 

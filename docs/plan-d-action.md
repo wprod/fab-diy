@@ -26,7 +26,7 @@ Ces devis portent sur environ 2 000 € d'estimations : ils décident si le budg
 
 ## Étape 3 : les petites commandes qui débloquent la suite (environ 60 €)
 
-1. **6 embases XLR Neutrik NC3FAV** : vérifier leur sens, puis commander le circuit imprimé des fins de course ([carte-fins-de-course.md](carte-fins-de-course.md)).
+1. **6 embases XLR Neutrik NC3FAV et le circuit imprimé des fins de course**, ensemble : le sens des embases est vérifié sur le plan Neutrik ([carte-fins-de-course.md](carte-fins-de-course.md)).
 2. **Le support Ø65 de la Makita** : mesurer ses trous, à percer dans la plaque porte-broche.
 
 ### À prévoir en plus, hors BOM

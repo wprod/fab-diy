@@ -102,7 +102,7 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 - [ ] Régler les points restants de `docs/budget.md`. Faits : vis X (1500 mm confirmés), poulie Y (5M 80 dents), implantation du boîtier. Plan de câblage rédigé (`docs/plan-cablage.md`, choix faits dans le lot K). Fiche d'usinage du pignon-poulie (`docs/pignon-poulie.md`). Restent : trouver l'atelier (pignon-poulie, brochage des poulies moteur), devis de port
 - [ ] Devis réel découpe laser et pliage. Dossier prêt à envoyer : `docs/devis-decoupe.md`
 - [ ] Profilés : devis coupe à longueur + taraudage M6 aux extrémités. Fiche prête : `docs/profiles-coupe.md`
-- [ ] Électronique : carte des fins de course. Redessinée, Gerber prêts (`docs/carte-fins-de-course.md`) ; à vérifier avec une embase en main, puis à faire fabriquer
+- [ ] Électronique : carte des fins de course. Redessinée, Gerber prêts et vérifiés sur le plan Neutrik (`docs/carte-fins-de-course.md`) : à faire fabriquer
 - [x] Choix du contrôle : PlanetCNC Mk3/4 sur le Raspberry Pi 5 (comme l'original), moteurs en boucle fermée
 - [x] Réglages du logiciel : profil PlanetCNC de Mekanika résumé et adapté (`docs/reglages-planetcnc.md`)
 - [ ] Gabarits de montage : cotes relevées (`docs/notes-de-montage.md`). 2 barres de MDF à couper, gabarit PMMA de `cad/gabarits/` à faire découper
