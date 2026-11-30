@@ -1,19 +1,21 @@
 # Demi-Fab : la moitié avant, agrandissable plus tard
 
+> **Version retenue : la [demi-Fab inclinée](demi-fab-inclinee.md)**, c'est-à-dire la table de cette demi-Fab, sans pieds, posée à 70° sur un berceau à roulettes. Cette page reste la base : la version inclinée en reprend tout, sauf ce que sa page indique.
+
 Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié avant de la machine. Le jour où la place le permet, on ajoute la moitié arrière sans rien démonter.
 
 ![Demi-Fab vue de dessus](img/demi-fab.png)
 
 | | Demi-Fab | Fab complète |
 |---|---|---|
-| Au sol, hors tout | **≈ 1,8 × 1,6 m** | ≈ 1,8 × 3,15 m |
+| Au sol, hors tout | **≈ 1,9 × 1,6 m** | ≈ 1,9 × 3,15 m |
 | Zone de travail | ≈ 1330 × **1170** mm | 1330 × 2700 mm |
 | Prix TTC estimé | **≈ 5 730 €** | ≈ 7 205 € |
 | Agrandissement, plus tard | ≈ 1 650 € | — |
 
 Construire en deux fois coûte donc environ **170 € de plus** que tout faire d'un coup (5 730 + 1 650 ≈ 7 375 €). L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).
 
-Prévoir environ 60 cm libres autour de la machine pour charger une plaque et tourner autour, soit un espace d'environ 2,4 × 2,2 m.
+La largeur de 1,9 m compte les moteurs Y, qui dépassent d'environ 13 cm de chaque côté (ils ne sont pas dans le modèle 3D ; longueur prise sur la fiche du moteur). Prévoir environ 60 cm libres autour de la machine pour charger une plaque et tourner autour, soit un espace d'environ 2,5 × 2,2 m.
 
 ## Pourquoi ça marche sur la Fab
 

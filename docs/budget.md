@@ -19,7 +19,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 
 ## Total
 
-**Version retenue : la [demi-Fab](demi-fab.md), ≈ 5 730 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 477 €, détaillés dans sa page.
+**Version retenue : la [demi-Fab inclinée](demi-fab-inclinee.md), ≈ 6 200 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 477 € (détail dans [demi-fab.md](demi-fab.md)), et la version inclinée en rajoute 468 € (berceau, roulettes, frein, moins les pieds, le cadre bas et les goussets ; détail dans sa page).
 
 | | Montant TTC |
 |---|---|
@@ -29,6 +29,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | Avec 10 % d'imprévus (fils, outillage, oublis) | ≈ 7 930 € |
 | Variante économique (voir plus bas) | ≈ 5 660 € |
 | [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, agrandissable | ≈ 5 730 € (+ ≈ 1 650 € pour l'agrandir) |
+| [Demi-Fab inclinée](demi-fab-inclinee.md) : la même, sans pieds, à 70° sur un berceau à roulettes | ≈ 6 200 € |
 | Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 430 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
 

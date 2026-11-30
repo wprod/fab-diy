@@ -14,7 +14,8 @@ VAT rates.
 
 Variants: each bom/chiffrage/variantes/<name>.csv is applied on top of all the
 lots and written to bom/variantes/<name>/fab-diy-bom.csv. The reference BOM
-(bom/fab-diy-bom.csv) never includes a variant.
+(bom/fab-diy-bom.csv) never includes a variant. A variant may start from another
+one: a row with ref_mekanika "BASE" names it in `designation` (e.g. demi-fab).
 
 Usage (rebuilds the BOM with flatten_bom.py first, so it can be re-run):
     python3 scripts/price_bom.py
@@ -66,6 +67,8 @@ def apply_lots(rows: list[dict], lots: list[Path]) -> tuple[list[dict], list[str
         with open(lot, newline="", encoding="utf-8-sig") as fh:
             for p in csv.DictReader(fh):
                 ref = (p.get("ref_mekanika") or "").strip()
+                if ref.upper() == "BASE":
+                    continue
                 if ref.upper() == "AJOUT":
                     added = {f: (p.get(f) or "").strip() for f in COPY}
                     added.update({
@@ -98,6 +101,17 @@ def apply_lots(rows: list[dict], lots: list[Path]) -> tuple[list[dict], list[str
                 row["notes"] = "; ".join(x for x in (base_notes[id(row)], p.get("notes")) if x)
                 row["statut"] = "chiffre"
     return rows + list(extras.values()), unmatched
+
+
+def chain(variant: Path) -> list[Path]:
+    """The variant's files in application order: its BASE variants first, then itself."""
+    with open(variant, newline="", encoding="utf-8-sig") as fh:
+        bases = [r["designation"].strip() for r in csv.DictReader(fh)
+                 if (r.get("ref_mekanika") or "").strip().upper() == "BASE"]
+    out: list[Path] = []
+    for b in bases:
+        out += chain(variant.parent / f"{b}.csv")
+    return out + [variant]
 
 
 def write(path: Path, fields: list[str], rows: list[dict]) -> float:
@@ -139,7 +153,7 @@ def main() -> None:
         print("  -", m)
 
     for variant in VARIANTS:
-        vrows, vunmatched = apply_lots(base, LOTS + [variant])
+        vrows, vunmatched = apply_lots(base, LOTS + chain(variant))
         unmatched += [u for u in vunmatched if u.startswith(variant.name)]
         out = ROOT / "bom" / "variantes" / variant.stem / BOM.name
         vtotal = write(out, fields, vrows)

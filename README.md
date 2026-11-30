@@ -28,13 +28,15 @@ fab-diy/
 │       ├── fab/             Machine : 13 DXF + STEP par pièce + parts.csv
 │       ├── fab-cu/          Boîtier de commande : base + capot (tôle pliée)
 │       ├── vfd-cu/          Boîtier du variateur : base + capot (tôle pliée)
+│       ├── berceau/         Berceau de la version inclinée : goussets (DXF), liste de coupe des profilés
 │       ├── devis/           Dossier de demande de devis : zip des fichiers et liste des pièces
 │       ├── diy/             Pièces redessinées : pattes de fixation des boîtiers (DXF + plan de pose)
 │       └── preview.png      Aperçu de tous les DXF
 ├── docs/
 │   ├── notes-de-montage.md  Ce qui diffère du guide de montage officiel pour cette machine, gabarits à faire
 │   ├── plan-d-action.md     Par où commencer : vérifications, devis, commandes, dans l'ordre
-│   ├── demi-fab.md          Variante pour petit garage : la moitié avant (1,8 × 1,6 m), agrandissable plus tard
+│   ├── demi-fab-inclinee.md Version retenue : la table de la demi-Fab, sans pieds, à 70° sur un berceau à roulettes
+│   ├── demi-fab.md          Variante pour petit garage : la moitié avant (1,9 × 1,6 m), agrandissable plus tard
 │   ├── budget.md            Synthèse du chiffrage France (~7 210 € TTC), fournisseurs alternatifs, variantes, points à régler
 │   ├── verifications.md     Mesures dans le STEP : rainures, cornières, crémaillère, axe Y en tronçons, comptages
 │   ├── profiles-coupe.md    Fiche de coupe et de taraudage des profilés, à joindre au devis
@@ -52,6 +54,7 @@ fab-diy/
 │   ├── make_orders.py       Listes de commande par fournisseur, à partir de la BOM
 │   ├── make_laser_quote.py  Dossier de devis laser : liste des pièces et zip des fichiers
 │   ├── make_cu_bracket.py   Patte de fixation des boîtiers : DXF et plan de pose
+│   ├── make_cradle.py       Berceau de la version inclinée : cotes, stabilité, goussets, plans
 │   ├── extract_steel.py     STEP → DXF (plaques) / STEP (tôles pliées)
 │   └── preview_dxf.py       Planche d'aperçu des DXF
 ├── upstream/fab/            Clone du dépôt officiel (nomenclatures, schémas, notice)
@@ -79,8 +82,9 @@ python3 scripts/flatten_bom.py && python3 scripts/price_bom.py && python3 script
 .venv/bin/python scripts/extract_steel.py "cad/source/VFD-CU V1.2.stp" cad/steel/vfd-cu
 .venv/bin/python scripts/preview_dxf.py cad/steel cad/steel/preview.png
 
-# 5. Pièces redessinées et dossiers à envoyer
+# 5. Pièces redessinées et dossiers à envoyer (le berceau avant le dossier laser)
 .venv/bin/python scripts/make_limits_pcb.py    # carte des fins de course : Gerber, perçage, aperçu
+.venv/bin/python scripts/make_cradle.py        # berceau de la version inclinée : cotes, goussets, plans
 .venv/bin/python scripts/make_cu_bracket.py    # patte de boîtier facultative : DXF, plan de pose
 python3 scripts/make_laser_quote.py            # dossier de devis laser : liste et zip
 ```
@@ -89,20 +93,21 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 
 **Par où commencer : [`docs/plan-d-action.md`](docs/plan-d-action.md).**
 
-**Version retenue : la [demi-Fab](docs/demi-fab.md)**, la moitié avant de la machine : 1,8 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 730 € TTC. Elle s'agrandit plus tard en Fab complète (≈ 1 650 €). Ses listes de commande sont dans `bom/variantes/demi-fab/commandes/`.
+**Version retenue : la [demi-Fab inclinée](docs/demi-fab-inclinee.md)** : la moitié avant de la machine, posée sans pieds, à 70°, sur un berceau à roulettes contre un mur. 1,31 m depuis le mur × 1,6 m, 2,13 m de haut, 1330 × 1170 mm de zone de travail, ≈ 6 200 € TTC. Elle s'agrandit plus tard le long du mur. Ses listes de commande sont dans `bom/variantes/demi-fab-inclinee/commandes/`.
 
 - [x] Récupérer les fichiers officiels (nomenclatures, STEP, schémas, notice)
 - [x] Liste d'achat aplatie avec catégories
 - [x] DXF des plaques acier + STEP des tôles pliées
-- [x] Chiffrer la liste d'achat pour la France : ~7 210 € TTC pour la Fab complète, ≈ 5 730 € pour la demi-Fab, voir `docs/budget.md`
+- [x] Chiffrer la liste d'achat pour la France : ~7 210 € TTC pour la Fab complète, ≈ 5 730 € pour la demi-Fab, ≈ 6 200 € pour la demi-Fab inclinée, voir `docs/budget.md`
 - [x] Goussets : 14, positions relevées dans le STEP (`docs/verifications.md`)
 - [x] Profilés 30×60 de 1410 mm : 11, confirmé par le guide de montage officiel (`docs/verifications.md`, section 9)
 - [x] Fixation des boîtiers : posés à plat sur les deux traverses basses avant, comme dans le guide officiel pour ce châssis. Pattes facultatives, voir `docs/pieces-acier.md`
 - [x] Vérifier rainures, cornières et crémaillère dans le STEP : voir `docs/verifications.md`
 - [ ] Régler les points restants de `docs/budget.md`. Faits : vis X (1500 mm confirmés), poulie Y (5M 80 dents), implantation du boîtier. Plan de câblage rédigé (`docs/plan-cablage.md`, choix faits dans le lot K). Fiche d'usinage du pignon-poulie (`docs/pignon-poulie.md`). Restent : trouver l'atelier (pignon-poulie, brochage des poulies moteur), devis de port
 - [ ] Devis réel découpe laser et pliage. Dossier prêt à envoyer : `docs/devis-decoupe.md`
-- [x] Choix de la version : demi-Fab, pour un garage (`docs/demi-fab.md`)
-- [ ] Profilés : coupe à longueur + taraudage M6 aux extrémités. Fiche de la demi-Fab prête dans `docs/demi-fab.md`
+- [x] Choix de la version : demi-Fab inclinée, pour un garage de 2,40 m sous plafond (`docs/demi-fab-inclinee.md`)
+- [x] Berceau incliné : géométrie, stabilité, goussets à découper, frein du moteur X (`scripts/make_cradle.py`)
+- [ ] Profilés : coupe à longueur + taraudage M6 aux extrémités. Fiche complète, berceau compris, dans `docs/demi-fab-inclinee.md`
 - [ ] Électronique : carte des fins de course. Redessinée, Gerber prêts et vérifiés sur le plan Neutrik (`docs/carte-fins-de-course.md`) : à faire fabriquer
 - [x] Choix du contrôle : PlanetCNC Mk3/4 sur le Raspberry Pi 5 (comme l'original), moteurs en boucle fermée
 - [x] Réglages du logiciel : profil PlanetCNC de Mekanika résumé et adapté (`docs/reglages-planetcnc.md`)
@@ -114,6 +119,7 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 - **La broche est remplacée par une affleureuse Makita** déjà possédée, sur un support Ø65. La broche 2,2 kW et son variateur restent l'évolution prévue ; les tôles du boîtier VFD sont reportées à ce moment-là.
 - **Le châssis suit l'ancienne version**, celle du modèle 3D publié. Le guide de montage en ligne décrit la nouvelle : les écarts sont listés dans `docs/notes-de-montage.md`.
 - **Carte des fins de course :** Mekanika ne publie que le schéma. La carte est redessinée dans `cad/pcb-fins-de-course/`, mais elle n'a pas encore été fabriquée ni essayée.
+- **Version inclinée :** c'est une conception propre à ce projet, que personne n'a encore montée. Le moteur X à frein et les roulettes restent à choisir, et le frein est à tester avant de monter la Makita (`docs/demi-fab-inclinee.md`).
 - **PlanetCNC n'est pas libre.** Le contrôleur Mk3/4 et sa licence sont à acheter chez PlanetCNC. Le projet le garde, comme l'original : grblHAL a été étudié puis écarté (voir `docs/budget.md`).
 
 ## Licence
