@@ -10,6 +10,6 @@ Gantry back plate v12,1,flat,8.0,550.0 x 200.0,Fab Gantry V2 v40,dxf/Gantry_back
 Gantry_V2 v25,2,flat,10.0,432.0 x 300.0,Fab Gantry V2 v40,dxf/Gantry_V2_v25_t10mm_x2.dxf step/Gantry_V2_v25_t10mm_x2.step
 Limit switches support 02 v15,4,flat,8.0,80.0 x 120.0,Fab Table Frame V2 v46 > Rack + Rail + Profile,dxf/Limit_switches_support_02_v15_t8mm_x4.dxf step/Limit_switches_support_02_v15_t8mm_x4.step
 Nut Offset bracket v2,2,flat,8.0,52.0 x 40.0,Fab X Carriage V2 v22,dxf/Nut_Offset_bracket_v2_t8mm_x2.dxf step/Nut_Offset_bracket_v2_t8mm_x2.step
-Rack & Pinion drive plate_04 v21,2,flat,8.0,286.0 x 151.8,Motor & Pinion Assembly Right V2 v25,dxf/Rack_Pinion_drive_plate_04_v21_t8mm_x2.dxf step/Rack_Pinion_drive_plate_04_v21_t8mm_x2.step
+Rack & Pinion drive plate_04 v21,2,flat,8.0,304.4 x 157.7,Motor & Pinion Assembly Right V2 v25,dxf/Rack_Pinion_drive_plate_04_v21_t8mm_x2.dxf step/Rack_Pinion_drive_plate_04_v21_t8mm_x2.step
 Spindle plate,1,flat,8.0,117.8 x 110.0,Fab Z Carriage V2 v12 > Fab XL - VFD Spindle Plate v3,dxf/Spindle_plate_t8mm_x1.dxf step/Spindle_plate_t8mm_x1.step
-Triangulation v6,14,flat,8.0,394.3 x 30.0,Fab Table Frame V2 v46 > Gusset Plates  > Gusset plate,dxf/Triangulation_v6_t8mm_x14.dxf step/Triangulation_v6_t8mm_x14.step
+Triangulation v6,14,flat,8.0,396.7 x 30.0,Fab Table Frame V2 v46 > Gusset Plates  > Gusset plate,dxf/Triangulation_v6_t8mm_x14.dxf step/Triangulation_v6_t8mm_x14.step

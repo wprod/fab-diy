@@ -30,7 +30,7 @@ fab-diy/
 │       ├── vfd-cu/          Boîtier du variateur : base + capot (tôle pliée)
 │       ├── berceau/         Berceau de la variante inclinée : goussets (DXF), liste de coupe des profilés
 │       ├── devis/           Dossier de demande de devis : zip des fichiers et liste des pièces
-│       ├── diy/             Pièces redessinées : pattes de fixation des boîtiers (DXF + plan de pose)
+│       ├── diy/             Pièces redessinées : plaques de roulette, pattes de fixation des boîtiers
 │       └── preview.png      Aperçu de tous les DXF
 ├── docs/
 │   ├── notes-de-montage.md  Ce qui diffère du guide de montage officiel pour cette machine, gabarits à faire
@@ -54,8 +54,9 @@ fab-diy/
 │   ├── make_orders.py       Listes de commande par fournisseur, à partir de la BOM
 │   ├── make_laser_quote.py  Dossier de devis laser : liste des pièces et zip des fichiers
 │   ├── make_cu_bracket.py   Patte de fixation des boîtiers : DXF et plan de pose
+│   ├── make_caster_plate.py Plaque de roulette (pied 30×60 → roulette Motedis FM-60) : DXF et aperçu
 │   ├── make_cradle.py       Berceau de la variante inclinée : cotes, stabilité, goussets, plans
-│   ├── extract_steel.py     STEP → DXF (plaques) / STEP (tôles pliées)
+│   ├── extract_steel.py     STEP → DXF (plaques, chaque trou à son plus petit diamètre) / STEP (tôles pliées)
 │   └── preview_dxf.py       Planche d'aperçu des DXF
 ├── upstream/fab/            Clone du dépôt officiel (nomenclatures, schémas, notice)
 └── LICENSES/                CERN-OHL-S-2.0 et CC-BY-SA-4.0 (licences d'origine)
@@ -86,6 +87,7 @@ python3 scripts/flatten_bom.py && python3 scripts/price_bom.py && python3 script
 .venv/bin/python scripts/make_limits_pcb.py    # carte des fins de course : Gerber, perçage, aperçu
 .venv/bin/python scripts/make_cradle.py        # berceau de la variante inclinée : cotes, goussets, plans
 .venv/bin/python scripts/make_cu_bracket.py    # patte de boîtier facultative : DXF, plan de pose
+.venv/bin/python scripts/make_caster_plate.py  # plaque de roulette : DXF, aperçu
 python3 scripts/make_laser_quote.py            # dossier de devis laser : liste et zip
 ```
 
@@ -93,12 +95,12 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 
 **Par où commencer : [`docs/plan-d-action.md`](docs/plan-d-action.md).**
 
-**Version retenue : la [demi-Fab](docs/demi-fab.md) à plat, sur roulettes** : la moitié avant de la machine, 1,9 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 820 € TTC. Elle se range dans un coin du garage et s'agrandit plus tard en Fab complète (≈ 1 700 €). Ses listes de commande sont dans `bom/variantes/demi-fab/commandes/`. Une [variante inclinée](docs/demi-fab-inclinee.md) a été étudiée puis écartée.
+**Version retenue : la [demi-Fab](docs/demi-fab.md) à plat, sur roulettes** : la moitié avant de la machine, 1,9 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 780 € TTC. Elle se range dans un coin du garage et s'agrandit plus tard en Fab complète (≈ 1 670 €). Ses listes de commande sont dans `bom/variantes/demi-fab/commandes/`. Une [variante inclinée](docs/demi-fab-inclinee.md) a été étudiée puis écartée.
 
 - [x] Récupérer les fichiers officiels (nomenclatures, STEP, schémas, notice)
 - [x] Liste d'achat aplatie avec catégories
 - [x] DXF des plaques acier + STEP des tôles pliées
-- [x] Chiffrer la liste d'achat pour la France : ~7 210 € TTC pour la Fab complète, ≈ 5 820 € pour la demi-Fab sur roulettes, ≈ 6 200 € pour la variante inclinée, voir `docs/budget.md`
+- [x] Chiffrer la liste d'achat pour la France : ~7 210 € TTC pour la Fab complète, ≈ 5 780 € pour la demi-Fab sur roulettes, ≈ 6 200 € pour la variante inclinée, voir `docs/budget.md`
 - [x] Goussets : 14, positions relevées dans le STEP (`docs/verifications.md`)
 - [x] Profilés 30×60 de 1410 mm : 11, confirmé par le guide de montage officiel (`docs/verifications.md`, section 9)
 - [x] Fixation des boîtiers : posés à plat sur les deux traverses basses avant, comme dans le guide officiel pour ce châssis. Pattes facultatives, voir `docs/pieces-acier.md`

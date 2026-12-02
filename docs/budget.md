@@ -19,7 +19,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 
 ## Total
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 5 820 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 384 €, roulettes comprises, détaillés dans sa page.
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 5 780 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 430 €, roulettes comprises, détaillés dans sa page.
 
 | | Montant TTC |
 |---|---|
@@ -28,7 +28,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | dont estimations | 2 278 € (acier découpé, sécurité électrique, articles AliExpress, port) |
 | Avec 10 % d'imprévus (fils, outillage, oublis) | ≈ 7 930 € |
 | Variante économique (voir plus bas) | ≈ 5 660 € |
-| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 5 820 € (+ ≈ 1 700 € pour l'agrandir) |
+| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 5 780 € (+ ≈ 1 670 € pour l'agrandir) |
 | [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 200 € |
 | Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 430 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
@@ -131,7 +131,7 @@ La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissa
 - Dold Mechatronik : ~2 600 €, en deux commandes (profilés via aluprofile-express.de, et mécanique : 2 crémaillères de 1 m, pignons, accouplements).
 - Sorotec : 887 € (rails, patins, paliers, port compris).
 - DamenCNC : ~810 € (2 crémaillères de 2 m, port compris).
-- Découpe laser : ~590 € (acier, plaques de pied et port estimé).
+- Découpe laser : ~590 € (acier, plaques de pied et port estimé ; ≈ 590 € aussi pour la demi-Fab, avec les plaques de roulette).
 - AliExpress : ~430 €.
 - StepperOnline : 452 € (4 kits en boucle fermée, rallonges, port compris).
 - PlanetCNC : 240 € (carte Mk3/4, licence, port).

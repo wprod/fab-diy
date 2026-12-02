@@ -10,8 +10,8 @@ Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié ava
 |---|---|---|
 | Au sol, hors tout | **≈ 1,9 × 1,6 m** | ≈ 1,9 × 3,15 m |
 | Zone de travail | ≈ 1330 × **1170** mm | 1330 × 2700 mm |
-| Prix TTC estimé, roulettes comprises | **≈ 5 820 €** | ≈ 7 205 € |
-| Agrandissement, plus tard | ≈ 1 700 € | — |
+| Prix TTC estimé, roulettes comprises | **≈ 5 780 €** | ≈ 7 205 € |
+| Agrandissement, plus tard | ≈ 1 670 € | — |
 
 Construire en deux fois coûte environ **170 € de plus** que tout faire d'un coup, roulettes mises à part. L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).
 
@@ -38,8 +38,8 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab.csv`](../bom/chiffrage/variant
 | Brosses de protection des longerons | 4 × 1,5 m | 2 × 1,5 m | 29 € |
 | Port des profilés (Dold) | tranche jusqu'à 120 kg | tranche jusqu'à 90 kg | 20 € |
 | Chaîne porte-câbles | 4 sachets | 3 sachets | 20 € |
-| Appuis au sol | 6 pieds réglables (2 lots de 4) | 4 roulettes à patin | − 93 € |
-| **Total** | | | **1 384 €** |
+| Appuis au sol | 6 pieds réglables et 6 plaques de pied | 4 roulettes FM-60 sur plaques d'acier | − 40 € |
+| **Total** | | | **1 430 €** |
 
 Les quantités de la moitié arrière ont été comptées pièce par pièce dans le modèle 3D : une cornière, une vis ou un écrou compte pour la moitié arrière s'il touche une pièce de la moitié arrière. Les marges de la nomenclature sont gardées.
 
@@ -48,18 +48,24 @@ Les quantités de la moitié arrière ont été comptées pièce par pièce dans
 Ces pièces sont achetées comme pour la Fab complète, même si une partie attend dans un placard :
 
 1. **Les 4 rails Y** (et les 2 rails X), en une seule commande Sorotec. Les deux rails d'un même côté doivent être appairés pour s'abouter sans marche : deux rails commandés plus tard ne le seront pas. 2 rails attendent l'agrandissement (147 €).
-2. **Les 14 goussets et les 6 plaques de pied**, découpés avec le reste de l'acier. Le dossier de découpe laser ne change pas ([devis-decoupe.md](devis-decoupe.md)). 6 goussets et 2 plaques attendent ; les faire découper seuls plus tard coûterait plus cher en frais fixes et en port.
+2. **Les 14 goussets et les 6 plaques de roulette**, découpés avec le reste de l'acier. Le dossier de découpe laser ne change pas ([devis-decoupe.md](devis-decoupe.md)). 6 goussets et 2 plaques de roulette attendent ; les faire découper seuls plus tard coûterait plus cher en frais fixes et en port.
 3. **Les câbles moteur et capteurs à la longueur de la Fab complète** : le surplus reste enroulé dans le boîtier.
 4. **Les 2 profilés 30×120 taraudés aux deux bouts**, et non à un seul : voir plus bas.
 
 ## Sur roulettes
 
-La demi-Fab repose sur **4 roulettes à patin de calage**, à la place des pieds réglables. Elles se vissent dans les plaques de pied, taraudées M12 comme pour les pieds d'origine, avec un contre-écrou.
+La demi-Fab repose sur **4 roulettes à patin de calage Motedis FM-60** (250 kg chacune, 85 mm de haut, 51 € TTC les 4), à la place des pieds réglables.
+
+![Plaque de roulette](../cad/steel/diy/plaque-roulette.png)
+
+- **La plaque de roulette** remplace la plaque de pied d'origine : acier de 8 mm, 73 × 73 mm, découpée avec le reste de l'acier (`cad/steel/diy/`, `scripts/make_caster_plate.py`).
+- **Elle se visse au bout du pied** par 2 vis M6×16 à tête fraisée, dans les deux taraudages M6 du profilé, comme la plaque d'origine. Les trous sont fraisés côté roulette, pour que les têtes soient noyées.
+- **La roulette se visse sous la plaque** par 4 vis M6×16, à travers sa platine (4 trous à 58 × 58 mm, d'après le plan Motedis) dans 4 taraudages M6 de la plaque. Les bouts de vis dépassent de 8 mm à côté du pied, pas dessous.
 
 - **Hors usage**, pousser la machine dans un coin du garage : 1,9 × 1,6 m au sol, et environ 0,5 m de haut libre sous la table pour ranger les plaques.
 - **Pour travailler**, la tirer de 60 cm pour tourner autour, puis **descendre les patins** : la machine ne doit jamais usiner sur ses roues.
 - **Toujours la remettre au même endroit.** Un sol de garage n'est jamais parfaitement plat : une roulette plus haute que les autres vrillerait légèrement la table. La mise à niveau se fait une fois, avec les patins, puis ne bouge plus.
-- Roulettes à prendre : au moins 100 kg chacune, tige filetée M12, patin intégré. Elles rehaussent la table d'environ 5 cm par rapport aux pieds réglables.
+- La table se retrouve à peu près à la même hauteur qu'avec les pieds réglables.
 
 ## Fiche de coupe des profilés (demi-Fab)
 
@@ -121,7 +127,7 @@ La zone de travail fait environ 1330 × 1170 mm. Une plaque de 2500 × 1220 se c
 
 ## L'agrandissement, le jour venu
 
-**À acheter (≈ 1 700 €) :**
+**À acheter (≈ 1 670 €) :**
 
 - profilés : 2 × 30×120 de 1530 (taraudés à un seul bout, comme dans la Fab complète), 5 × 30×60 de 1410, 2 × 60×60 de 1410, 2 pieds de 600, avec leur port (≈ 530 €) ;
 - 2 barres Gambini de 2 m chez DamenCNC, avec leur port (≈ 810 €) ;
@@ -129,7 +135,7 @@ La zone de travail fait environ 1330 × 1170 mm. Une plaque de 2500 × 1220 se c
 - 3 m de brosse de 30 mm, 1 sachet de chaîne porte-câbles, 2 roulettes à patin pour les pieds arrière ;
 - 1 panneau de MDF et 25 inserts pour le martyr.
 
-Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de pied.
+Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de roulette.
 
 **À faire :**
 
