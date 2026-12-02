@@ -19,9 +19,8 @@ STEEL = ROOT / "cad" / "steel"
 OUT = STEEL / "devis"
 
 # Boîtier VFD : reporté tant que la Makita sert de broche (bom/chiffrage/lot-K-cablage.csv).
-ASSEMBLIES = ["fab", "fab-cu", "berceau"]  # berceau : demi-Fab inclinée (scripts/make_cradle.py)
-QTY = {"Triangulation v6": 0,    # demi-Fab inclinée : le berceau tient la table (14 pour une Fab à plat)
-       "Foot Plate 3060 M6 v2": 0}  # demi-Fab inclinée : pas de pieds, donc pas de plaque de pied
+ASSEMBLIES = ["fab", "fab-cu"]  # + "berceau" pour la variante inclinée (scripts/make_cradle.py)
+QTY = {"Triangulation v6": 14}  # 14 goussets (STEP), la nomenclature en compte 12 ; 0 pour la variante inclinée
 # Reprises après découpe, par début de nom de pièce (relevées dans docs/pieces-acier.md).
 REWORK = {
     "Fab XL - Z_plate": "8 trous Ø5,04 à tarauder M6",
@@ -32,7 +31,7 @@ REWORK = {
     "Spindle plate": "percée pour une broche Ø80 ; trous du support Makita Ø65 à percer à la main",
     "Fab Control Unit": "tôle pliée : le développé est à calculer par le découpeur ; écrous à sertir M3 à poser",
     "Cable chain support": "tôle pliée, 1 pli",
-    "Berceau gousset": "berceau de la demi-Fab inclinée (version retenue) ; inutile pour une machine à plat",
+    "Berceau gousset": "berceau de la variante inclinée ; inutile pour la machine à plat",
 }
 EXTRA: list[dict] = []  # la patte de boîtier redessinée (cad/steel/diy) est facultative : hors devis
 

@@ -90,7 +90,7 @@ Tout cela correspond au [plan de câblage](plan-cablage.md) et à la [carte des 
 | Vitesse de broche | PWM sur OUT6, 24 000 tr/min | sans effet avec la Makita : sa vitesse se règle à la molette |
 | Marche broche | OUT1, 5 s de temporisation | inchangé : OUT1 commande le relais de la Makita |
 | Alarme des drivers | absente | les 4 sorties en série sur IN4 ([plan-cablage.md](plan-cablage.md)) : affecter IN4 à l'arrêt d'urgence logiciel, active quand la boucle s'ouvre |
-| Frein du moteur X, version inclinée | absent | le module relais du frein suit la sortie ENA de l'axe X : vérifier que ENA tombe à chaque arrêt, avec les tests de [demi-fab-inclinee.md](demi-fab-inclinee.md) |
+| Frein du moteur X, variante inclinée seulement | absent | le module relais du frein suit la sortie ENA de l'axe X : vérifier que ENA tombe à chaque arrêt, avec les tests de [demi-fab-inclinee.md](demi-fab-inclinee.md) |
 | Vitesses et accélérations | prévues pour des moteurs en boucle ouverte | garder ces valeurs pour commencer, ne les augmenter qu'après essais |
 | Course Y, en [demi-Fab](demi-fab.md) | 5 à 2700 mm | environ 5 à 1170 mm, à relever au premier essai |
 

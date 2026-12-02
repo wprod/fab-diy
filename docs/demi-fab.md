@@ -1,6 +1,6 @@
 # Demi-Fab : la moitié avant, agrandissable plus tard
 
-> **Version retenue : la [demi-Fab inclinée](demi-fab-inclinee.md)**, c'est-à-dire la table de cette demi-Fab, sans pieds, posée à 70° sur un berceau à roulettes. Cette page reste la base : la version inclinée en reprend tout, sauf ce que sa page indique.
+> **C'est la version retenue**, montée sur 4 roulettes à patin (voir plus bas). Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée : elle ne gagnait qu'environ 1 m² au sol, pour 370 € de plus et une conception non éprouvée.
 
 Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié avant de la machine. Le jour où la place le permet, on ajoute la moitié arrière sans rien démonter.
 
@@ -10,10 +10,10 @@ Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié ava
 |---|---|---|
 | Au sol, hors tout | **≈ 1,9 × 1,6 m** | ≈ 1,9 × 3,15 m |
 | Zone de travail | ≈ 1330 × **1170** mm | 1330 × 2700 mm |
-| Prix TTC estimé | **≈ 5 730 €** | ≈ 7 205 € |
-| Agrandissement, plus tard | ≈ 1 650 € | — |
+| Prix TTC estimé, roulettes comprises | **≈ 5 820 €** | ≈ 7 205 € |
+| Agrandissement, plus tard | ≈ 1 700 € | — |
 
-Construire en deux fois coûte donc environ **170 € de plus** que tout faire d'un coup (5 730 + 1 650 ≈ 7 375 €). L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).
+Construire en deux fois coûte environ **170 € de plus** que tout faire d'un coup, roulettes mises à part. L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).
 
 La largeur de 1,9 m compte les moteurs Y, qui dépassent d'environ 13 cm de chaque côté (ils ne sont pas dans le modèle 3D ; longueur prise sur la fiche du moteur). Prévoir environ 60 cm libres autour de la machine pour charger une plaque et tourner autour, soit un espace d'environ 2,5 × 2,2 m.
 
@@ -38,8 +38,8 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab.csv`](../bom/chiffrage/variant
 | Brosses de protection des longerons | 4 × 1,5 m | 2 × 1,5 m | 29 € |
 | Port des profilés (Dold) | tranche jusqu'à 120 kg | tranche jusqu'à 90 kg | 20 € |
 | Chaîne porte-câbles | 4 sachets | 3 sachets | 20 € |
-| Pieds réglables | 2 lots de 4 | 1 lot de 4 | 7 € |
-| **Total** | | | **1 477 €** |
+| Appuis au sol | 6 pieds réglables (2 lots de 4) | 4 roulettes à patin | − 93 € |
+| **Total** | | | **1 384 €** |
 
 Les quantités de la moitié arrière ont été comptées pièce par pièce dans le modèle 3D : une cornière, une vis ou un écrou compte pour la moitié arrière s'il touche une pièce de la moitié arrière. Les marges de la nomenclature sont gardées.
 
@@ -51,6 +51,15 @@ Ces pièces sont achetées comme pour la Fab complète, même si une partie atte
 2. **Les 14 goussets et les 6 plaques de pied**, découpés avec le reste de l'acier. Le dossier de découpe laser ne change pas ([devis-decoupe.md](devis-decoupe.md)). 6 goussets et 2 plaques attendent ; les faire découper seuls plus tard coûterait plus cher en frais fixes et en port.
 3. **Les câbles moteur et capteurs à la longueur de la Fab complète** : le surplus reste enroulé dans le boîtier.
 4. **Les 2 profilés 30×120 taraudés aux deux bouts**, et non à un seul : voir plus bas.
+
+## Sur roulettes
+
+La demi-Fab repose sur **4 roulettes à patin de calage**, à la place des pieds réglables. Elles se vissent dans les plaques de pied, taraudées M12 comme pour les pieds d'origine, avec un contre-écrou.
+
+- **Hors usage**, pousser la machine dans un coin du garage : 1,9 × 1,6 m au sol, et environ 0,5 m de haut libre sous la table pour ranger les plaques.
+- **Pour travailler**, la tirer de 60 cm pour tourner autour, puis **descendre les patins** : la machine ne doit jamais usiner sur ses roues.
+- **Toujours la remettre au même endroit.** Un sol de garage n'est jamais parfaitement plat : une roulette plus haute que les autres vrillerait légèrement la table. La mise à niveau se fait une fois, avec les patins, puis ne bouge plus.
+- Roulettes à prendre : au moins 100 kg chacune, tige filetée M12, patin intégré. Elles rehaussent la table d'environ 5 cm par rapport aux pieds réglables.
 
 ## Fiche de coupe des profilés (demi-Fab)
 
@@ -100,7 +109,7 @@ On suit le guide officiel et [notes-de-montage.md](notes-de-montage.md), pour la
 - **Chemin de câbles Y (chapitre 9, étape 3) :** le guide le pose entre le pied du milieu et le pied arrière, à 150 mm sous le longeron. Ici, le poser de la même façon entre le **pied avant et le pied du milieu** : l'écart est le même (1470 mm), le chemin de câbles de 1,5 m et ses 2 supports ne changent pas.
 - **Chaîne porte-câbles Y (étapes 4 et 6) :** environ 1,2 m au lieu de 1,9. Comme dans le guide, son bout fixe se pose dans le chemin de câbles, au milieu de la course (environ 0,7 m derrière le pied avant), et elle s'étend vers l'arrière. Vérifier qu'elle suit le portique d'un bout à l'autre avant de serrer les colliers.
 - **Brosses de 30 mm (chapitre 8, étape 7) :** dans la rainure du dessus des 2 longerons 30×120.
-- **Mise à niveau :** par les 4 pieds.
+- **Mise à niveau :** par les patins des 4 roulettes, à l'endroit où la machine travaillera.
 
 ## Réglages PlanetCNC
 
@@ -112,12 +121,12 @@ La zone de travail fait environ 1330 × 1170 mm. Une plaque de 2500 × 1220 se c
 
 ## L'agrandissement, le jour venu
 
-**À acheter (≈ 1 650 €) :**
+**À acheter (≈ 1 700 €) :**
 
 - profilés : 2 × 30×120 de 1530 (taraudés à un seul bout, comme dans la Fab complète), 5 × 30×60 de 1410, 2 × 60×60 de 1410, 2 pieds de 600, avec leur port (≈ 530 €) ;
 - 2 barres Gambini de 2 m chez DamenCNC, avec leur port (≈ 810 €) ;
 - 18 cornières de 30, 24 cornières de 60, 50 écrous coulissants M5 et 136 M6, environ 140 vis M6×16 et 140 rondelles larges (≈ 180 €) ;
-- 3 m de brosse de 30 mm, 1 sachet de chaîne porte-câbles, 1 lot de pieds réglables ;
+- 3 m de brosse de 30 mm, 1 sachet de chaîne porte-câbles, 2 roulettes à patin pour les pieds arrière ;
 - 1 panneau de MDF et 25 inserts pour le martyr.
 
 Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de pied.

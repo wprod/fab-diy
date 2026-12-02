@@ -146,13 +146,13 @@ flowchart LR
 | Sortie du bouton marche | bobine du contacteur (A1) ; A2 au 0 V |
 | GX12 « E-Stop » broches 1 et 2 | contact NF n° 2 de l'arrêt d'urgence, comme l'original |
 
-- Le connecteur « Input 3 » ne va donc plus à l'entrée IN3 du PlanetCNC : il sert à la boucle de la bobine. « Input 2 » reste libre ; dans la [demi-Fab inclinée](demi-fab-inclinee.md), il alimente le frein du moteur X.
+- Le connecteur « Input 3 » ne va donc plus à l'entrée IN3 du PlanetCNC : il sert à la boucle de la bobine. « Input 2 » reste libre ; dans la [variante inclinée](demi-fab-inclinee.md), il alimenterait le frein du moteur X.
 - Un seul câble de 4 conducteurs part du bouton d'arrêt d'urgence et se termine par deux fiches GX12 2 broches.
 - Le bouton marche est sur le boîtier de commande (perçage Ø22).
 
-### Demi-Fab inclinée : frein du moteur X
+### Variante inclinée seulement : frein du moteur X
 
-La version retenue est inclinée à 70° : sans frein, le chariot X descendrait à chaque coupure. Détail et tests dans [demi-fab-inclinee.md](demi-fab-inclinee.md).
+Si la machine est un jour inclinée à 70°, le chariot X descendrait à chaque coupure sans frein. Détail et tests dans [demi-fab-inclinee.md](demi-fab-inclinee.md). Rien de tout cela pour la version retenue, à plat.
 
 | De | Vers |
 |---|---|

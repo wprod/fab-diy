@@ -2,7 +2,7 @@
 
 Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab-diy-bom.csv). Prix TTC France, port compris quand il est chiffré.
 
-**Version retenue : la demi-Fab inclinée.** Ses listes sont dans [`../variantes/demi-fab-inclinee/commandes/`](../variantes/demi-fab-inclinee/commandes/README.md). Celles-ci, pour la Fab complète, servent de référence pour l'agrandissement.
+**Version retenue : la demi-Fab à plat.** Ses listes sont dans [`../variantes/demi-fab/commandes/`](../variantes/demi-fab/commandes/README.md). Celles-ci, pour la Fab complète, servent de référence pour l'agrandissement.
 
 | Fournisseur | Articles | Total TTC | dont estimé | Liste |
 |---|---:|---:|---:|---|

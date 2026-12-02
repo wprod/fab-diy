@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BOM = ROOT / "bom" / "fab-diy-bom.csv"
 OUT = ROOT / "bom" / "commandes"
 VARIANTES = ROOT / "bom" / "variantes"
-LABELS = {"demi-fab": "demi-Fab à plat", "demi-fab-inclinee": "demi-Fab inclinée (version retenue)"}
+LABELS = {"demi-fab": "demi-Fab à plat (version retenue)", "demi-fab-inclinee": "demi-Fab inclinée (variante)"}
 SKIP = {"", "—", "Déjà possédé"}
 COLS = ["ref_mekanika", "designation", "produit", "quantite_achat", "prix_unitaire_ttc_eur",
         "total_ttc_eur", "confiance", "lien", "notes"]
@@ -63,8 +63,8 @@ def orders(bom: Path, out: Path, title: str, note: str = "") -> None:
 
 def main() -> None:
     orders(BOM, OUT, "Listes de commande par fournisseur : Fab complète",
-           "**Version retenue : la demi-Fab inclinée.** Ses listes sont dans "
-           "[`../variantes/demi-fab-inclinee/commandes/`](../variantes/demi-fab-inclinee/commandes/README.md). "
+           "**Version retenue : la demi-Fab à plat.** Ses listes sont dans "
+           "[`../variantes/demi-fab/commandes/`](../variantes/demi-fab/commandes/README.md). "
            "Celles-ci, pour la Fab complète, servent de référence pour l'agrandissement.")
     for bom in sorted(VARIANTES.glob("*/fab-diy-bom.csv")):
         name = bom.parent.name
