@@ -1,6 +1,8 @@
 # Demi-Fab inclinée : la table de la demi-Fab sur un berceau à roulettes
 
-**C'est la version retenue.** La table de la [demi-Fab](demi-fab.md) est posée, sans pieds, sur un berceau à roulettes incliné à 70°, contre un mur du garage. C'est le berceau qui la tient.
+**Variante étudiée, non retenue.** La version retenue est la [demi-Fab](demi-fab.md) à plat, sur roulettes : l'inclinaison ne gagnait qu'environ 1 m² au sol une fois compté l'espace pour travailler, pour 370 € de plus, une conception non éprouvée, un frein sur l'axe X et une plaque à brider systématiquement. Cette page reste valable si le besoin d'incliner la machine se confirme un jour.
+
+Ici, la table de la demi-Fab est posée, sans pieds, sur un berceau à roulettes incliné à 70°, contre un mur du garage. C'est le berceau qui la tient.
 
 ![Demi-Fab inclinée, vue de côté](img/demi-fab-inclinee.png)
 
@@ -11,7 +13,7 @@
 | Hauteur | **2,13 m**, soit 27 cm sous ton plafond de 2,40 m | ≈ 1,25 m |
 | Zone de travail | 1330 × 1170 mm, de 0,74 m à 1,77 m de haut | la même, à plat, à ≈ 0,8 m du sol |
 | Accès | par l'avant seulement | tout autour |
-| Prix TTC estimé | **≈ 6 200 €** | ≈ 5 730 € |
+| Prix TTC estimé | **≈ 6 200 €** | ≈ 5 820 € |
 
 Les cotes viennent de `scripts/make_cradle.py`, à partir du modèle 3D et de la fiche des moteurs NEMA 34 (134,5 mm de long, codeur compris).
 
@@ -54,13 +56,14 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab-inclinee.csv`](../bom/chiffrag
 | Cadre arrière et longerons au sol, à la place des longerons et traverses basses | + 21 € |
 | Cales de 120 mm à la place des pieds de 600 mm | − 56 € |
 | Goussets : 8 pour le berceau à la place des 14 de la machine | − 87 € (estimé) |
-| Sans pieds réglables, plaques de pied ni consoles | − 43 € |
+| Sans plaques de pied ni consoles | − 36 € |
 | Cornières, écrous, vis du berceau | + 82 € |
-| 4 roulettes à patin de calage | + 100 € (estimé) |
 | Moteur X à frein, relais et câble du frein | + 68 € (estimé) |
 | Butée de plaque, ancrage au mur | + 20 € (estimé) |
 | Port des profilés : tranche jusqu'à 120 kg | + 20 € |
-| **Total** | **+ 468 €** |
+| **Total** | **+ 374 €** |
+
+Les 4 roulettes à patin sont communes aux deux versions.
 
 Pour remettre un jour la machine à plat, il faudrait racheter les pieds, le cadre bas et les goussets (environ 350 €).
 
