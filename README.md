@@ -8,7 +8,7 @@ Cette version s'écarte de l'original sur quatre points : moteurs en boucle ferm
 
 - Dépôt officiel : <https://github.com/mekanika-dev/fab>
 - Guide de montage : <https://support.mekanika.io/products/fab-cnc>
-- Modèle 3D dans le navigateur : [Fab](https://a360.co/4mOqgvm), [boîtier de commande](https://a360.co/46sqwel)
+- Modèle 3D d'origine dans le navigateur : [Fab](https://a360.co/4mOqgvm), [boîtier de commande](https://a360.co/46sqwel) ; celui de cette machine : [`cad/modele-3d/`](cad/modele-3d/README.md)
 - Discord Mekanika : <https://discord.gg/n7RsBtUdGc>
 
 ## Contenu
@@ -24,6 +24,7 @@ fab-diy/
 │   ├── source/              STEP officiels (Git LFS, ~280 Mo, non versionnés)
 │   ├── pcb-fins-de-course/  Carte des fins de course : Gerber, perçage, aperçu
 │   ├── gabarits/            Gabarit de montage officiel (DXF, PMMA 3 mm, 60 × 60 mm)
+│   ├── modele-3d/           Modèle 3D de cette machine (demi-Fab, Z350, Makita, roulettes) et sa visionneuse
 │   └── steel/               Pièces acier extraites des STEP
 │       ├── fab/             Machine : 13 DXF + STEP par pièce + parts.csv
 │       ├── fab-cu/          Boîtier de commande : base + capot (tôle pliée)
@@ -57,6 +58,8 @@ fab-diy/
 │   ├── make_caster_plate.py Plaque de roulette (pied 30×60 → roulette Motedis FM-60) : DXF et aperçu
 │   ├── make_cradle.py       Berceau de la variante inclinée : cotes, stabilité, goussets, plans
 │   ├── extract_steel.py     STEP → DXF (plaques, chaque trou à son plus petit diamètre) / STEP (tôles pliées)
+│   ├── step_to_mesh.py      STEP → maillages en cache (étape 1 du modèle 3D)
+│   ├── make_3d_model.py     Modèle 3D de cette machine (étape 2) → cad/modele-3d/fab-diy.glb
 │   └── preview_dxf.py       Planche d'aperçu des DXF
 ├── upstream/fab/            Clone du dépôt officiel (nomenclatures, schémas, notice)
 └── LICENSES/                CERN-OHL-S-2.0 et CC-BY-SA-4.0 (licences d'origine)
@@ -89,6 +92,10 @@ python3 scripts/flatten_bom.py && python3 scripts/price_bom.py && python3 script
 .venv/bin/python scripts/make_cu_bracket.py    # patte de boîtier facultative : DXF, plan de pose
 .venv/bin/python scripts/make_caster_plate.py  # plaque de roulette : DXF, aperçu
 python3 scripts/make_laser_quote.py            # dossier de devis laser : liste et zip
+
+# 6. Modèle 3D de la machine (~4 min pour l'étape 1, quelques secondes pour l'étape 2)
+.venv/bin/python scripts/step_to_mesh.py "cad/source/FAB V1.0.stp" /tmp/fab-mesh.pkl
+.venv/bin/python scripts/make_3d_model.py /tmp/fab-mesh.pkl
 ```
 
 ## Feuille de route
