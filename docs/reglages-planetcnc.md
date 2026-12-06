@@ -1,9 +1,9 @@
 # Réglages PlanetCNC
 
 Mekanika publie ses profils PlanetCNC, c'est-à-dire tous les réglages du logiciel pour chaque machine.
-Cette page résume celui de la Fab Z250 et dit ce qu'il faut adapter pour cette version.
+Cette page résume celui de la Fab Z350, la hauteur d'axe Z retenue, et dit ce qu'il faut adapter pour cette version.
 
-- **Source :** « PlanetCNC Mekanika Profiles (for v4.x) », fichier `FAB-Z250 261005-V4_2.zip`, sur le [centre de téléchargement Mekanika](https://support.mekanika.io/download-center/cnc-milling). Lu le 14 novembre 2026.
+- **Source :** « PlanetCNC Mekanika Profiles (for v4.x) », fichier `FAB-Z350 261005-V4_2.zip`, sur le [centre de téléchargement Mekanika](https://support.mekanika.io/download-center/cnc-milling). Lu le 14 novembre 2026, revu le 6 décembre 2026. Il ne diffère du profil `FAB-Z250` que par la course de Z : 210 mm au lieu de 110 (capteur d'origine à 215 au lieu de 115, retour à 205 au lieu de 105, hauteur de changement d'outil à 205 au lieu de 105).
 - Le profil n'est pas copié dans ce dépôt : il appartient à Mekanika, et il contient un fichier de licence lié à leur contrôleur. Télécharge-le chez eux.
 - Il demande PlanetCNC TNG du 24 novembre 2025 ou plus récent.
 
@@ -53,7 +53,7 @@ Elles confirment aussi la mécanique : vis X au pas de 20 (SFS1620), vis Z au pa
 |---|---:|---:|---:|
 | Vitesse maximale | 250 mm/s (15 000 mm/min) | 250 mm/s | 50 mm/s (3 000 mm/min) |
 | Accélération | 250 mm/s² | 250 mm/s² | 250 mm/s² |
-| Course logicielle | 5 à 1335 mm | 5 à 2700 mm | 0 à 110 mm |
+| Course logicielle | 5 à 1335 mm | 5 à 2700 mm | 0 à 210 mm |
 
 Vitesse de déplacement rapide du programme : 18 000 mm/min.
 
@@ -77,7 +77,8 @@ Tout cela correspond au [plan de câblage](plan-cablage.md) et à la [carte des 
 
 - Ordre : Z d'abord (vers le haut), puis X, puis Y.
 - Vitesses : 2000 mm/min en approche, 1000 mm/min en reprise.
-- Après la prise d'origine : X et Y reculent à 10 mm, Z redescend à 105 mm.
+- Après la prise d'origine : X et Y reculent à 10 mm, Z redescend à 205 mm.
+- Changement d'outil : la broche monte à 205 mm.
 - Mise d'équerre du portique : sur l'axe Y, à 300 mm/min, avec un recul de 10 mm.
 
 ## Ce qu'il faut adapter pour cette version

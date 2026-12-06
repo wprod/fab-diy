@@ -1,6 +1,6 @@
 # Demi-Fab : la moitié avant, agrandissable plus tard
 
-> **C'est la version retenue**, montée sur 4 roulettes à patin (voir plus bas). Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée : elle ne gagnait qu'environ 1 m² au sol, pour 370 € de plus et une conception non éprouvée.
+> **C'est la version retenue**, montée sur 4 roulettes à patin (voir plus bas). Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée : elle ne gagnait qu'environ 1 m² au sol, pour 420 € de plus et une conception non éprouvée.
 
 Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié avant de la machine. Le jour où la place le permet, on ajoute la moitié arrière sans rien démonter.
 
@@ -10,8 +10,8 @@ Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié ava
 |---|---|---|
 | Au sol, hors tout | **≈ 1,9 × 1,6 m** | ≈ 1,9 × 3,15 m |
 | Zone de travail | ≈ 1330 × **1170** mm | 1330 × 2700 mm |
-| Prix TTC estimé, roulettes comprises | **≈ 5 780 €** | ≈ 7 205 € |
-| Agrandissement, plus tard | ≈ 1 670 € | — |
+| Prix TTC estimé, roulettes comprises | **≈ 5 790 €** | ≈ 7 170 € |
+| Agrandissement, plus tard | ≈ 1 620 € | — |
 
 Construire en deux fois coûte environ **170 € de plus** que tout faire d'un coup, roulettes mises à part. L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).
 
@@ -34,12 +34,12 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab.csv`](../bom/chiffrage/variant
 | Crémaillères | 2 × 2 m DamenCNC + 2 × 1 m Dold, port 126 € | 2 × 1 m Dold + 2 bouts provisoires de 0,5 m | 740 € |
 | Profilés | voir la fiche de coupe plus bas | 2 profilés sur 4 en 30×120, 6 sur 11 en 30×60, 4 sur 6 en 60×60, 4 pieds | 430 € |
 | Cornières, écrous, vis, rondelles | 38 + 50 cornières, 168 + 368 écrous | 20 + 26 cornières, 118 + 232 écrous | 163 € |
-| Martyr et inserts | 2 panneaux, 50 inserts | 1 panneau coupé en deux, 25 inserts | 67 € |
+| Martyr et inserts | 1 panneau, 50 inserts | le même panneau coupé en deux (une moitié attend l'agrandissement), 25 inserts | 18 € |
 | Brosses de protection des longerons | 4 × 1,5 m | 2 × 1,5 m | 29 € |
 | Port des profilés (Dold) | tranche jusqu'à 120 kg | tranche jusqu'à 90 kg | 20 € |
 | Chaîne porte-câbles | 4 sachets | 3 sachets | 20 € |
 | Appuis au sol | 6 pieds réglables et 6 plaques de pied | 4 roulettes FM-60 sur plaques d'acier | − 40 € |
-| **Total** | | | **1 430 €** |
+| **Total** | | | **1 380 €** |
 
 Les quantités de la moitié arrière ont été comptées pièce par pièce dans le modèle 3D : une cornière, une vis ou un écrou compte pour la moitié arrière s'il touche une pièce de la moitié arrière. Les marges de la nomenclature sont gardées.
 
@@ -78,7 +78,7 @@ La demi-Fab repose sur **4 roulettes à patin de calage Motedis FM-60** (250 kg 
 | M00060 | 60×60 | 1410 mm | **4** | aucun | 3 traverses de table, 1 traverse basse à la jonction |
 | M00059 | 30×60 | 1410 mm | **6** | aucun | 2 longerons bas, 2 traverses basses (boîtier), 2 traverses de table |
 | M00930 | 30×60 | 600 mm | **4** | 2 × M6, les deux bouts | Pieds avant et milieu |
-| M00055 | 30×30 | 240 mm | 2 | 1 × M6, les deux bouts | Supports de rail de l'axe Z (inchangé) |
+| M00055 | 30×30 | 340 mm | 2 | 1 × M6, les deux bouts | Supports de rail de l'axe Z (inchangé, Z350) |
 
 Environ 53 kg de profilés au lieu de 84.
 
@@ -127,15 +127,15 @@ La zone de travail fait environ 1330 × 1170 mm. Une plaque de 2500 × 1220 se c
 
 ## L'agrandissement, le jour venu
 
-**À acheter (≈ 1 670 €) :**
+**À acheter (≈ 1 620 €) :**
 
 - profilés : 2 × 30×120 de 1530 (taraudés à un seul bout, comme dans la Fab complète), 5 × 30×60 de 1410, 2 × 60×60 de 1410, 2 pieds de 600, avec leur port (≈ 530 €) ;
 - 2 barres Gambini de 2 m chez DamenCNC, avec leur port (≈ 810 €) ;
 - 18 cornières de 30, 24 cornières de 60, 50 écrous coulissants M5 et 136 M6, environ 140 vis M6×16 et 140 rondelles larges (≈ 180 €) ;
 - 3 m de brosse de 30 mm, 1 sachet de chaîne porte-câbles, 2 roulettes à patin pour les pieds arrière ;
-- 1 panneau de MDF et 25 inserts pour le martyr.
+- 25 inserts pour le martyr.
 
-Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de roulette.
+Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de roulette, la deuxième moitié du panneau de martyr.
 
 **À faire :**
 

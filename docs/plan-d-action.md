@@ -2,7 +2,7 @@
 
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 780 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 790 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
 
 - **listes de commande :** [`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md). Celles de [`bom/commandes/`](../bom/commandes/README.md) (Fab complète) et de la variante inclinée ne sont pas à utiliser ;
 - **fiche de coupe des profilés :** celle de [demi-fab.md](demi-fab.md), pas celle de profiles-coupe.md ;
@@ -48,12 +48,12 @@ La BOM s'arrête à la machine. Pour s'en servir, il faut aussi :
 | Commande | Montant | À préparer avant |
 |---|---:|---|
 | Profilés et accessoires, Dold (aluprofile-express.de) | ~1 100 € port compris | fiche de coupe de [demi-fab.md](demi-fab.md) : les 2 profilés 30×120 **taraudés aux deux bouts** |
-| Rails, patins et paliers, Sorotec | ~890 € port compris | confirmation des rails aboutés ; les 4 rails Y d'un coup |
+| Rails, patins et paliers, Sorotec | ~900 € port compris | confirmation des rails aboutés ; les 4 rails Y d'un coup |
 | Crémaillères de 1 m et pièces mécaniques, Dold Mechatronik | ~750 € port compris | — |
 | Acier découpé | ~590 € estimés, port compris | devis retenu |
 | Moteurs et drivers, StepperOnline | ~450 € | lien exact du kit NEMA 23 ; stock |
 | Contrôleur et licence, PlanetCNC | ~240 € | — |
-| Vis à billes X et Z et autres pièces, AliExpress (entrepôt UE) | ~127 € estimés pour 8 articles | celle de X en **1500 mm hors tout**, pas 1450 ([verifications.md](verifications.md), section 6) |
+| Vis à billes X et Z et autres pièces, AliExpress (entrepôt UE) | ~129 € estimés pour 8 articles | celle de X en **1500 mm hors tout**, pas 1450 ([verifications.md](verifications.md), section 6) |
 
 Le reste (visserie, électricité, câbles) représente une quinzaine de petites commandes.
 

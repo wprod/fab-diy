@@ -6,9 +6,9 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 
 | Fournisseur | Articles | Total TTC | dont estimé | Liste |
 |---|---:|---:|---:|---|
-| Dold Mechatronik (aluprofile-express.de) | 14 | 1693 € | 109 € | [`dold-mechatronik-aluprofile-express-de.csv`](dold-mechatronik-aluprofile-express-de.csv) |
+| Dold Mechatronik (aluprofile-express.de) | 14 | 1695 € | 124 € | [`dold-mechatronik-aluprofile-express-de.csv`](dold-mechatronik-aluprofile-express-de.csv) |
 | DamenCNC (2 × 2 m) + Dold (2 × 1 m) | 1 | 1277 € | 0 € | [`damencnc-2-2-m-dold-2-1-m.csv`](damencnc-2-2-m-dold-2-1-m.csv) |
-| Sorotec (Blue Line) | 6 | 857 € | 0 € | [`sorotec-blue-line.csv`](sorotec-blue-line.csv) |
+| Sorotec (Blue Line) | 6 | 867 € | 0 € | [`sorotec-blue-line.csv`](sorotec-blue-line.csv) |
 | Découpe laser en ligne (Laserboost / Fractory / Xometry) - devis à faire | 16 | 562 € | 562 € | [`decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv`](decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv) |
 | StepperOnline (entrepôt DE) | 4 | 452 € | 100 € | [`stepperonline-entrepot-de.csv`](stepperonline-entrepot-de.csv) |
 | AliExpress | 22 | 275 € | 275 € | [`aliexpress.csv`](aliexpress.csv) |
@@ -20,11 +20,11 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Achat local (bricolage / grossiste électrique) | 6 | 146 € | 146 € | [`achat-local-bricolage-grossiste-electrique.csv`](achat-local-bricolage-grossiste-electrique.csv) |
 | Reichelt / RS / Conrad | 5 | 143 € | 143 € | [`reichelt-rs-conrad.csv`](reichelt-rs-conrad.csv) |
 | Dold Mechatronik (pignon) + AliExpress (poulie) + atelier d'usinage local | 1 | 138 € | 138 € | [`dold-mechatronik-pignon-aliexpress-poulie-atelier-d-usinage-.csv`](dold-mechatronik-pignon-aliexpress-poulie-atelier-d-usinage-.csv) |
-| AliExpress (vendeur entrepôt UE si dispo) | 8 | 127 € | 127 € | [`aliexpress-vendeur-entrepot-ue-si-dispo.csv`](aliexpress-vendeur-entrepot-ue-si-dispo.csv) |
+| AliExpress (vendeur entrepôt UE si dispo) | 8 | 129 € | 129 € | [`aliexpress-vendeur-entrepot-ue-si-dispo.csv`](aliexpress-vendeur-entrepot-ue-si-dispo.csv) |
 | DamenCNC (Pays-Bas) | 1 | 126 € | 126 € | [`damencnc-pays-bas.csv`](damencnc-pays-bas.csv) |
 | Motedis | 4 | 100 € | 0 € | [`motedis.csv`](motedis.csv) |
-| Leroy Merlin (retrait en magasin) | 1 | 100 € | 100 € | [`leroy-merlin-retrait-en-magasin.csv`](leroy-merlin-retrait-en-magasin.csv) |
 | Dold Mechatronik + atelier local | 1 | 59 € | 59 € | [`dold-mechatronik-atelier-local.csv`](dold-mechatronik-atelier-local.csv) |
+| Leroy Merlin (retrait en magasin) | 1 | 50 € | 50 € | [`leroy-merlin-retrait-en-magasin.csv`](leroy-merlin-retrait-en-magasin.csv) |
 | Audiophonics (Bordeaux) | 2 | 47 € | 7 € | [`audiophonics-bordeaux.csv`](audiophonics-bordeaux.csv) |
 | Quincaillerie / négoce (Rampa SKD acier ou équivalent) | 1 | 35 € | 35 € | [`quincaillerie-negoce-rampa-skd-acier-ou-equivalent.csv`](quincaillerie-negoce-rampa-skd-acier-ou-equivalent.csv) |
 | Sorotec | 1 | 30 € | 0 € | [`sorotec.csv`](sorotec.csv) |
@@ -38,4 +38,4 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | JLCPCB | 2 | 10 € | 10 € | [`jlcpcb.csv`](jlcpcb.csv) |
 | Reichelt / Kubii | 1 | 6 € | 6 € | [`reichelt-kubii.csv`](reichelt-kubii.csv) |
 | Impression 3D maison (filament PETG) | 1 | 3 € | 3 € | [`impression-3d-maison-filament-petg.csv`](impression-3d-maison-filament-petg.csv) |
-| **Total** | | **7205 €** | | |
+| **Total** | | **7170 €** | | |

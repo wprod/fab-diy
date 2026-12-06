@@ -11,7 +11,7 @@ Aucune pièce ne dépasse 1530 mm : l'axe Y est fait de deux tronçons bout à b
 | M00060 | 60×60 | 1410 mm | 6 | aucun | 5 traverses de table, 1 traverse basse centrale |
 | M00059 | 30×60 | 1410 mm | **11** | aucun | 4 longerons bas, 3 traverses basses, 4 traverses de table |
 | M00930 | 30×60 | 600 mm | 6 | 2 × M6, **les deux bouts** | Pieds |
-| M00055 | 30×30 | 240 mm | 2 | 1 × M6, **les deux bouts** | Supports de rail de l'axe Z |
+| M00055 | 30×30 | **340 mm** | 2 | 1 × M6, **les deux bouts** | Supports de rail de l'axe Z (Z350 ; 240 mm dans la nomenclature Mekanika, qui est en Z250) |
 
 Soit 6,12 m de 30×120, 11,52 m de 60×60, 19,11 m de 30×60 et 0,48 m de 30×30 : environ **84 kg**.
 

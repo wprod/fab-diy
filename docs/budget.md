@@ -14,23 +14,24 @@ Les recherches sont dans [`bom/chiffrage/`](../bom/chiffrage/), rangées en lots
 | I | Moteurs en boucle fermée, martyr |
 | J | Revue finale : arrêt d'urgence câblé, relais 25 A pour la Makita, poulies clavetées |
 | K | Choix de câblage : contacteur à bobine 24 V, relais et prise de la Makita dans le boîtier de commande, boîtier VFD reporté |
+| L | Axe Z350 (course de Z de 210 mm au lieu de 110), martyr d'une seule épaisseur |
 
 Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge : `FAB_PAYS=BE python3 scripts/price_bom.py`.
 
 ## Total
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 5 780 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 430 €, roulettes comprises, détaillés dans sa page.
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 5 790 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 380 €, roulettes comprises, détaillés dans sa page.
 
 | | Montant TTC |
 |---|---|
-| **Total chiffré, port compris** | **≈ 7 210 €** |
-| dont prix lus sur la page produit | 4 927 € (68 %) |
-| dont estimations | 2 278 € (acier découpé, sécurité électrique, articles AliExpress, port) |
-| Avec 10 % d'imprévus (fils, outillage, oublis) | ≈ 7 930 € |
-| Variante économique (voir plus bas) | ≈ 5 660 € |
-| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 5 780 € (+ ≈ 1 670 € pour l'agrandir) |
-| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 200 € |
-| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 430 € (boîtier VFD compris) |
+| **Total chiffré, port compris** | **≈ 7 170 €** |
+| dont prix lus sur la page produit | 4 925 € (69 %) |
+| dont estimations | 2 245 € (acier découpé, sécurité électrique, articles AliExpress, port) |
+| Avec 10 % d'imprévus (fils, outillage, oublis) | ≈ 7 890 € |
+| Variante économique (voir plus bas) | ≈ 5 620 € |
+| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 5 790 € (+ ≈ 1 620 € pour l'agrandir) |
+| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 210 € |
+| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 395 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
 
 **Ce qui a changé depuis le premier chiffrage (~7 530 €) :**
@@ -47,6 +48,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | Revue finale : arrêt d'urgence câblé, relais 25 A, poulies clavetées (lot J) | ≈ +181 € |
 | Choix de câblage : boîtier VFD reporté, pattes retirées, 4e sachet de chaîne (lot K) | ≈ −84 € |
 | Quantités corrigées d'après le modèle 3D : 11 profilés 30×60 au lieu de 9, 14 goussets au lieu de 12 | ≈ +79 € |
+| Axe Z350 (+14 €) et martyr d'une seule épaisseur (−50 €) (lot L) | ≈ −35 € |
 
 ## Matériel déjà possédé
 
@@ -74,7 +76,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | Poste | Avant | Après | Pourquoi c'est équivalent |
 |---|---:|---:|---|
 | Crémaillères | 1 684 € (Dold, 6 × 1 m) | 1 403 € port compris (DamenCNC 2 × 2 m + Dold 2 × 1 m) | Gambini (Italie), qualité 6, rectifiée sur toutes les faces, dents trempées à 56-60 HRC. **Le STEP du vendeur a été mesuré** : 24×24, ligne primitive 22 mm, même perçage que Dold. Une jonction de moins par côté |
-| Rails, patins, paliers | 1 013 € (Dold) | 887 € port compris (Sorotec Blue Line) | Dold ne vend pas du HIWIN mais un compatible HGR sans marque (classe P, précharge moyenne). Sorotec Blue Line est du même niveau |
+| Rails, patins, paliers | 1 013 € (Dold) | 897 € port compris (Sorotec Blue Line) | Dold ne vend pas du HIWIN mais un compatible HGR sans marque (classe P, précharge moyenne). Sorotec Blue Line est du même niveau |
 | Visserie | ~408 € (Wegertseder) | 321 € port compris (TME + Motedis.fr) | DIN 912 en 8.8 minimum : **Bossard** noirci chez TME, zingué blanc chez Motedis (même résistance, l'aspect seul change). Les deux livrent les particuliers en France |
 
 **Non retenu :**
@@ -92,7 +94,7 @@ La commande reste **PlanetCNC Mk3/4 + licence sur le Raspberry Pi 5**, comme l'o
 |---|---|---|---|
 | X, Y1, Y2 | 3 NEMA 34 8,2 N·m en boucle ouverte + drivers 2DM860H | **3 kits StepperOnline 1-CL86T-S90-V41** : NEMA 34 **9 N·m** en boucle fermée + driver CL86T, 94 € le kit | Plus de couple, et un moteur qui ne perd plus de pas sans le dire. Arbre Ø14 claveté inchangé, driver 24-110 V : l'alimentation 72 V reste |
 | Z | NEMA 23 3 N·m + 2DM860H sous 72 V | **Kit 1-CL57T-S30A-V41** neuf (NEMA 23 3 N·m en boucle fermée), 71 €, + **alimentation Mean Well LRS-350-48** (40 €) | La XE-PRO garde son moteur. Le driver CL57T monte à 48 V au maximum, d'où l'alimentation 48 V séparée. Arbre Ø8 inchangé |
-| Martyr | — | 2 panneaux MDF 18 mm 2500×1220 + 50 inserts M8 acier, ~135 € | N'était pas dans la nomenclature Mekanika |
+| Martyr | — | 1 panneau MDF 18 mm 2500×1220 en une seule épaisseur (2 avant le lot L) + 50 inserts M8 acier, ~85 € | N'était pas dans la nomenclature Mekanika |
 
 **À savoir :**
 - Les kits n'ont que 1,7 m de câble codeur : 4 rallonges sont comptées (~48 €, estimation). Les prendre prévues pour chaîne porte-câbles.
@@ -115,8 +117,8 @@ La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissa
 
 | Poste | TTC | Commentaire |
 |---|---:|---|
-| Guidage & transmission | 2 620 € | Crémaillères Q6 rectifiées : **1 277 €**. Rails HGR20 Sorotec : 441 €. Poulies Y clavetées |
-| Structure alu | 1 197 € | Profilés coupés et taraudés M6 chez Dold. 11 profilés 30×60 de 1410 mm, comme dans le STEP (la nomenclature en compte 9) |
+| Guidage & transmission | 2 632 € | Crémaillères Q6 rectifiées : **1 277 €**. Rails HGR20 Sorotec : 441 €. Poulies Y clavetées |
+| Structure alu | 1 199 € | Profilés coupés et taraudés M6 chez Dold. 11 profilés 30×60 de 1410 mm, comme dans le STEP (la nomenclature en compte 9) |
 | Moteurs & électronique | 833 € | Kits en boucle fermée (NEMA 34 9 N·m ×3, NEMA 23), alimentations 72, 48 et 24 V, PlanetCNC (carte + licence 226 €), relais 25 A. Raspberry Pi déjà possédé |
 | Visserie & fixations | 729 € | Cornières et écrous coulissants chez Dold, vis chez TME et Motedis.fr |
 | Pièces acier découpées | 517 € | **Estimation**, fourchette ~320 à ~850 € selon le découpeur. Sans les tôles du boîtier VFD, reportées |
@@ -125,11 +127,11 @@ La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissa
 | Gestion des câbles | 179 € | Chaînes, chemin de câbles, goulottes |
 | Capteurs & sécurité | 157 € | 6 inductifs M12 PNP, palpeur, arrêt d'urgence 2 NF, contacteur de puissance, bouton marche |
 | Broche | 20 € | Makita déjà possédée : seulement le support Ø65 |
-| Martyr, gabarits, impression 3D, divers | 151 € | Dont martyr MDF et inserts acier : 135 € |
+| Martyr, gabarits, impression 3D, divers | 101 € | Dont martyr MDF et inserts acier : 85 € |
 
 **Fournisseurs principaux :**
 - Dold Mechatronik : ~2 600 €, en deux commandes (profilés via aluprofile-express.de, et mécanique : 2 crémaillères de 1 m, pignons, accouplements).
-- Sorotec : 887 € (rails, patins, paliers, port compris).
+- Sorotec : 897 € (rails, patins, paliers, port compris).
 - DamenCNC : ~810 € (2 crémaillères de 2 m, port compris).
 - Découpe laser : ~590 € (acier, plaques de pied et port estimé ; ≈ 590 € aussi pour la demi-Fab, avec les plaques de roulette).
 - AliExpress : ~430 €.
@@ -177,4 +179,4 @@ Le kit officiel inclut ce que ce budget ne compte pas :
 - des pièces livrées prêtes à monter : pignon-poulie, crémaillères et profilés appairés ;
 - un montage annoncé à ~25 h, contre plusieurs semaines de sourcing et d'usinage en DIY.
 
-L'économie réelle tourne autour de **7 000 à 7 700 €** (imprévus compris ou non), ou **~9 300 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.
+L'économie réelle tourne autour de **7 100 à 7 800 €** (imprévus compris ou non), ou **~9 300 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.
