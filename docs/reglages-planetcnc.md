@@ -20,6 +20,13 @@ Mekanika publie aussi une image toute prête pour la carte SD (« Raspberry Pi M
 
 Commencer par la voie 1 : elle ne coûte qu'une carte SD à écrire. Si le Pi 5 ne démarre pas dessus, passer à la voie 2.
 
+**Le Pi a déjà un SSD.** C'est là que le système doit tourner au final : une carte SD s'use et supporte mal les coupures de courant.
+
+1. **Essai de la voie 1 sur la carte SD, sans toucher au SSD.** Réglé d'usine, le Pi 5 démarre d'abord sur la carte SD quand elle est présente. S'il démarre quand même sur le SSD, c'est que son ordre de démarrage a été changé : le remettre dans `raspi-config`, menu *Advanced Options*, *Boot Order*.
+2. **Une fois que tout marche, passer sur le SSD :** soit en copiant la carte sur le SSD avec l'outil *SD Card Copier* de Raspberry Pi OS (le SSD est alors effacé), soit en suivant la voie 2 directement sur le SSD.
+3. **Garder la carte SD qui marche dans le boîtier**, comme système de secours : si le SSD lâche, on la remet et on repart en quelques minutes.
+4. **Toujours éteindre le Pi depuis son menu avant de couper l'interrupteur général.** L'arrêt d'urgence, lui, ne coupe pas le Pi : le 24 V reste hors contacteur.
+
 Dans les deux cas, il faut PlanetCNC du 24 novembre 2025 ou plus récent, et ta propre licence.
 
 ## Quel connecteur pilote quel axe

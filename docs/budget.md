@@ -52,10 +52,11 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 
 ## Matériel déjà possédé
 
-**Raspberry Pi 5 16 Go** à la place du Pi 4 2 Go :
+**Raspberry Pi 5 16 Go, déjà équipé d'un SSD,** à la place du Pi 4 2 Go :
 - PlanetCNC TNGv2 a une version « RaspberryPi 5 (64bit) » (version du 2026-08-12).
 - Mêmes trous de fixation que le Pi 4.
-- Deux ajouts : un convertisseur 24 V → 5 V **5 A** (avec 3 A, l'USB est bridé à 600 mA) et un ventilateur actif.
+- Deux ajouts : un convertisseur 24 V → 5 V **5 A** (avec 3 A, l'USB est bridé à 600 mA ; le SSD tient aussi dans ces 5 A) et un ventilateur actif.
+- **Le système tourne sur le SSD**, plus fiable qu'une carte SD, qui s'use et supporte mal les coupures. La carte microSD de la liste sert à essayer l'image Mekanika sans effacer le SSD, puis reste dans le boîtier comme carte de secours ([reglages-planetcnc.md](reglages-planetcnc.md)).
 
 **Affleureuse Makita** à la place du kit broche 2,2 kW + VFD :
 - **Hypothèse :** RT0701C/RT0702C, corps Ø65 mm. À confirmer.
