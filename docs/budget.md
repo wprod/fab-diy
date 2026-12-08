@@ -143,6 +143,23 @@ La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissa
 - Matériel électrique de sécurité (Reichelt, RS ou Conrad) : ~143 € (contacteur, relais 25 A, arrêt d'urgence XB5, bouton marche, rail DIN).
 - TME : 156 €.
 
+## Fournisseurs moins chers à qualité égale : recherche du 8 décembre 2026
+
+Revue des plus gros postes de la demi-Fab (5 790 €). **Aucun changement retenu : les fournisseurs actuels restent les moins chers à qualité égale.** Prix TTC France.
+
+| Poste (demi-Fab) | Actuel | Alternative regardée | Verdict |
+|---|---|---|---|
+| Crémaillères Q6 de 1 m (592 €) | Dold, 294 € pièce | DamenCNC (Gambini Q6) : seulement en 2010,6 mm, 300 € HT, 285 € HT dès 2, soit ~150 € HT le mètre contre 245 € HT chez Dold. Schneeberger Q6 1005,3 mm denture droite : boutique réservée aux professionnels, sans trous | **Garder Dold.** Piste : demander par mail à DamenCNC s'ils fournissent la Gambini en 1005 mm (ou 1508 mm, qui supprimerait les bouts provisoires) |
+| Profilés 30×60 coupés (263 €) | Dold, 21,9 €/m coupe comprise | Motedis 30x60L type I rainure 6 : 15,25 € HT/m coupé, soit 18,3 € TTC | Environ 30 € de moins sur les 6 traverses, mais un colis de profilés en plus : **garder Dold** |
+| Profilés 30×120 (153 €) | Dold, 49,9 €/m taraudage compris | Motedis : 47,46 € HT/m, soit 57 € TTC, taraudage en plus | **Dold moins cher** |
+| Profilés 60×60 (338 €) | Dold, 36,7 €/m coupe comprise | Motedis : pas de coupe à l'unité, barre de 6 m entière à 38,05 € HT/m | **Dold moins cher** |
+| Rails HGR20 de 1,5 m (441 €) | Sorotec Blue Line, 73,5 € pièce | HIWIN d'origine chez DamenCNC : 121 €/m, soit ~180 € le rail | Meilleure qualité mais 2,5 fois plus cher : **garder Sorotec** |
+
+**Ce qui peut encore baisser :**
+- **L'acier découpé (≈ 540 €, estimation, fourchette 320 à 850 €).** C'est le plus gros poste encore incertain. Demander 3 devis en ligne et 1 à un atelier proche ([devis-decoupe.md](devis-decoupe.md)).
+- **Les crémaillères**, si DamenCNC accepte une longueur de 1 m (voir le tableau) : 150 à 200 € de moins, port compris, à confirmer.
+- **La carte microSD (19 €)** ne sert plus qu'à l'essai et au secours, le Pi ayant un SSD : une carte de 32 Go se trouve à moins de 10 €.
+
 ## Variante économique (≈ −1 545 €, avec perte de qualité)
 
 | Changement | Économie | Contrepartie |
