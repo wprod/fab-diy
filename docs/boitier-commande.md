@@ -57,3 +57,18 @@ La tôle fait 1,5 mm : elle se perce sans difficulté après la découpe. Il vau
 | Trous des CL86T, seulement si leur entraxe diffère de 142 mm | jusqu'à 6 | fond du boîtier |
 
 Ébavurer et protéger les trous de la rouille : la tôle est brute.
+
+## Acheter un coffret tout fait à la place ?
+
+Comparaison faite le 9 décembre 2026. **Conclusion : garder le boîtier de Mekanika, découpé et plié avec le reste de l'acier**, sauf si son devis dépasse environ 130 € pour les deux tôles.
+
+| | Boîtier Mekanika (2 tôles de 1,5 mm) | Coffret acier du commerce 500 × 400 × 200 mm |
+|---|---|---|
+| Prix | ≈ 80 € estimés, de 46 à 137 € selon le découpeur ; plus une bombe de peinture, la tôle est brute | 110 à 145 € TTC (RS PRO, Contactum avec plaque de montage) ; peint, porte à charnière et joint |
+| Ouvertures de la façade (10 embases XLR, 6 GX12, entrée secteur, interrupteurs, USB, HDMI, RJ45, ventilateur) | une trentaine, toutes découpées au laser | à faire à la main : une trentaine, dont une dizaine rectangulaires. Compter une à deux journées, un foret étagé, une scie cloche, une grignoteuse et des limes (≈ 40 €) |
+| Fixation des composants | trous déjà percés pour les pièces d'origine | tout à percer sur la plaque de montage |
+| Place | juste, mais tout tient (voir plus haut) | plus large ; rail DIN facile à poser |
+| Guide de câblage de Mekanika | correspond au boîtier | à adapter |
+| Pose sur la machine | calé entre les 2 traverses basses | à visser sur les profilés par ses pattes |
+
+Le coffret du commerce n'a d'intérêt que si le découpeur choisi ne plie pas, ou si le pliage fait trop monter son devis. Un coffret en plastique ne convient pas : il faut du métal relié à la terre contre les parasites de la Makita.
