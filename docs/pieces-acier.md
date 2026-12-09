@@ -24,6 +24,7 @@ La **nuance d'acier n'est pas indiquée** dans le dépôt (S235 par défaut, à 
 | — | *(absente de la BOM)* support de broche | Spindle plate | 8 mm | 1 | 118 × 110 | `fab/dxf/Spindle_plate_t8mm_x1.dxf` |
 | M00488 | End connection plate 30x60 *(achetée par Mekanika ; remplacée ici par la plaque de roulette)* | Foot Plate 3060 M6 v2 | 10 mm | 6 | 60 × 30 | `fab/dxf/Foot_Plate_3060_M6_v2_t10mm_x6.dxf` |
 | — | Plaque de roulette *(redessinée : relie le pied à une roulette Motedis FM-60)* | — | 8 mm | 6 | 73 × 73 | `diy/Plaque_roulette_t8mm_x6.dxf` |
+| M00278 | Support de chaîne porte-câbles *déplié, à plier soi-même (sinon STEP plié, plus bas)* | — | 3 mm | 4 | 80 × 124,2 | `diy/Cable_chain_support_deplie_t3mm_x4.dxf` |
 | — | Goussets du berceau, variante inclinée *(redessinés, hors dossier de devis)* | — | 3 mm | 4 + 4 | 153 × 190 et 102 × 246 | `berceau/dxf/Berceau_gousset_{bas,haut}_t3mm_x4.dxf` |
 | M01379 | CU-VFD Mounting plate *(facultative, redessinée : voir plus bas)* | — | 3 mm | 0 à 4 | 64 × 45 | `diy/CU_VFD_Mounting_plate_DIY_t3mm_x4.dxf` |
 
@@ -31,6 +32,14 @@ La **nuance d'acier n'est pas indiquée** dans le dépôt (S235 par défaut, à 
 
 Les découpeurs en ligne de tôlerie acceptent le STEP 3D et calculent eux-mêmes le développé.
 Pour faire le développé soi-même : atelier *SheetMetal* de FreeCAD (gratuit) ou *Flat Pattern* dans Fusion.
+
+**Le boîtier de commande doit de toute façon être plié par un professionnel** (plusieurs plis dans de la tôle de 1,5 mm) : autant choisir un découpeur qui plie, et lui confier aussi les 4 supports de chaîne. Laserboost, Xometry et Fractory plient à partir du STEP.
+
+**Support de chaîne plié soi-même** (si le découpeur ne plie pas, ou chez un métallier) : le développé est dans `diy/Cable_chain_support_deplie_t3mm_x4.dxf` (80 × 124,2 mm, aperçu `diy/support-chaine-deplie.png`, fait par `scripts/make_chain_support_flat.py`). La ligne de pli est sur un calque à part, à ne pas découper.
+1. Tracer la ligne de pli au crayon ou à la pointe : à 27,1 mm du bout percé de 2 trous ronds.
+2. Serrer la partie longue (celle avec la fente) dans un étau solide, aux mâchoires d'au moins 100 mm, la ligne pile au ras des mâchoires.
+3. Replier le bout court à 90° à la massette, en tapant près du pli à travers une cale de bois dur. Vérifier à l'équerre.
+4. Le bout replié doit mesurer environ 30 mm à l'extérieur. La pièce est symétrique : le sens du pli n'a pas d'importance.
 
 | Réf. BOM | Pièce | Ép. | Qté | Fichier |
 |---|---|---|---|---|

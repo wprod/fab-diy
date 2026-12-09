@@ -31,7 +31,7 @@ Ne sont pas dans le dossier :
 
 ## Où demander
 
-Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : Laserboost, Xometry ou Fractory. Un métallier ou un chaudronnier local est souvent moins cher pour un lot comme celui-ci, et il peut faire les taraudages. Demander au moins deux devis : la fourchette estimée va de 320 à 850 €.
+Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : Laserboost, Xometry ou Fractory. Les trois font aussi le pliage à partir du STEP : il en faut un qui plie, au moins pour le boîtier de commande. Si celui que tu choisis ne plie pas, les 4 supports de chaîne peuvent se plier à l'étau à partir du développé à plat (voir [pieces-acier.md](pieces-acier.md)). Un métallier ou un chaudronnier local est souvent moins cher pour un lot comme celui-ci, et il peut faire les taraudages. Demander au moins deux devis : la fourchette estimée va de 320 à 850 €.
 
 ## Message à joindre
 

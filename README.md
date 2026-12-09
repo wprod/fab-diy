@@ -32,7 +32,7 @@ fab-diy/
 │       ├── vfd-cu/          Boîtier du variateur : base + capot (tôle pliée)
 │       ├── berceau/         Berceau de la variante inclinée : goussets (DXF), liste de coupe des profilés
 │       ├── devis/           Dossier de demande de devis : zip des fichiers et liste des pièces
-│       ├── diy/             Pièces redessinées : plaques de roulette, pattes de fixation des boîtiers
+│       ├── diy/             Pièces redessinées : plaques de roulette, pattes de fixation des boîtiers, support de chaîne déplié
 │       └── preview.png      Aperçu de tous les DXF
 ├── docs/
 │   ├── notes-de-montage.md  Ce qui diffère du guide de montage officiel pour cette machine, gabarits à faire
@@ -93,6 +93,7 @@ python3 scripts/flatten_bom.py && python3 scripts/price_bom.py && python3 script
 .venv/bin/python scripts/make_cradle.py        # berceau de la variante inclinée : cotes, goussets, plans
 .venv/bin/python scripts/make_cu_bracket.py    # patte de boîtier facultative : DXF, plan de pose
 .venv/bin/python scripts/make_caster_plate.py  # plaque de roulette : DXF, aperçu
+.venv/bin/python scripts/make_chain_support_flat.py  # support de chaîne déplié, à plier à l'étau : DXF, aperçu
 python3 scripts/make_laser_quote.py            # dossier de devis laser : liste et zip
 .venv/bin/python scripts/make_3d_prints.py "cad/source/Cable Clip for I-type Groove 6mm.step"  # STL à imprimer : clips, gabarit
 
