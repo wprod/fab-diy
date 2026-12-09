@@ -65,7 +65,7 @@ Comparaison faite le 9 décembre 2026. **Conclusion : garder le boîtier de Meka
 | | Boîtier Mekanika (2 tôles de 1,5 mm) | Coffret acier du commerce 500 × 400 × 200 mm |
 |---|---|---|
 | Prix | ≈ 80 € estimés, de 46 à 137 € selon le découpeur ; plus une bombe de peinture, la tôle est brute | 110 à 145 € TTC (RS PRO, Contactum avec plaque de montage) ; peint, porte à charnière et joint |
-| Ouvertures de la façade (10 embases XLR, 6 GX12, entrée secteur, interrupteurs, USB, HDMI, RJ45, ventilateur) | une trentaine, toutes découpées au laser | à faire à la main : une trentaine, dont une dizaine rectangulaires. Compter une à deux journées, un foret étagé, une scie cloche, une grignoteuse et des limes (≈ 40 €) |
+| Ouvertures de la façade (10 embases XLR, 7 GX12, entrée secteur, 2 interrupteurs, 3 USB, HDMI, RJ45, ventilateur) | environ 25, toutes découpées au laser | à faire à la main : environ 25, dont une dizaine rectangulaires. Compter une à deux journées, un foret étagé, une scie cloche, une grignoteuse et des limes (≈ 40 €) |
 | Fixation des composants | trous déjà percés pour les pièces d'origine | tout à percer sur la plaque de montage |
 | Place | juste, mais tout tient (voir plus haut) | plus large ; rail DIN facile à poser |
 | Guide de câblage de Mekanika | correspond au boîtier | à adapter |
