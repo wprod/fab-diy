@@ -25,7 +25,7 @@ Acier S235 partout (la nuance n'est pas indiquée par Mekanika : voir [pieces-ac
 
 Ne sont pas dans le dossier :
 - les deux tôles du boîtier VFD, reportées tant que la Makita sert de broche ;
-- le gabarit de montage en PMMA (`cad/gabarits/`), à demander à un découpeur de plastique ;
+- le gabarit de montage, imprimé en 3D (`cad/impression-3d/`) ;
 - le circuit imprimé des fins de course, qui se commande chez un fabricant de circuits ;
 - la patte de blocage des boîtiers, facultative.
 

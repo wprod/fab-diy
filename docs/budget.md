@@ -20,18 +20,18 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 
 ## Total
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 5 790 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 380 €, roulettes comprises, détaillés dans sa page.
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 5 770 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 380 €, roulettes comprises, détaillés dans sa page.
 
 | | Montant TTC |
 |---|---|
-| **Total chiffré, port compris** | **≈ 7 170 €** |
+| **Total chiffré, port compris** | **≈ 7 150 €** |
 | dont prix lus sur la page produit | 4 925 € (69 %) |
-| dont estimations | 2 245 € (acier découpé, sécurité électrique, articles AliExpress, port) |
-| Avec 10 % d'imprévus (fils, outillage, oublis) | ≈ 7 890 € |
-| Variante économique (voir plus bas) | ≈ 5 620 € |
-| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 5 790 € (+ ≈ 1 620 € pour l'agrandir) |
-| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 210 € |
-| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 395 € (boîtier VFD compris) |
+| dont estimations | 2 230 € (acier découpé, sécurité électrique, articles AliExpress, port) |
+| Avec 10 % d'imprévus (fils, outillage, oublis) | ≈ 7 870 € |
+| Variante économique (voir plus bas) | ≈ 5 610 € |
+| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 5 770 € (+ ≈ 1 620 € pour l'agrandir) |
+| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 200 € |
+| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 380 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
 
 **Ce qui a changé depuis le premier chiffrage (~7 530 €) :**
@@ -49,6 +49,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | Choix de câblage : boîtier VFD reporté, pattes retirées, 4e sachet de chaîne (lot K) | ≈ −84 € |
 | Quantités corrigées d'après le modèle 3D : 11 profilés 30×60 au lieu de 9, 14 goussets au lieu de 12 | ≈ +79 € |
 | Axe Z350 (+14 €) et martyr d'une seule épaisseur (−50 €) (lot L) | ≈ −35 € |
+| Gabarit de montage imprimé en 3D au lieu d'une commande laser à part, masse réelle des clips (lot M) | ≈ −15 € |
 
 ## Matériel déjà possédé
 
@@ -123,12 +124,12 @@ La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissa
 | Moteurs & électronique | 833 € | Kits en boucle fermée (NEMA 34 9 N·m ×3, NEMA 23), alimentations 72, 48 et 24 V, PlanetCNC (carte + licence 226 €), relais 25 A. Raspberry Pi déjà possédé |
 | Visserie & fixations | 729 € | Cornières et écrous coulissants chez Dold, vis chez TME et Motedis.fr |
 | Pièces acier découpées | 517 € | **Estimation**, fourchette ~320 à ~850 € selon le découpeur. Sans les tôles du boîtier VFD, reportées |
-| Frais de port | 516 € | ~16 envois, dont 126 € chez DamenCNC (barres de 2 m, estimation prudente) et 52 € chez StepperOnline |
+| Frais de port | 506 € | ~15 envois, dont 126 € chez DamenCNC (barres de 2 m, estimation prudente) et 52 € chez StepperOnline |
 | Câblage & connectique | 287 € | Prises et multiprise au standard français, rallonges codeur |
 | Gestion des câbles | 179 € | Chaînes, chemin de câbles, goulottes |
 | Capteurs & sécurité | 157 € | 6 inductifs M12 PNP, palpeur, arrêt d'urgence 2 NF, contacteur de puissance, bouton marche |
 | Broche | 20 € | Makita déjà possédée : seulement le support Ø65 |
-| Martyr, gabarits, impression 3D, divers | 101 € | Dont martyr MDF et inserts acier : 85 € |
+| Martyr, gabarits, impression 3D, divers | 96 € | Dont martyr MDF et inserts acier : 85 €. Clips et gabarit imprimés en PETG : ~1 € de filament |
 
 **Fournisseurs principaux :**
 - Dold Mechatronik : ~2 600 €, en deux commandes (profilés via aluprofile-express.de, et mécanique : 2 crémaillères de 1 m, pignons, accouplements).

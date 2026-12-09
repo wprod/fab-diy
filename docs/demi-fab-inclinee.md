@@ -13,7 +13,7 @@ Ici, la table de la demi-Fab est posée, sans pieds, sur un berceau à roulettes
 | Hauteur | **2,13 m**, soit 27 cm sous ton plafond de 2,40 m | ≈ 1,4 m |
 | Zone de travail | 1330 × 1170 mm, de 0,74 m à 1,77 m de haut | la même, à plat, à ≈ 0,8 m du sol |
 | Accès | par l'avant seulement | tout autour |
-| Prix TTC estimé | **≈ 6 210 €** | ≈ 5 790 € |
+| Prix TTC estimé | **≈ 6 200 €** | ≈ 5 770 € |
 
 Les cotes viennent de `scripts/make_cradle.py`, à partir du modèle 3D et de la fiche des moteurs NEMA 34 (134,5 mm de long, codeur compris).
 

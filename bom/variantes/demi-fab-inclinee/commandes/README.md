@@ -27,10 +27,9 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Bits and Parts (bitsandparts.nl) | 2 | 19 € | 8 € | [`bits-and-parts-bitsandparts-nl.csv`](bits-and-parts-bitsandparts-nl.csv) |
 | Quincaillerie / négoce (Rampa SKD acier ou équivalent) | 1 | 18 € | 18 € | [`quincaillerie-negoce-rampa-skd-acier-ou-equivalent.csv`](quincaillerie-negoce-rampa-skd-acier-ou-equivalent.csv) |
 | Reichelt / Conrad | 3 | 17 € | 17 € | [`reichelt-conrad.csv`](reichelt-conrad.csv) |
-| Découpe laser bois/acrylique en ligne (Snijlab NL / Formulor DE) | 2 | 14 € | 14 € | [`decoupe-laser-bois-acrylique-en-ligne-snijlab-nl-formulor-de.csv`](decoupe-laser-bois-acrylique-en-ligne-snijlab-nl-formulor-de.csv) |
 | Reichelt (reichelt.com/fr) | 1 | 12 € | 12 € | [`reichelt-reichelt-com-fr.csv`](reichelt-reichelt-com-fr.csv) |
 | Amazon.fr (optionnel, décoratif) | 5 | 11 € | 11 € | [`amazon-fr-optionnel-decoratif.csv`](amazon-fr-optionnel-decoratif.csv) |
 | JLCPCB | 2 | 10 € | 10 € | [`jlcpcb.csv`](jlcpcb.csv) |
 | Reichelt / Kubii | 1 | 6 € | 6 € | [`reichelt-kubii.csv`](reichelt-kubii.csv) |
-| Impression 3D maison (filament PETG) | 1 | 3 € | 3 € | [`impression-3d-maison-filament-petg.csv`](impression-3d-maison-filament-petg.csv) |
-| **Total** | | **6211 €** | | |
+| Impression 3D maison (filament PETG) | 2 | 1 € | 1 € | [`impression-3d-maison-filament-petg.csv`](impression-3d-maison-filament-petg.csv) |
+| **Total** | | **6195 €** | | |

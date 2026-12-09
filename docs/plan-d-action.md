@@ -2,7 +2,7 @@
 
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 790 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 770 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
 
 - **listes de commande :** [`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md). Celles de [`bom/commandes/`](../bom/commandes/README.md) (Fab complète) et de la variante inclinée ne sont pas à utiliser ;
 - **fiche de coupe des profilés :** celle de [demi-fab.md](demi-fab.md), pas celle de profiles-coupe.md ;
@@ -75,7 +75,7 @@ Suivre le guide officiel Mekanika (support.mekanika.io), avec [notes-de-montage.
 - le boîtier de commande se pose à plat sur les deux traverses basses avant ;
 - les 4 roulettes se vissent sous les plaques de roulette, elles-mêmes vissées au bout des pieds, à la place des pieds réglables : mise à niveau une fois pour toutes avec les patins, à l'endroit où la machine travaillera ([demi-fab.md](demi-fab.md), « Sur roulettes ») ;
 - pour l'agrandissement plus tard : l'axe Y est en deux moitiés ([verifications.md](verifications.md), section 4), et les positions des 14 goussets sont relevées ([verifications.md](verifications.md), section 5) ;
-- les gabarits se font soi-même : 2 barres de MDF de 18 mm longues de 322,5 mm, et le petit gabarit PMMA de `cad/gabarits/` ;
+- les gabarits se font soi-même : 2 barres de MDF de 18 mm longues de 322,5 mm, et le petit gabarit de 60 × 60 mm, à imprimer en 3D (`cad/impression-3d/`) ;
 - la partie 230 V est à faire relire avant la première mise sous tension ([plan-cablage.md](plan-cablage.md)).
 
 ## Étape 7 : logiciel et premier essai

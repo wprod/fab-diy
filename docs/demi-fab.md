@@ -10,7 +10,7 @@ Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié ava
 |---|---|---|
 | Au sol, hors tout | **≈ 1,9 × 1,6 m** | ≈ 1,9 × 3,15 m |
 | Zone de travail | ≈ 1330 × **1170** mm | 1330 × 2700 mm |
-| Prix TTC estimé, roulettes comprises | **≈ 5 790 €** | ≈ 7 170 € |
+| Prix TTC estimé, roulettes comprises | **≈ 5 770 €** | ≈ 7 150 € |
 | Agrandissement, plus tard | ≈ 1 620 € | — |
 
 Construire en deux fois coûte environ **170 € de plus** que tout faire d'un coup, roulettes mises à part. L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).

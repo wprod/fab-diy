@@ -26,7 +26,7 @@ Le kit officiel fournit trois gabarits. Seul le plus petit a un plan publié.
 | « Frame assembly gauge » (chapitre 1, étape 22) | cale l'écart entre deux traverses de table pendant le serrage | **2 barres de MDF de 18 mm, longues de 322,5 mm**, coupées dans une chute (le panneau du martyr sert en entier). L'écart est le même partout (relevé dans le STEP) |
 | « Assembly gauge 18 mm » (chapitre 7, étape 5) | aligne la poulie moteur sur la poulie du pignon | la même barre, posée à plat : c'est son épaisseur de 18 mm qui sert |
 | « Rail assembly gauge » (chapitre 1, étape 19) | tient le rail à la bonne hauteur pendant le serrage | une mesure : **le dessus du rail est à 35,0 mm sous le dessus du profilé 30×120** (soit le dessous du rail à 65,0 mm du bas). Une cale de 35 mm ou la jauge de profondeur d'un pied à coulisse suffit |
-| Gabarit PMMA de 60 × 60 mm | réglage des capteurs, passage des câbles dans les clips | `cad/gabarits/FAB_Mounting_Gauge.dxf`, à faire découper |
+| Gabarit PMMA de 60 × 60 mm | réglage des capteurs, passage des câbles dans les clips | à imprimer en 3D : `cad/impression-3d/gabarit-de-montage-3mm_x1.stl` (ou à faire découper en PMMA : `cad/gabarits/FAB_Mounting_Gauge.dxf`) |
 
 Les deux barres doivent avoir **exactement la même longueur** : les couper ensemble, en une passe. Leur longueur absolue compte moins que leur égalité.
 
