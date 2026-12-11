@@ -57,6 +57,23 @@ La BOM s'arrête à la machine. Pour s'en servir, il faut aussi :
 
 Le reste (visserie, électricité, câbles) représente une quinzaine de petites commandes.
 
+### Étaler les achats en 4 fois
+
+On peut acheter au fur et à mesure du montage. Les commandes sont réparties par fournisseur : chacun n'est commandé qu'une fois, donc pas de frais de port en plus. Montants TTC, port compris, au 11 décembre 2026.
+
+| Vague | Fournisseurs | Montant | Ce qu'on peut faire ensuite |
+|---|---|---:|---|
+| 1. Châssis | profilés et cornières (Dold, aluprofile-express.de), tout l'acier découpé, visserie et roulettes (Motedis.fr, TME) | ≈ 2 030 € | monter le châssis, le mettre d'équerre et sur roulettes ; préparer les plaques (taraudages) |
+| 2. Axes | rails et patins (Sorotec), crémaillères et pièces mécaniques (Dold Mechatronik), pignon-poulie usiné, vis à billes (AliExpress), crémaillère provisoire | ≈ 2 070 € | poser les rails, monter le portique et l'axe Z : tout doit glisser à la main, sans point dur |
+| 3. Électronique | moteurs (StepperOnline), carte et licence PlanetCNC, alimentations, câbles, capteurs, arrêt d'urgence, chaînes porte-câbles | ≈ 1 540 € | faire bouger la machine, régler la prise d'origine et l'équerrage, dessiner au feutre fixé à la place de la Makita |
+| 4. Usinage | martyr MDF et inserts, support de la Makita, palpeur | ≈ 140 € | premières découpes |
+
+- **Monter seulement X, Y et l'électronique d'abord n'étale presque rien :** ensemble, c'est 95 % du budget. Les pièces mécaniques de l'axe Z viennent des mêmes fournisseurs que celles de X et Y, et coûtent peu : autant les prendre avec.
+- **Ne pas couper une commande en deux** (l'acier surtout) : chaque envoi a son port, et le découpeur facture un forfait de mise en route par commande.
+- **Les devis de l'étape 2 sont à demander dès le départ,** même pour la vague 2 : l'usinage du pignon-poulie prend plusieurs semaines.
+- **Vérifier le stock des moteurs** avant la vague 3 : si StepperOnline n'en a presque plus, avancer cette commande.
+- **Pour commencer à bricoler avant tout :** souder la carte des fins de course (étape 3, ≈ 60 €), imprimer les clips, installer PlanetCNC sur le Pi, apprendre à dessiner et à préparer un usinage sur ordinateur.
+
 ## Étape 5 : à la réception, avant de monter
 
 - **Profilés :** vérifier que les pièces d'une même longueur sont identiques entre elles.
