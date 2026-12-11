@@ -12,8 +12,8 @@ La **nuance d'acier n'est pas indiquée** dans le dépôt (S235 par défaut, à 
 |---|---|---|---|---|---|---|
 | M00284 | Y gantry | Gantry_V2 v25 | 10 mm | 2 | 432 × 300 | `fab/dxf/Gantry_V2_v25_t10mm_x2.dxf` |
 | M00285 | Y gantry back plate | Gantry back plate v12 | 8 mm | 1 | 550 × 200 | `fab/dxf/Gantry_back_plate_v12_t8mm_x1.dxf` |
-| M00283 | R&P drive plate | Rack & Pinion drive plate_04 | 8 mm | 2 | 286 × 152 | `fab/dxf/Rack_Pinion_drive_plate_04_v21_t8mm_x2.dxf` |
-| M00281 | Gusset plate | Triangulation v6 | 8 mm | **14** (12 dans la BOM) | 394 × 30 | `fab/dxf/Triangulation_v6_t8mm_x14.dxf` |
+| M00283 | R&P drive plate | Rack & Pinion drive plate_04 | 8 mm | 2 | 304 × 158 | `fab/dxf/Rack_Pinion_drive_plate_04_v21_t8mm_x2.dxf` |
+| M00281 | Gusset plate | Triangulation v6 | 8 mm | **14** (12 dans la BOM) | 397 × 30 | `fab/dxf/Triangulation_v6_t8mm_x14.dxf` |
 | M00282 | Limit sensor support plate | Limit switches support 02 v15 | 8 mm | 4 | 80 × 120 | `fab/dxf/Limit_switches_support_02_v15_t8mm_x4.dxf` |
 | M00354 | Nut Offset | Nut Offset bracket v2 | 8 mm | 2 | 52 × 40 | `fab/dxf/Nut_Offset_bracket_v2_t8mm_x2.dxf` |
 | M00364 | Bearing Support Offset Plate | Bearing Support Offset Plate v7 | 3 mm | 2 | 42 × 42 | `fab/dxf/Bearing_Support_Offset_Plate_v7_t3mm_x2.dxf` |
@@ -22,7 +22,9 @@ La **nuance d'acier n'est pas indiquée** dans le dépôt (S235 par défaut, à 
 | M00359 | Z-axis Top Motor Plate | Fab XL - X_Motor Z v1 | 8 mm | 1 | 160 × 73 | `fab/dxf/Fab_XL_X_Motor_Z_v1_t8mm_x1.dxf` |
 | M00358 | Z-Axis Bottom Bearing Plate | Fab XL - X_Bearing Z v1 | 8 mm | 1 | 130 × 65 | `fab/dxf/Fab_XL_X_Bearing_Z_v1_t8mm_x1.dxf` |
 | — | *(absente de la BOM)* support de broche | Spindle plate | 8 mm | 1 | 118 × 110 | `fab/dxf/Spindle_plate_t8mm_x1.dxf` |
-| M00488 | End connection plate 30x60 *(achetée par Mekanika, découpée ici)* | Foot Plate 3060 M6 v2 | 10 mm | 6 | 60 × 30 | `fab/dxf/Foot_Plate_3060_M6_v2_t10mm_x6.dxf` |
+| M00488 | End connection plate 30x60 *(achetée par Mekanika ; remplacée ici par la plaque de roulette)* | Foot Plate 3060 M6 v2 | 10 mm | 6 | 60 × 30 | `fab/dxf/Foot_Plate_3060_M6_v2_t10mm_x6.dxf` |
+| — | Plaque de roulette *(redessinée : relie le pied à une roulette Motedis FM-60)* | — | 8 mm | 6 | 73 × 73 | `diy/Plaque_roulette_t8mm_x6.dxf` |
+| M00278 | Support de chaîne porte-câbles *déplié, à plier soi-même (sinon STEP plié, plus bas)* | — | 3 mm | 4 | 80 × 124,2 | `diy/Cable_chain_support_deplie_t3mm_x4.dxf` |
 | — | Goussets du berceau, variante inclinée *(redessinés, hors dossier de devis)* | — | 3 mm | 4 + 4 | 153 × 190 et 102 × 246 | `berceau/dxf/Berceau_gousset_{bas,haut}_t3mm_x4.dxf` |
 | M01379 | CU-VFD Mounting plate *(facultative, redessinée : voir plus bas)* | — | 3 mm | 0 à 4 | 64 × 45 | `diy/CU_VFD_Mounting_plate_DIY_t3mm_x4.dxf` |
 
@@ -30,6 +32,14 @@ La **nuance d'acier n'est pas indiquée** dans le dépôt (S235 par défaut, à 
 
 Les découpeurs en ligne de tôlerie acceptent le STEP 3D et calculent eux-mêmes le développé.
 Pour faire le développé soi-même : atelier *SheetMetal* de FreeCAD (gratuit) ou *Flat Pattern* dans Fusion.
+
+**Le boîtier de commande doit de toute façon être plié par un professionnel** (plusieurs plis dans de la tôle de 1,5 mm) : autant choisir un découpeur qui plie, et lui confier aussi les 4 supports de chaîne. Laserboost, Xometry et Fractory plient à partir du STEP.
+
+**Support de chaîne plié soi-même** (si le découpeur ne plie pas, ou chez un métallier) : le développé est dans `diy/Cable_chain_support_deplie_t3mm_x4.dxf` (80 × 124,2 mm, aperçu `diy/support-chaine-deplie.png`, fait par `scripts/make_chain_support_flat.py`). La ligne de pli est sur un calque à part, à ne pas découper.
+1. Tracer la ligne de pli au crayon ou à la pointe : à 27,1 mm du bout percé de 2 trous ronds.
+2. Serrer la partie longue (celle avec la fente) dans un étau solide, aux mâchoires d'au moins 100 mm, la ligne pile au ras des mâchoires.
+3. Replier le bout court à 90° à la massette, en tapant près du pli à travers une cale de bois dur. Vérifier à l'équerre.
+4. Le bout replié doit mesurer environ 30 mm à l'extérieur. La pièce est symétrique : le sens du pli n'a pas d'importance.
 
 | Réf. BOM | Pièce | Ép. | Qté | Fichier |
 |---|---|---|---|---|
@@ -47,6 +57,7 @@ Pour faire le développé soi-même : atelier *SheetMetal* de FreeCAD (gratuit) 
   - **Spindle plate :** présente dans le STEP mais pas dans la nomenclature de la Fab, car elle est vendue avec la broche.
 - **Pièces symétriques :** la *drive plate* gauche et la droite ont la même géométrie. On découpe 2 fois le même DXF et on retourne une des deux pièces au montage.
 - **Logo :** la *Gantry back plate* contient le logo MEKANIKA découpé, vu en miroir dans le DXF (il se lit à l'endroit sur l'autre face). C'est leur marque : à garder pour un usage perso, à retirer si tu publies ou vends ton dérivé.
+- **Trous des DXF :** pour chaque trou, le DXF donne le plus petit diamètre qui traverse la plaque (correction du 2 décembre 2026). Avant, la coupe à mi-épaisseur tombait dans le lamage de la plaque de pied : le DXF donnait Ø11 au lieu de Ø6,5, et un contour de filetage au lieu du trou central Ø10,3. Les 12 autres plaques n'ont pas changé.
 - **Diamètres des trous** (relevés dans les DXF) :
   - **Passages de vis :** Ø4,5 (M4), Ø5,5 (M5), Ø6,5 (M6), Ø8,5 (M8).
   - **Trous probablement taraudés, à vérifier sur le modèle 3D :**
@@ -56,7 +67,7 @@ Pour faire le développé soi-même : atelier *SheetMetal* de FreeCAD (gratuit) 
 - **Petits trous dans les plaques épaisses :** en découpe laser, on vise un Ø au moins égal à l'épaisseur. Les Ø4,3 et Ø4,5 dans de l'acier de 8 mm sont à faire **pointer au laser puis percer**, ou à percer soi-même. Demander au découpeur.
 - **Regroupement par épaisseur** (utile pour les devis) :
   - **8 mm :** 28 pièces, dont 14 goussets.
-  - **10 mm :** 2 gantries et 6 plaques de pied.
+  - **10 mm :** 2 gantries (et 6 plaques de pied pour une machine sur pieds réglables).
   - **3 mm :** 2 plaques plates + 4 pliées.
   - **1,5 mm :** 2 capots pliés pour le boîtier de commande ; 2 de plus pour le boîtier VFD, reportés.
 

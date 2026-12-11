@@ -2,11 +2,11 @@
 
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 820 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 770 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
 
 - **listes de commande :** [`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md). Celles de [`bom/commandes/`](../bom/commandes/README.md) (Fab complète) et de la variante inclinée ne sont pas à utiliser ;
 - **fiche de coupe des profilés :** celle de [demi-fab.md](demi-fab.md), pas celle de profiles-coupe.md ;
-- **dossier de découpe laser :** le même que pour la Fab complète. On découpe tout, y compris les 6 goussets et les 2 plaques de pied de l'agrandissement.
+- **dossier de découpe laser :** `cad/steel/devis/`, à jour pour la demi-Fab : les plaques de roulette y remplacent les plaques de pied. On découpe tout, y compris les 6 goussets et les 2 plaques de roulette de l'agrandissement.
 
 ## Étape 1 : lever les derniers doutes (gratuit, une soirée)
 
@@ -25,7 +25,7 @@ Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qu
 | Sorotec : confirmer par écrit des rails de 1500 mm rectifiés en bout, appairés deux par deux pour être mis bout à bout. Les 4 rails Y s'achètent maintenant, même si 2 attendent l'agrandissement | point 12 de [budget.md](budget.md) |
 | Crémaillère provisoire de 0,5 m (2 pièces) : trouver une fiche produit conforme | critères dans [demi-fab.md](demi-fab.md), section « Crémaillères » |
 
-Environ 2 200 € du budget sont encore des estimations, dont l'acier découpé (≈ 590 €) : ces devis décident si le budget tient. Le port DamenCNC ne se demandera qu'à l'agrandissement.
+Environ 2 100 € du budget sont encore des estimations, dont l'acier découpé (≈ 590 €) : ces devis décident si le budget tient. Le port DamenCNC ne se demandera qu'à l'agrandissement.
 
 ## Étape 3 : les petites commandes qui débloquent la suite (environ 60 €)
 
@@ -48,12 +48,12 @@ La BOM s'arrête à la machine. Pour s'en servir, il faut aussi :
 | Commande | Montant | À préparer avant |
 |---|---:|---|
 | Profilés et accessoires, Dold (aluprofile-express.de) | ~1 100 € port compris | fiche de coupe de [demi-fab.md](demi-fab.md) : les 2 profilés 30×120 **taraudés aux deux bouts** |
-| Rails, patins et paliers, Sorotec | ~890 € port compris | confirmation des rails aboutés ; les 4 rails Y d'un coup |
+| Rails, patins et paliers, Sorotec | ~900 € port compris | confirmation des rails aboutés ; les 4 rails Y d'un coup |
 | Crémaillères de 1 m et pièces mécaniques, Dold Mechatronik | ~750 € port compris | — |
 | Acier découpé | ~590 € estimés, port compris | devis retenu |
 | Moteurs et drivers, StepperOnline | ~450 € | lien exact du kit NEMA 23 ; stock |
 | Contrôleur et licence, PlanetCNC | ~240 € | — |
-| Vis à billes X et Z et autres pièces, AliExpress (entrepôt UE) | ~127 € estimés pour 8 articles | celle de X en **1500 mm hors tout**, pas 1450 ([verifications.md](verifications.md), section 6) |
+| Vis à billes X et Z et autres pièces, AliExpress (entrepôt UE) | ~129 € estimés pour 8 articles | celle de X en **1500 mm hors tout**, pas 1450 ([verifications.md](verifications.md), section 6) |
 
 Le reste (visserie, électricité, câbles) représente une quinzaine de petites commandes.
 
@@ -63,7 +63,7 @@ Le reste (visserie, électricité, câbles) représente une quinzaine de petites
 - **Boîtier de commande :** présenter l'alimentation 48 V, le driver CL57T, le contacteur et la prise de la Makita dans la tôle avant de percer ([boitier-commande.md](boitier-commande.md)).
 - **Palpeur Z :** vérifier qu'il fonctionne en 5 V.
 - **Drivers :** les régler sur 6400 impulsions par tour, et vérifier sur leur notice que la sortie alarme est bien passante en marche normale (c'est le cas sur la notice de la version 3.0) : les 4 sorties se câblent en série.
-- **Roulettes :** vérifier la tige M12 et la charge (100 kg chacune au moins).
+- **Roulettes FM-60 :** vérifier l'entraxe des 4 trous de leur platine (58 mm attendus) avant de tarauder les plaques de roulette.
 - **Pieds en caoutchouc :** mesurer leur diamètre (17 mm attendus).
 
 ## Étape 6 : montage
@@ -73,9 +73,9 @@ Suivre le guide officiel Mekanika (support.mekanika.io), avec [notes-de-montage.
 - **demi-Fab :** seulement la moitié avant du châssis (4 pieds, 8 goussets), supports de capteurs arrière au bout côté jonction des 30×120, chemin de câbles Y entre le pied avant et le pied du milieu ([demi-fab.md](demi-fab.md), section « Montage ») ;
 - **le châssis est l'ancienne version** : aux étapes 2, 9 et 12 du chapitre 1, le « support du boîtier de commande » n'est pas monté à 500 mm de haut, il devient une troisième traverse basse ([verifications.md](verifications.md), section 9) ;
 - le boîtier de commande se pose à plat sur les deux traverses basses avant ;
-- les 4 roulettes à patin se vissent dans les plaques de pied, à la place des pieds réglables : mise à niveau une fois pour toutes avec les patins, à l'endroit où la machine travaillera ([demi-fab.md](demi-fab.md), « Sur roulettes ») ;
+- les 4 roulettes se vissent sous les plaques de roulette, elles-mêmes vissées au bout des pieds, à la place des pieds réglables : mise à niveau une fois pour toutes avec les patins, à l'endroit où la machine travaillera ([demi-fab.md](demi-fab.md), « Sur roulettes ») ;
 - pour l'agrandissement plus tard : l'axe Y est en deux moitiés ([verifications.md](verifications.md), section 4), et les positions des 14 goussets sont relevées ([verifications.md](verifications.md), section 5) ;
-- les gabarits se font soi-même : 2 barres de MDF de 18 mm longues de 322,5 mm, et le petit gabarit PMMA de `cad/gabarits/` ;
+- les gabarits se font soi-même : 2 barres de MDF de 18 mm longues de 322,5 mm, et le petit gabarit de 60 × 60 mm, à imprimer en 3D (`cad/impression-3d/`) ;
 - la partie 230 V est à faire relire avant la première mise sous tension ([plan-cablage.md](plan-cablage.md)).
 
 ## Étape 7 : logiciel et premier essai

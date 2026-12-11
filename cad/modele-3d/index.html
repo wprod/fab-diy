@@ -1,0 +1,434 @@
+<title>Demi-Fab en 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : fiche technique de machine-outil, sobre et dense
+   IDEA le pupitre de la machine : les curseurs X, Y, Z déplacent les vrais axes, comme le jog de PlanetCNC
+   PICTURE la machine en 3D, pleine largeur, environ 60 % du premier écran
+   COLOUR fond blanc, encre graphite, gris alu ; orange sécurité #ff5a1f pour la sélection ; bleu-vert Makita en second
+   TYPE Barlow Semi Condensed 700 + Barlow
+   LAYOUT portable : titre et chiffres en haut, vue à gauche, pupitre de 330 px à droite ; téléphone : titre, vue, pupitre */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#1d2124,#e9ecee);--mute:light-dark(#5d666d,#9aa4ab);--line:light-dark(#dfe3e6,#2b3135);--panel:light-dark(#f4f6f7,#1a1e21);--acc:#ff5a1f;--teal:light-dark(#00798b,#3fc0d0);--st1:light-dark(#eef1f3,#1c2125);--st2:light-dark(#fdfdfd,#0f1113);--stage:linear-gradient(var(--st1),var(--st2) 70%)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+header.band{padding-bottom:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.lede{margin:0;color:var(--mute);max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px}
+.fig b{display:block;font:700 26px/1.1 "Barlow Semi Condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding-top:0}
+.stage{position:relative;height:min(74svh,760px);min-height:420px;border-radius:10px;background:var(--stage);border:1px solid var(--line);overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.views{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 14px Barlow,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer}
+.chip:hover{border-color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{position:absolute;left:12px;bottom:10px;right:12px;font-size:13px;color:var(--mute);pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:15px;color:var(--mute);background:var(--stage)}
+.load i{display:block;width:220px;height:4px;margin:10px auto 0;background:var(--line);border-radius:2px;overflow:hidden}
+.load i::after{content:"";display:block;height:100%;width:var(--p,4%);background:var(--acc);transition:width .2s}
+.rail{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h2{font:700 19px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 15px Barlow,sans-serif;border:0;background:var(--bg);color:var(--ink);padding:10px 6px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.axis{display:grid;grid-template-columns:22px minmax(0,1fr) 74px;align-items:center;gap:10px;margin:6px 0}
+.axis label{font:700 18px "Barlow Semi Condensed",sans-serif}
+.axis output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{font:600 15px Barlow,sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pick .name{font:700 20px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 4px}
+.pick dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:14px}
+.pick dt{color:var(--mute)}
+.pick dd{margin:0;overflow-wrap:anywhere}
+.fam{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.fam label{display:grid;grid-template-columns:20px 14px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:15px;padding:5px 0;cursor:pointer}
+.fam input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.fam .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.25)}
+.fam .n{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.below{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px}
+.below h2{font:700 24px/1.15 "Barlow Semi Condensed",sans-serif;margin:0 0 12px}
+.changes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:0;padding:0;list-style:none}
+.changes b{display:block;font-weight:600}
+.changes span,.limits li,.src{color:var(--mute);font-size:15px}
+.limits{margin:0;padding-left:18px}
+.src{margin-top:16px}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.rail{grid-template-columns:minmax(0,1fr)}.stage{height:min(62svh,112vw);min-height:340px}.figs{grid-template-columns:repeat(2,auto)}.below,.changes{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Demi-Fab en 3D</h1>
+    <p class="lede">La CNC de ce projet telle qu'elle sera montée : demi-Fab sur roulettes, axe Z350, affleureuse Makita. Clique une pièce pour savoir ce que c'est et ce qu'elle coûte.</p>
+  </div>
+  <div class="figs" aria-live="polite">
+    <div class="fig"><b id="fSize">–</b><span>au sol, hors tout</span></div>
+    <div class="fig"><b id="fH">–</b><span>hauteur</span></div>
+    <div class="fig"><b id="fArea">–</b><span>zone de travail (X × Y × Z)</span></div>
+    <div class="fig"><b id="fPrice">≈ 5 790 €</b><span>prix estimé TTC</span></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap main">
+  <div class="stage" id="stage">
+    <div class="views" role="group" aria-label="Point de vue">
+      <button class="chip" data-view="iso" aria-pressed="true">3/4</button>
+      <button class="chip" data-view="front" aria-pressed="false">Face</button>
+      <button class="chip" data-view="side" aria-pressed="false">Côté</button>
+      <button class="chip" data-view="top" aria-pressed="false">Dessus</button>
+    </div>
+    <div class="hint">Glisser pour tourner, molette ou deux doigts pour zoomer, clic droit pour déplacer la vue.</div>
+    <div class="load" id="load"><div><span id="loadTxt">Chargement du modèle…</span><i id="bar"></i></div></div>
+  </div>
+
+  <aside class="rail">
+    <div class="card">
+      <h2>Version</h2>
+      <div class="seg" role="group" aria-label="Version de la machine">
+        <button id="vDemi" aria-pressed="true">Demi-Fab</button>
+        <button id="vFull" aria-pressed="false">Après agrandissement</button>
+      </div>
+      <p class="note" id="vNote">Ce qu'on construit d'abord. L'agrandissement ajoute la moitié arrière du châssis.</p>
+    </div>
+    <div class="card">
+      <h2>Bouger les axes</h2>
+      <div class="axis"><label for="ax">X</label><input type="range" id="ax" min="0" max="1330" value="665"><output id="oX">665 mm</output></div>
+      <div class="axis"><label for="ay">Y</label><input type="range" id="ay" min="0" max="1170" value="585"><output id="oY">585 mm</output></div>
+      <div class="axis"><label for="az">Z</label><input type="range" id="az" min="0" max="210" value="150"><output id="oZ">150 mm</output></div>
+      <div class="row"><button class="btn" id="demo">Faire une passe</button><button class="btn" id="home">Origine</button></div>
+    </div>
+    <div class="card pick" id="pick">
+      <h2>Pièce choisie</h2>
+      <p class="note" id="pickEmpty" style="margin:0">Clique une pièce dans la vue.</p>
+      <div id="pickBody" hidden>
+        <p class="name" id="pName"></p>
+        <span class="note" id="pFam"></span>
+        <dl id="pDl"></dl>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Familles de pièces</h2>
+      <ul class="fam" id="fam"></ul>
+      <div class="row"><button class="btn" id="allOn">Tout afficher</button></div>
+    </div>
+  </aside>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap below">
+  <div>
+    <h2>Ce qui change par rapport au modèle Mekanika</h2>
+    <ul class="changes">
+      <li><b>Demi-Fab</b><span>Châssis de 1,5 m au lieu de 3 m, course Y de 1170 mm. Un bout de crémaillère provisoire de 0,5 m termine chaque côté.</span></li>
+      <li><b>Axe Z350</b><span>Supports de 340 mm, rails de 300 mm, vis de 350 mm : 210 mm de course au lieu de 110. Le moteur Z monte de 10 cm.</span></li>
+      <li><b>Affleureuse Makita</b><span>Dans un support Ø65, à la place de la broche 2,2 kW et de son variateur.</span></li>
+      <li><b>Roulettes à patin</b><span>4 roulettes FM-60 sur des plaques d'acier de 8 mm, à la place des pieds réglables.</span></li>
+      <li><b>Martyr de 18 mm</b><span>Un demi-panneau de MDF, vissé sur les traverses. L'autre moitié attend l'agrandissement.</span></li>
+      <li><b>Boîtier de commande</b><span>Posé à plat sur les deux traverses basses avant, comme dans le modèle d'origine.</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Limites du modèle</h2>
+    <ul class="limits">
+      <li>La Makita, les roulettes et le boîtier sont des silhouettes simplifiées ; la place du boîtier le long des traverses est approximative.</li>
+      <li>Les moteurs dessinés sont ceux du modèle d'origine. Les moteurs en boucle fermée retenus sont plus longs et dépassent davantage sur les côtés : environ 1,9 m de large hors tout.</li>
+      <li>Les vis, écrous et rondelles sont dessinés sans filets, pour que la page reste légère.</li>
+      <li>Les câbles, les chaînes porte-câbles et les brosses ne sont pas dessinés.</li>
+      <li>Les prix sont ceux de la nomenclature de la demi-Fab ; une pièce de l'agrandissement montre le prix de la pièce équivalente.</li>
+    </ul>
+    <p class="src">D'après le modèle Mekanika Fab V1.0 (licence CERN-OHL-S-2.0), adapté par <code>scripts/make_3d_model.py</code>.</p>
+  </div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage'), fmtEur = n => n.toLocaleString('fr-FR', {style: 'currency', currency: 'EUR'});
+const mm = n => Math.round(n).toLocaleString('fr-FR') + ' mm';
+const m2 = n => (n / 1000).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(32, 1, 20, 40000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;
+const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004;
+scene.add(sun, sun.target, new THREE.HemisphereLight(0xffffff, 0x8a8f94, 0.35));
+
+let model, info, groups = {}, parts = [], mode = 'demi', selected = null, famOn = {};
+const pos = {x: 665, y: 585, z: 150};
+
+function setSize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(setSize);
+ro.observe(stage);
+
+function applyAxes() {
+  const a = info.axes;
+  groups.portique.position.y = a.y_home + pos.y - a.gantry_front;
+  groups.chariotX.position.x = pos.x - a.x_mid;
+  groups.chariotZ.position.z = pos.z - a.z_step;
+  $('ax').value = pos.x; $('ay').value = pos.y; $('az').value = pos.z;
+  $('oX').textContent = mm(pos.x); $('oY').textContent = mm(pos.y); $('oZ').textContent = mm(pos.z);
+}
+
+function applyVisibility() {
+  for (const p of parts) p.obj.visible = (!p.v || p.v === mode) && famOn[p.c] !== false;
+}
+
+function bounds() {
+  const box = new THREE.Box3();
+  model.updateMatrixWorld(true);
+  for (const p of parts) if (p.obj.visible) box.expandByObject(p.obj);
+  return box;
+}
+
+function figures() {
+  const keep = pos.y, travel = info.axes.travel, out = new THREE.Box3();
+  for (const y of [0, mode === 'demi' ? travel.y_demi : travel.y_full]) { pos.y = y; applyAxes(); out.union(bounds()); }
+  pos.y = keep; applyAxes();
+  const s = out.getSize(new THREE.Vector3());   // repère three : x = X, y = hauteur, z = Y
+  // Largeur prise dans docs/demi-fab.md : les moteurs en boucle fermée sont plus longs que ceux du modèle.
+  $('fSize').textContent = mode === 'demi' ? '≈ 1,9 × 1,6 m' : '≈ 1,9 × 3,15 m';
+  $('fH').textContent = `${m2(s.y)} m`;
+  $('fArea').textContent = `${m2(travel.x)} × ${m2(mode === 'demi' ? travel.y_demi : travel.y_full)} × ${m2(travel.z)} m`;
+  $('fPrice').textContent = mode === 'demi' ? '≈ 5 790 €' : '≈ 7 170 €';
+}
+
+function setMode(m) {
+  mode = m;
+  $('vDemi').setAttribute('aria-pressed', m === 'demi');
+  $('vFull').setAttribute('aria-pressed', m === 'full');
+  $('vNote').textContent = m === 'demi'
+    ? "Ce qu'on construit d'abord. L'agrandissement ajoute la moitié arrière du châssis."
+    : "La Fab complète, après l'agrandissement (≈ 1 620 € de plus) : châssis de 3 m, course Y de 2700 mm.";
+  const max = m === 'demi' ? info.axes.travel.y_demi : info.axes.travel.y_full;
+  $('ay').max = max;
+  pos.y = Math.min(pos.y, max);
+  applyVisibility(); applyAxes(); figures(); buildFamilies(); frame(currentView);
+}
+
+let currentView = 'iso';
+function frame(view) {
+  currentView = view;
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+  const box = bounds(), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+  const dir = {iso: [-0.75, 0.62, 1], front: [0, 0.22, 1], side: [1, 0.25, 0.02], top: [0, 1, 0.0001]}[view];
+  const d = new THREE.Vector3(...dir).normalize();
+  const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+  const fit = r / Math.sin(Math.min(vf, hf) / 2) * 0.82;
+  camera.position.copy(c).addScaledVector(d, fit);
+  controls.target.copy(c);
+  controls.update();
+  const ext = r * 1.3;
+  sun.position.copy(c).add(new THREE.Vector3(-0.5 * ext, 1.6 * ext, 0.8 * ext));
+  sun.target.position.copy(c);
+  Object.assign(sun.shadow.camera, {left: -ext, right: ext, top: ext, bottom: -ext, near: ext * 0.2, far: ext * 4});
+  sun.shadow.camera.updateProjectionMatrix();
+}
+
+function buildFamilies() {
+  const counts = {};
+  const seen = new Set();
+  for (const p of parts) {
+    if ((p.v && p.v !== mode) || (p.g !== undefined && seen.has(p.g))) continue;
+    if (p.g !== undefined) seen.add(p.g);
+    counts[p.c] = (counts[p.c] || 0) + 1;
+  }
+  const ul = $('fam');
+  ul.innerHTML = '';
+  for (const [k, name] of Object.entries(info.cats)) {
+    if (!counts[k]) continue;
+    const li = document.createElement('li');
+    li.innerHTML = `<label><input type="checkbox"><span class="sw"></span><span></span><span class="n"></span></label>`;
+    const cb = li.querySelector('input');
+    cb.checked = famOn[k] !== false;
+    li.querySelector('.sw').style.background = info.colors[k];
+    li.children[0].children[2].textContent = name;
+    li.querySelector('.n').textContent = counts[k];
+    cb.addEventListener('change', () => { famOn[k] = cb.checked; applyVisibility(); });
+    ul.append(li);
+  }
+}
+
+function select(p) {
+  if (selected) selected.meshes.forEach(m => { m.material = m.userData.base; });
+  selected = p;
+  $('pickEmpty').hidden = !!p;
+  $('pickBody').hidden = !p;
+  if (!p) return;
+  p.meshes.forEach(m => {
+    m.userData.base = m.material;
+    m.material = m.material.clone();
+    m.material.emissive = new THREE.Color(0xff5a1f);
+    m.material.emissiveIntensity = 0.55;
+  });
+  $('pName').textContent = p.l;
+  $('pFam').textContent = info.cats[p.c];
+  const b = info.bom[p.k], dl = $('pDl');
+  dl.innerHTML = '';
+  const rows = b ? [['Produit', b.p], ['Fournisseur', b.f], ['Quantité achetée', b.q],
+    ['Prix unitaire', +b.u ? fmtEur(+b.u) : 'déjà possédé ou compté ailleurs'], ['Total de la ligne', +b.t ? fmtEur(+b.t) : '–']]
+    : [['Nomenclature', 'petite pièce comptée par lots (visserie) ou sans ligne propre']];
+  for (const [t, d] of rows) {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = t; dd.textContent = d;
+    dl.append(dt, dd);
+  }
+}
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || !model || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObject(model, true).find(h => {
+    for (let o = h.object; o; o = o.parent) if (!o.visible) return false;
+    return true;
+  });
+  let o = hit && hit.object;
+  while (o && !o.userData.l) o = o.parent;
+  const p = o && parts.find(q => q.obj === o);
+  select(p ? {...p, meshes: p.g === undefined ? p.meshes : parts.filter(q => q.g === p.g && q.v === p.v).flatMap(q => q.meshes)} : null);
+});
+
+let anim = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stopDemo() { anim = null; $('demo').classList.remove('on'); $('demo').textContent = 'Faire une passe'; }
+function demo() {
+  if (anim) return stopDemo();
+  const ymax = +$('ay').max, x0 = 300, x1 = 1030, y0 = ymax * 0.25, y1 = ymax * 0.7;
+  const pts = [[pos.x, pos.y, 200], [x0, y0, 200], [x0, y0, 12], [x1, y0, 12], [x1, y1, 12], [x0, y1, 12], [x0, y0, 12], [x0, y0, 200], [665, ymax / 2, 150]];
+  anim = {pts, i: 0, t: 0};
+  $('demo').classList.add('on'); $('demo').textContent = 'Arrêter';
+}
+function stepDemo(dt) {
+  if (!anim) return;
+  const a = anim.pts[anim.i], b = anim.pts[anim.i + 1];
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1;
+  anim.t += dt * (reduce ? 120 : 420) / len;
+  const t = Math.min(anim.t, 1);
+  pos.x = a[0] + (b[0] - a[0]) * t; pos.y = a[1] + (b[1] - a[1]) * t; pos.z = a[2] + (b[2] - a[2]) * t;
+  applyAxes();
+  if (t >= 1) { anim.i++; anim.t = 0; if (anim.i >= anim.pts.length - 1) stopDemo(); }
+}
+
+for (const k of ['x', 'y', 'z']) $('a' + k).addEventListener('input', e => { stopDemo(); pos[k] = +e.target.value; applyAxes(); });
+$('demo').addEventListener('click', () => demo());
+$('home').addEventListener('click', () => { stopDemo(); Object.assign(pos, {x: 0, y: 0, z: 210}); applyAxes(); });
+$('vDemi').addEventListener('click', () => setMode('demi'));
+$('vFull').addEventListener('click', () => setMode('full'));
+$('allOn').addEventListener('click', () => { famOn = {}; applyVisibility(); buildFamilies(); });
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => frame(b.dataset.view)));
+
+const loader = new THREE.GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+function onModel(gltf) {
+  model = gltf.scene;
+  info = model.getObjectByName('fab-diy').userData;
+  for (const n of ['portique', 'chariotX', 'chariotZ']) groups[n] = model.getObjectByName(n);
+  model.traverse(o => {
+    if (o.userData && o.userData.l) {
+      const meshes = [];
+      o.traverse(m => { if (m.isMesh) meshes.push(m); });
+      parts.push({obj: o, meshes, l: o.userData.l, c: o.userData.c, k: o.userData.k, v: o.userData.v, g: o.userData.g});
+    }
+    if (o.isMesh) {
+      o.geometry.computeBoundingSphere();
+      o.castShadow = o.geometry.boundingSphere.radius > 30;
+      o.receiveShadow = true;
+    }
+  });
+  scene.add(model);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.ShadowMaterial({opacity: 0.16}));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = info.floor;
+  ground.receiveShadow = true;
+  const grid = new THREE.GridHelper(8000, 16, 0x8a9399, 0x8a9399);
+  grid.material.transparent = true; grid.material.opacity = 0.18;
+  grid.position.y = info.floor + 0.5;
+  scene.add(ground, grid);
+  $('load').hidden = true;
+  setSize(); applyVisibility(); applyAxes(); figures(); buildFamilies(); frame('iso');
+}
+
+// Le modèle : fab-diy.glb à côté de la page, sinon sa copie en base64 (fab-diy.glb.txt).
+async function grab(url) {
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  const total = +res.headers.get('content-length') || 0, reader = res.body.getReader(), chunks = [];
+  let got = 0;
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    chunks.push(value); got += value.length;
+    $('loadTxt').textContent = `Chargement du modèle… ${(got / 1e6).toFixed(1)}${total ? ' / ' + (total / 1e6).toFixed(1) : ''} Mo`;
+    $('bar').style.setProperty('--p', (total ? 100 * got / total : Math.min(95, got / 3e4)).toFixed(0) + '%');
+  }
+  const out = new Uint8Array(got);
+  let o = 0;
+  for (const c of chunks) { out.set(c, o); o += c.length; }
+  return out;
+}
+(async () => {
+  try {
+    let bytes = await grab('fab-diy.glb').catch(() => null);
+    if (!bytes || String.fromCharCode(...bytes.slice(0, 4)) !== 'glTF') {
+      const txt = new TextDecoder().decode(await grab('fab-diy.glb.txt')), bin = atob(txt.trim());
+      bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    }
+    loader.parse(bytes.buffer, '', onModel, fail);
+  } catch (err) { fail(err); }
+})();
+function fail(err) { $('loadTxt').textContent = 'Le modèle n\'a pas pu être chargé. Recharge la page.'; console.error(err); }
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  stepDemo(Math.min(clock.getDelta(), 0.05));
+  controls.update();
+  renderer.render(scene, camera);
+});
+}
+</script>

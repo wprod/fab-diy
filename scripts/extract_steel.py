@@ -31,7 +31,7 @@ from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
 from OCP.BRepGProp import BRepGProp
 from OCP.collections import Sequence_TDF_Label as TDF_LabelSequence  # OCP >= 8
 from OCP.GCPnts import GCPnts_QuasiUniformDeflection
-from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Line, GeomAbs_Plane
+from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cylinder, GeomAbs_Line, GeomAbs_Plane
 from OCP.GProp import GProp_GProps
 from OCP.gp import gp_Ax3, gp_Dir, gp_Pln, gp_Pnt, gp_Trsf, gp_Vec
 from OCP.IFSelect import IFSelect_RetDone
@@ -230,8 +230,42 @@ def plate_frame(n: gp_Vec, origin: gp_Pnt, main_face, lo: float, hi: float) -> g
     return t
 
 
+def through_holes(shape: TopoDS_Shape, frame: gp_Trsf, n: gp_Vec) -> dict[tuple[float, float], tuple[float, float]]:
+    """Round holes across the plate, in the DXF frame: {(x, y): (smallest, largest diameter)}.
+
+    A counterbored hole has two diameters on one axis, and a tapped hole may be
+    modelled as a thread: the mid-thickness cut can fall in the counterbore or
+    across the thread. The laser cuts the smallest diameter (the tap drill for a
+    thread); counterbores and threads are done afterwards.
+    """
+    nd = gp_Dir(n)
+    turns: dict[tuple[float, float, float], float] = {}
+    exp = TopExp_Explorer(shape, TopAbs_FACE)
+    while exp.More():
+        surf = BRepAdaptor_Surface(TopoDS.Face(exp.Current()))
+        if surf.GetType() == GeomAbs_Cylinder:
+            cyl = surf.Cylinder()
+            if cyl.Axis().Direction().IsParallel(nd, 1e-3):
+                loc = cyl.Axis().Location().Transformed(frame)
+                key = (round(loc.X(), 2), round(loc.Y(), 2), round(2 * cyl.Radius(), 2))
+                turns[key] = turns.get(key, 0.0) + surf.LastUParameter() - surf.FirstUParameter()
+        exp.Next()
+    holes: dict[tuple[float, float], tuple[float, float]] = {}
+    for (x, y, d), a in turns.items():
+        if a >= 2 * math.pi - 0.05:                      # a full turn: a hole, not a fillet or a slot end
+            lo, hi = holes.get((x, y), (d, d))
+            holes[(x, y)] = (min(lo, d), max(hi, d))
+    return holes
+
+
 def write_dxf(part: Part, frame: gp_Trsf, n: gp_Vec, out: Path) -> None:
     # Cut the solid at mid-thickness: gives the through-profile, ignoring chamfers.
+    # Round holes are then redrawn at their smallest diameter (see through_holes).
+    holes = through_holes(part.shape, frame, n)
+
+    def in_hole(pts) -> bool:
+        return any(all(math.hypot(p.X() - x, p.Y() - y) < hi / 2 + 0.5 for p in pts) for (x, y), (lo, hi) in holes.items())
+
     plane_origin = gp_Pnt(0, 0, 0).Transformed(frame.Inverted())
     section = BRepAlgoAPI_Section(part.shape, gp_Pln(plane_origin, gp_Dir(n)))
     section.Build()
@@ -249,6 +283,9 @@ def write_dxf(part: Part, frame: gp_Trsf, n: gp_Vec, out: Path) -> None:
         if c.GetType() == GeomAbs_Line:
             msp.add_line((p0.X(), p0.Y()), (p1.X(), p1.Y()))
             pts = [p0, p1]
+        elif c.GetType() != GeomAbs_Line and in_hole(
+                [c.Value(u0 + (u1 - u0) * k / 8) for k in range(9)]):
+            pts = []                                     # edge of a hole: redrawn below
         elif c.GetType() == GeomAbs_Circle:
             circ = c.Circle()
             ctr, r = circ.Location(), circ.Radius()
@@ -261,7 +298,7 @@ def write_dxf(part: Part, frame: gp_Trsf, n: gp_Vec, out: Path) -> None:
                 if circ.Axis().Direction().Z() < 0:
                     a0, a1 = a1, a0
                 msp.add_arc((ctr.X(), ctr.Y()), r, a0, a1)
-                pts = [p0, p1]
+                pts = [c.Value(u0 + (u1 - u0) * k / 16) for k in range(17)]   # the arc's bulge counts in the size
         else:
             disc = GCPnts_QuasiUniformDeflection(c, 0.01)
             pts = [disc.Value(i) for i in range(1, disc.NbPoints() + 1)]
@@ -269,6 +306,10 @@ def write_dxf(part: Part, frame: gp_Trsf, n: gp_Vec, out: Path) -> None:
         xs += [p.X() for p in pts]
         ys += [p.Y() for p in pts]
         exp.Next()
+    for (x, y), (lo, hi) in sorted(holes.items()):
+        msp.add_circle((x, y), lo / 2)
+        xs += [x - lo / 2, x + lo / 2]
+        ys += [y - lo / 2, y + lo / 2]
     if xs:
         part.size = (round(max(xs) - min(xs), 1), round(max(ys) - min(ys), 1))
     doc.saveas(out)

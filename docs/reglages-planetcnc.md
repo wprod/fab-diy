@@ -1,9 +1,9 @@
 # Réglages PlanetCNC
 
 Mekanika publie ses profils PlanetCNC, c'est-à-dire tous les réglages du logiciel pour chaque machine.
-Cette page résume celui de la Fab Z250 et dit ce qu'il faut adapter pour cette version.
+Cette page résume celui de la Fab Z350, la hauteur d'axe Z retenue, et dit ce qu'il faut adapter pour cette version.
 
-- **Source :** « PlanetCNC Mekanika Profiles (for v4.x) », fichier `FAB-Z250 261005-V4_2.zip`, sur le [centre de téléchargement Mekanika](https://support.mekanika.io/download-center/cnc-milling). Lu le 14 novembre 2026.
+- **Source :** « PlanetCNC Mekanika Profiles (for v4.x) », fichier `FAB-Z350 261005-V4_2.zip`, sur le [centre de téléchargement Mekanika](https://support.mekanika.io/download-center/cnc-milling). Lu le 14 novembre 2026, revu le 6 décembre 2026. Il ne diffère du profil `FAB-Z250` que par la course de Z : 210 mm au lieu de 110 (capteur d'origine à 215 au lieu de 115, retour à 205 au lieu de 105, hauteur de changement d'outil à 205 au lieu de 105).
 - Le profil n'est pas copié dans ce dépôt : il appartient à Mekanika, et il contient un fichier de licence lié à leur contrôleur. Télécharge-le chez eux.
 - Il demande PlanetCNC TNG du 24 novembre 2025 ou plus récent.
 
@@ -19,6 +19,13 @@ Mekanika publie aussi une image toute prête pour la carte SD (« Raspberry Pi M
 | 2. Raspberry Pi OS 64 bits, puis PlanetCNC TNG pour Pi 5, puis import du profil | fonctionne sur le Pi 5 | l'installation est à faire soi-même ; le profil appelle des scripts Python dont le chemin (`/usr/local/lib/libpython3.11.so.1.0`) peut être à corriger |
 
 Commencer par la voie 1 : elle ne coûte qu'une carte SD à écrire. Si le Pi 5 ne démarre pas dessus, passer à la voie 2.
+
+**Le Pi a déjà un SSD.** C'est là que le système doit tourner au final : une carte SD s'use et supporte mal les coupures de courant.
+
+1. **Essai de la voie 1 sur la carte SD, sans toucher au SSD.** Réglé d'usine, le Pi 5 démarre d'abord sur la carte SD quand elle est présente. S'il démarre quand même sur le SSD, c'est que son ordre de démarrage a été changé : le remettre dans `raspi-config`, menu *Advanced Options*, *Boot Order*.
+2. **Une fois que tout marche, passer sur le SSD :** soit en copiant la carte sur le SSD avec l'outil *SD Card Copier* de Raspberry Pi OS (le SSD est alors effacé), soit en suivant la voie 2 directement sur le SSD.
+3. **Garder la carte SD qui marche dans le boîtier**, comme système de secours : si le SSD lâche, on la remet et on repart en quelques minutes.
+4. **Toujours éteindre le Pi depuis son menu avant de couper l'interrupteur général.** L'arrêt d'urgence, lui, ne coupe pas le Pi : le 24 V reste hors contacteur.
 
 Dans les deux cas, il faut PlanetCNC du 24 novembre 2025 ou plus récent, et ta propre licence.
 
@@ -53,7 +60,7 @@ Elles confirment aussi la mécanique : vis X au pas de 20 (SFS1620), vis Z au pa
 |---|---:|---:|---:|
 | Vitesse maximale | 250 mm/s (15 000 mm/min) | 250 mm/s | 50 mm/s (3 000 mm/min) |
 | Accélération | 250 mm/s² | 250 mm/s² | 250 mm/s² |
-| Course logicielle | 5 à 1335 mm | 5 à 2700 mm | 0 à 110 mm |
+| Course logicielle | 5 à 1335 mm | 5 à 2700 mm | 0 à 210 mm |
 
 Vitesse de déplacement rapide du programme : 18 000 mm/min.
 
@@ -77,7 +84,8 @@ Tout cela correspond au [plan de câblage](plan-cablage.md) et à la [carte des 
 
 - Ordre : Z d'abord (vers le haut), puis X, puis Y.
 - Vitesses : 2000 mm/min en approche, 1000 mm/min en reprise.
-- Après la prise d'origine : X et Y reculent à 10 mm, Z redescend à 105 mm.
+- Après la prise d'origine : X et Y reculent à 10 mm, Z redescend à 205 mm.
+- Changement d'outil : la broche monte à 205 mm.
 - Mise d'équerre du portique : sur l'axe Y, à 300 mm/min, avec un recul de 10 mm.
 
 ## Ce qu'il faut adapter pour cette version

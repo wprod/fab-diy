@@ -23,10 +23,10 @@ Le kit officiel fournit trois gabarits. Seul le plus petit a un plan publié.
 
 | Gabarit du guide | À quoi il sert | Ici |
 |---|---|---|
-| « Frame assembly gauge » (chapitre 1, étape 22) | cale l'écart entre deux traverses de table pendant le serrage | **2 barres de MDF de 18 mm, longues de 322,5 mm**, coupées dans une chute du martyr. L'écart est le même partout (relevé dans le STEP) |
+| « Frame assembly gauge » (chapitre 1, étape 22) | cale l'écart entre deux traverses de table pendant le serrage | **2 barres de MDF de 18 mm, longues de 322,5 mm**, coupées dans une chute (le panneau du martyr sert en entier). L'écart est le même partout (relevé dans le STEP) |
 | « Assembly gauge 18 mm » (chapitre 7, étape 5) | aligne la poulie moteur sur la poulie du pignon | la même barre, posée à plat : c'est son épaisseur de 18 mm qui sert |
 | « Rail assembly gauge » (chapitre 1, étape 19) | tient le rail à la bonne hauteur pendant le serrage | une mesure : **le dessus du rail est à 35,0 mm sous le dessus du profilé 30×120** (soit le dessous du rail à 65,0 mm du bas). Une cale de 35 mm ou la jauge de profondeur d'un pied à coulisse suffit |
-| Gabarit PMMA de 60 × 60 mm | réglage des capteurs, passage des câbles dans les clips | `cad/gabarits/FAB_Mounting_Gauge.dxf`, à faire découper |
+| Gabarit PMMA de 60 × 60 mm | réglage des capteurs, passage des câbles dans les clips | à imprimer en 3D : `cad/impression-3d/gabarit-de-montage-3mm_x1.stl` (ou à faire découper en PMMA : `cad/gabarits/FAB_Mounting_Gauge.dxf`) |
 
 Les deux barres doivent avoir **exactement la même longueur** : les couper ensemble, en une passe. Leur longueur absolue compte moins que leur égalité.
 
@@ -55,6 +55,16 @@ Cet empilage fixe les alésages du pignon-poulie : voir [pignon-poulie.md](pigno
 - **Arrêt d'urgence :** à l'avant gauche, sur le profilé avant, câble vers le bas (chapitre 9, étape 14).
 - **Capteurs :** X−, X+ et Y1−, Y1+ se branchent indifféremment sur les deux embases de leur axe.
 
-## Options du guide qui ne concernent pas cette machine
+## Hauteur d'axe Z et martyr
 
-Le guide couvre trois hauteurs d'axe Z (Z250, Z350, Z600). Cette machine est la **Z250** : ignorer les étapes marquées « Z600 only » (frein d'axe Z, plaque d'adaptation, guide de chaîne) et les cotes Z350.
+Le guide couvre trois hauteurs d'axe Z (Z250, Z350, Z600). Cette machine est la **Z350** :
+
+- **Suivre les variantes Z350** du chapitre 2 : profilés 30×30 de 340 mm, rails de 300 mm, vis à billes de 350 mm. Les pièces d'acier sont celles de la Z250.
+- **Rails sur les profilés (chapitre 2, étape 1) :** le rail affleure le bout du profilé côté bas ; il s'arrête 40 mm avant l'autre bout. Les rails de 300 mm ont 5 trous, au lieu de 4 pour ceux de 200 mm.
+- **Plaque du chariot X (chapitre 2, étape 2) :** alignée sur le bout où les rails affleurent. Les 100 mm de profilé en plus dépassent vers le haut : l'axe Z ne s'allonge que vers le haut, la broche travaille au même endroit qu'en Z250.
+- **Ignorer les étapes « Z600 only »** : frein d'axe Z, équerres du portique, plaque d'adaptation de la broche, chaînes porte-câbles de Z.
+- **PlanetCNC :** course de Z de 210 mm ([reglages-planetcnc.md](reglages-planetcnc.md)).
+
+**Pourquoi Z350 et pas Z250 :** 14 € de plus pour 10 cm de course, sans perte de rigidité. Elle ne gagne pas de hauteur de pièce : ce qui la limite, c'est le palier du bas de la vis Z, sous le chariot, puis la poutre du portique. Elle laisse la place à des fraises longues, et à la broche de monter haut pour changer d'outil. La Z600 monterait le portique pour des pièces de 20 cm, mais demande d'autres flasques de portique, dont les plans ne sont pas publiés, et rend la machine moins rigide pour tous les travaux.
+
+**Martyr :** une seule épaisseur de MDF de 18 mm, vissée sur les traverses de table, puis surfacée par la machine. Noyer les têtes de vis d'au moins 5 mm, loin des zones qu'on usine. Au-dessus du martyr, une pièce peut faire environ 9 cm de haut : 9,4 cm jusqu'au palier du bas de la vis Z, moins une marge.

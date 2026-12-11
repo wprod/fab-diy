@@ -1,6 +1,6 @@
 # Demi-Fab inclinée : la table de la demi-Fab sur un berceau à roulettes
 
-**Variante étudiée, non retenue.** La version retenue est la [demi-Fab](demi-fab.md) à plat, sur roulettes : l'inclinaison ne gagnait qu'environ 1 m² au sol une fois compté l'espace pour travailler, pour 370 € de plus, une conception non éprouvée, un frein sur l'axe X et une plaque à brider systématiquement. Cette page reste valable si le besoin d'incliner la machine se confirme un jour.
+**Variante étudiée, non retenue.** La version retenue est la [demi-Fab](demi-fab.md) à plat, sur roulettes : l'inclinaison ne gagnait qu'environ 1 m² au sol une fois compté l'espace pour travailler, pour 420 € de plus, une conception non éprouvée, un frein sur l'axe X et une plaque à brider systématiquement. Cette page reste valable si le besoin d'incliner la machine se confirme un jour.
 
 Ici, la table de la demi-Fab est posée, sans pieds, sur un berceau à roulettes incliné à 70°, contre un mur du garage. C'est le berceau qui la tient.
 
@@ -10,12 +10,14 @@ Ici, la table de la demi-Fab est posée, sans pieds, sur un berceau à roulettes
 |---|---|---|
 | Au sol | **1,31 m depuis le mur** × 1,6 m le long du mur | ≈ 1,9 × 1,6 m, plus un passage sur au moins deux côtés |
 | Place à prévoir | ≈ 2,0 m depuis le mur (machine + 0,7 m pour se tenir devant) × 1,6 m | ≈ 2,5 × 2,2 m |
-| Hauteur | **2,13 m**, soit 27 cm sous ton plafond de 2,40 m | ≈ 1,25 m |
+| Hauteur | **2,13 m**, soit 27 cm sous ton plafond de 2,40 m | ≈ 1,4 m |
 | Zone de travail | 1330 × 1170 mm, de 0,74 m à 1,77 m de haut | la même, à plat, à ≈ 0,8 m du sol |
 | Accès | par l'avant seulement | tout autour |
-| Prix TTC estimé | **≈ 6 200 €** | ≈ 5 820 € |
+| Prix TTC estimé | **≈ 6 200 €** | ≈ 5 770 € |
 
 Les cotes viennent de `scripts/make_cradle.py`, à partir du modèle 3D et de la fiche des moteurs NEMA 34 (134,5 mm de long, codeur compris).
+
+**Ces cotes datent de l'axe Z250.** La machine est passée depuis en Z350 ([notes-de-montage.md](notes-de-montage.md)) : le chariot dépasse de 10 cm de plus au-dessus de la table, donc vers la pièce une fois la machine inclinée. Recalculé avec `make_cradle.py` et le chariot allongé : environ 1,38 m depuis le mur au lieu de 1,31, et 2,16 m de haut au lieu de 2,13. Les jeux, les angles de basculement et la zone de travail ne changent pas. Les images et le reste de la page ne sont pas mis à jour : à refaire si cette variante revient.
 
 ## Le principe : le berceau tient la table
 
@@ -56,14 +58,15 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab-inclinee.csv`](../bom/chiffrag
 | Cadre arrière et longerons au sol, à la place des longerons et traverses basses | + 21 € |
 | Cales de 120 mm à la place des pieds de 600 mm | − 56 € |
 | Goussets : 8 pour le berceau à la place des 14 de la machine | − 87 € (estimé) |
-| Sans plaques de pied ni consoles | − 36 € |
+| Sans plaques de roulette ni consoles | − 38 € |
 | Cornières, écrous, vis du berceau | + 82 € |
 | Moteur X à frein, relais et câble du frein | + 68 € (estimé) |
 | Butée de plaque, ancrage au mur | + 20 € (estimé) |
 | Port des profilés : tranche jusqu'à 120 kg | + 20 € |
-| **Total** | **+ 374 €** |
+| Roulettes de 100 mm sous le berceau, à la place des FM-60 | + 49 € (estimé) |
+| **Total** | **+ 421 €** |
 
-Les 4 roulettes à patin sont communes aux deux versions.
+Les roulettes du berceau ne sont pas les FM-60 de la demi-Fab à plat : leur hauteur de 100 mm est prise en compte dans les cotes, et elles se vissent sous les poutres au sol.
 
 Pour remettre un jour la machine à plat, il faudrait racheter les pieds, le cadre bas et les goussets (environ 350 €).
 
@@ -91,7 +94,7 @@ Mêmes consignes que pour la Fab : coupe en série et d'équerre, ébavurée ; t
 | M00060 | 60×60 | 1410 mm | **5** | aucun | 3 traverses de table, 2 longerons du cadre arrière |
 | M00059 | 30×60 | 1410 mm | **5** | aucun | 2 traverses de table, 3 longerons au sol |
 | — | 30×60 | **120 mm** | **6** | aucun | Cales |
-| M00055 | 30×30 | 240 mm | 2 | 1 × M6, les deux bouts | Supports de rail de l'axe Z |
+| M00055 | 30×30 | 340 mm | 2 | 1 × M6, les deux bouts | Supports de rail de l'axe Z (Z350) |
 | Berceau | 60×60 | 1823 mm | 2 | aucun | Poutres inclinées |
 | Berceau | 60×60 | 1581 mm | 2 | aucun | Poteaux arrière |
 | Berceau | 60×60 | 1286 mm | 2 | aucun | Poutres au sol |
@@ -164,7 +167,7 @@ Les étapes du guide officiel restent valables pièce par pièce ; seul l'ordre 
 5. **Rails, crémaillères, supports de capteurs**, sur place.
 6. **Le portique, pièce par pièce :** patins sur les rails d'abord, puis les flasques avec leurs ensembles moteur Y, les poutres, la plaque arrière, les rails X, la vis X, le moteur X à frein, le chariot et l'axe Z. Aucune pièce ne dépasse une quinzaine de kilos.
 7. **Les tests du frein** (ci-dessus), puis la Makita.
-8. **Le martyr** (2 panneaux d'environ 20 kg, à deux) et sa butée.
+8. **Le martyr** (un demi-panneau d'environ 20 kg, à deux) et sa butée.
 9. **Le boîtier de commande** sur ses deux longerons, sous la machine, connecteurs vers le bout gauche. L'arrêt d'urgence se fixe sur la face extérieure de la traverse d'extrémité gauche, vers 1 m de haut.
 
 ## Réglages

@@ -7,16 +7,16 @@ Tout est prêt dans [`cad/steel/devis/`](../cad/steel/devis/) :
 
 Pour le régénérer : `python3 scripts/make_laser_quote.py`.
 
-**Demi-Fab :** le dossier est le même. On découpe tout dès maintenant, y compris les 6 goussets et les 2 plaques de pied qui ne serviront qu'à l'agrandissement : les faire découper seuls plus tard coûterait plus cher ([demi-fab.md](demi-fab.md)).
+**Demi-Fab :** on découpe tout dès maintenant, y compris les 6 goussets et les 2 plaques de roulette qui ne serviront qu'à l'agrandissement : les faire découper seuls plus tard coûterait plus cher ([demi-fab.md](demi-fab.md)). Les 6 plaques de roulette (acier 8 mm, `cad/steel/diy/`) remplacent les 6 plaques de pied de 10 mm de Mekanika : la machine est sur roulettes.
 
-Pour la [variante inclinée](demi-fab-inclinee.md), écartée : retirer les goussets et les plaques de pied, ajouter les 8 goussets du berceau (`cad/steel/berceau/dxf/`).
+Pour la [variante inclinée](demi-fab-inclinee.md), écartée : retirer les goussets et les plaques de roulette, ajouter les 8 goussets du berceau (`cad/steel/berceau/dxf/`). Pour une Fab sur pieds réglables : remettre les 6 plaques de pied (`cad/steel/fab/dxf/Foot_Plate_3060_M6_v2_t10mm_x6.dxf`).
 
 ## Contenu
 
 | Épaisseur | Références | Pièces |
 |---|---:|---:|
-| 10 mm | 2 | 8 |
-| 8 mm | 10 | 28 |
+| 10 mm | 1 | 2 |
+| 8 mm | 11 | 34 |
 | 3 mm | 2 | 6 |
 | 1,5 mm | 2 | 2 |
 | **Total** | **16** | **44** |
@@ -25,13 +25,13 @@ Acier S235 partout (la nuance n'est pas indiquée par Mekanika : voir [pieces-ac
 
 Ne sont pas dans le dossier :
 - les deux tôles du boîtier VFD, reportées tant que la Makita sert de broche ;
-- le gabarit de montage en PMMA (`cad/gabarits/`), à demander à un découpeur de plastique ;
+- le gabarit de montage, imprimé en 3D (`cad/impression-3d/`) ;
 - le circuit imprimé des fins de course, qui se commande chez un fabricant de circuits ;
 - la patte de blocage des boîtiers, facultative.
 
 ## Où demander
 
-Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : Laserboost, Xometry ou Fractory. Un métallier ou un chaudronnier local est souvent moins cher pour un lot comme celui-ci, et il peut faire les taraudages. Demander au moins deux devis : la fourchette estimée va de 320 à 850 €.
+Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : Laserboost, Xometry ou Fractory. Les trois font aussi le pliage à partir du STEP : il en faut un qui plie, au moins pour le boîtier de commande. Si celui que tu choisis ne plie pas, les 4 supports de chaîne peuvent se plier à l'étau à partir du développé à plat (voir [pieces-acier.md](pieces-acier.md)). Un métallier ou un chaudronnier local est souvent moins cher pour un lot comme celui-ci, et il peut faire les taraudages. Demander au moins deux devis : la fourchette estimée va de 320 à 850 €.
 
 ## Message à joindre
 
@@ -39,7 +39,7 @@ Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : 
 >
 > Je souhaite un devis pour la découpe laser d'un lot de pièces en acier S235, pour une machine CNC que je construis à titre personnel.
 >
-> Le lot comprend 44 pièces en 16 références : 8 pièces en 10 mm, 28 en 8 mm, 6 en 3 mm et 2 en 1,5 mm. Les fichiers sont joints, rangés par épaisseur, avec la liste des quantités (liste-decoupe.csv).
+> Le lot comprend 44 pièces en 16 références : 2 pièces en 10 mm, 34 en 8 mm, 6 en 3 mm et 2 en 1,5 mm. Les fichiers sont joints, rangés par épaisseur, avec la liste des quantités (liste-decoupe.csv).
 >
 > - Les plaques sont fournies en DXF à l'échelle 1, en millimètres.
 > - Trois références sont des tôles pliées, fournies en STEP 3D : un support en 3 mm à 1 pli (4 pièces) et les 2 tôles d'un boîtier en 1,5 mm. Merci de me dire si vous faites le pliage, et le développé à partir du STEP.
