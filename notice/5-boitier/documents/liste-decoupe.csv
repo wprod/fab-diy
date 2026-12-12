@@ -1,0 +1,3 @@
+fichier,piece,matiere,epaisseur_mm,quantite,type,dimensions_mm,reprises
+Fab_Control_Unit_Base_v50_Base_t1.5mm_x1.step,Fab Control Unit Base v50 - Base,acier S235,1.5,1,tôle pliée (STEP),,tôle pliée : le développé est à calculer par le découpeur ; écrous à sertir M3 à poser
+Fab_Control_Unit_Cover_v14_Cover_t1.5mm_x1.step,Fab Control Unit Cover v14 - Cover,acier S235,1.5,1,tôle pliée (STEP),,tôle pliée : le développé est à calculer par le découpeur ; écrous à sertir M3 à poser

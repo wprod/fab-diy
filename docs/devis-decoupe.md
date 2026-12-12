@@ -44,7 +44,7 @@ Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : 
 > - Les plaques sont fournies en DXF à l'échelle 1, en millimètres.
 > - Trois références sont des tôles pliées, fournies en STEP 3D : un support en 3 mm à 1 pli (4 pièces) et les 2 tôles d'un boîtier en 1,5 mm. Merci de me dire si vous faites le pliage, et le développé à partir du STEP.
 > - Certains trous font moins que l'épaisseur de la tôle (Ø4,3 à Ø5,5 dans du 8 mm). Pouvez-vous les pointer au laser, ou les percer ?
-> - Quelques trous sont à tarauder (M5, M6, M12 : voir la colonne « reprises » de la liste). Merci de chiffrer cette option à part.
+> - Quelques trous sont à tarauder, tous en M6 (voir la colonne « reprises » de la liste). Merci de chiffrer cette option à part.
 > - Finition : brut, ébavuré. Merci de chiffrer en option un thermolaquage noir.
 >
 > Pouvez-vous m'indiquer le prix, le délai et les frais de livraison pour la France ?

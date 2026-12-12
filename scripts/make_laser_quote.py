@@ -25,8 +25,10 @@ QTY = {"Triangulation v6": 14,   # 14 goussets (STEP), la nomenclature en compte
 # Reprises après découpe, par début de nom de pièce (relevées dans docs/pieces-acier.md).
 REWORK = {
     "Fab XL - Z_plate": "8 trous Ø5,04 à tarauder M6",
-    "Gantry_V2": "1 trou Ø10,2 à tarauder M12",
-    "Rack & Pinion drive plate": "4 trous Ø4,3 à tarauder M5 ; découper 2 pièces identiques (une se retourne)",
+    # Ø10,2 : passage de la vis à épaulement Ø10 (pivot du bloc pignon). 4 × Ø4,3 : passages M4 des
+    # deux paliers FF12. Ni l'un ni l'autre n'est taraudé (guide officiel, chapitre 7, étapes 1 et 10).
+    "Gantry_V2": "aucun taraudage : le trou Ø10,2 est un trou de passage (vis à épaulement Ø10)",
+    "Rack & Pinion drive plate": "aucun taraudage : les 4 trous Ø4,3 sont des passages M4, à pointer puis percer ; découper 2 pièces identiques (une se retourne)",
     "Foot Plate 3060": "2 lamages Ø11 × 6 mm côté pied réglable ; trou central Ø10,3 à tarauder M12",
     "Gantry back plate": "logo découpé, vu en miroir dans le DXF",
     "Spindle plate": "percée pour une broche Ø80 ; trous du support Makita Ø65 à percer à la main",

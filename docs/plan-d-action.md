@@ -2,8 +2,9 @@
 
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 770 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 830 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
 
+- **notice de montage et d'achat :** [`notice/`](../notice/README.md), section par section, en commençant par le chariot monté en lot pilote. Elle reprend ce plan dans l'ordre du montage, avec les fichiers à joindre à chaque commande ;
 - **listes de commande :** [`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md). Celles de [`bom/commandes/`](../bom/commandes/README.md) (Fab complète) et de la variante inclinée ne sont pas à utiliser ;
 - **fiche de coupe des profilés :** celle de [demi-fab.md](demi-fab.md), pas celle de profiles-coupe.md ;
 - **dossier de découpe laser :** `cad/steel/devis/`, à jour pour la demi-Fab : les plaques de roulette y remplacent les plaques de pied. On découpe tout, y compris les 6 goussets et les 2 plaques de roulette de l'agrandissement.
@@ -51,7 +52,7 @@ La BOM s'arrête à la machine. Pour s'en servir, il faut aussi :
 | Rails, patins et paliers, Sorotec | ~900 € port compris | confirmation des rails aboutés ; les 4 rails Y d'un coup |
 | Crémaillères de 1 m et pièces mécaniques, Dold Mechatronik | ~750 € port compris | — |
 | Acier découpé | ~590 € estimés, port compris | devis retenu |
-| Moteurs et drivers, StepperOnline | ~450 € | lien exact du kit NEMA 23 ; stock |
+| Moteurs et drivers, StepperOnline | ~440 € | stock : 2 kits NEMA 23 seulement à l'entrepôt allemand le 12 décembre 2026 |
 | Contrôleur et licence, PlanetCNC | ~240 € | — |
 | Vis à billes X et Z et autres pièces, AliExpress (entrepôt UE) | ~129 € estimés pour 8 articles | celle de X en **1500 mm hors tout**, pas 1450 ([verifications.md](verifications.md), section 6) |
 
@@ -59,17 +60,17 @@ Le reste (visserie, électricité, câbles) représente une quinzaine de petites
 
 ### Étaler les achats en 4 fois
 
-On peut acheter au fur et à mesure du montage. Les commandes sont réparties par fournisseur : chacun n'est commandé qu'une fois, donc pas de frais de port en plus. Montants TTC, port compris, au 11 décembre 2026.
+On peut acheter au fur et à mesure du montage. Les commandes sont réparties par fournisseur : chacun n'est commandé qu'une fois, donc pas de frais de port en plus. Montants TTC, port compris, au 12 décembre 2026.
 
 | Vague | Fournisseurs | Montant | Ce qu'on peut faire ensuite |
 |---|---|---:|---|
-| 1. Châssis | profilés et cornières (Dold, aluprofile-express.de), tout l'acier découpé, visserie et roulettes (Motedis.fr, TME) | ≈ 2 030 € | monter le châssis, le mettre d'équerre et sur roulettes ; préparer les plaques (taraudages) |
+| 1. Châssis | profilés et cornières (Dold, aluprofile-express.de), tout l'acier découpé, visserie et roulettes (Motedis.fr, TME) | ≈ 2 040 € | monter le châssis, le mettre d'équerre et sur roulettes ; préparer les plaques (taraudages) |
 | 2. Axes | rails et patins (Sorotec), crémaillères et pièces mécaniques (Dold Mechatronik), pignon-poulie usiné, vis à billes (AliExpress), crémaillère provisoire | ≈ 2 070 € | poser les rails, monter le portique et l'axe Z : tout doit glisser à la main, sans point dur |
-| 3. Électronique | moteurs (StepperOnline), carte et licence PlanetCNC, alimentations, câbles, capteurs, arrêt d'urgence, chaînes porte-câbles | ≈ 1 540 € | faire bouger la machine, régler la prise d'origine et l'équerrage, dessiner au feutre fixé à la place de la Makita |
+| 3. Électronique | moteurs (StepperOnline), carte et licence PlanetCNC, alimentations, câbles, capteurs, arrêt d'urgence, chaînes porte-câbles | ≈ 1 580 € | faire bouger la machine, régler la prise d'origine et l'équerrage, dessiner au feutre fixé à la place de la Makita |
 | 4. Usinage | martyr MDF et inserts, support de la Makita, palpeur | ≈ 140 € | premières découpes |
 
 - **Monter seulement X, Y et l'électronique d'abord n'étale presque rien :** ensemble, c'est 95 % du budget. Les pièces mécaniques de l'axe Z viennent des mêmes fournisseurs que celles de X et Y, et coûtent peu : autant les prendre avec.
-- **Ne pas couper une commande en deux** (l'acier surtout) : chaque envoi a son port, et le découpeur facture un forfait de mise en route par commande.
+- **Ne pas couper une commande en deux** (l'acier surtout) : chaque envoi a son port, et le découpeur facture un forfait de mise en route par commande. Seule exception assumée : le lot pilote du chariot de la [notice](../notice/README.md), qui paie quelques ports en plus pour valider le découpeur et l'électronique avant le reste.
 - **Les devis de l'étape 2 sont à demander dès le départ,** même pour la vague 2 : l'usinage du pignon-poulie prend plusieurs semaines.
 - **Vérifier le stock des moteurs** avant la vague 3 : si StepperOnline n'en a presque plus, avancer cette commande.
 - **Pour commencer à bricoler avant tout :** souder la carte des fins de course (étape 3, ≈ 60 €), imprimer les clips, installer PlanetCNC sur le Pi, apprendre à dessiner et à préparer un usinage sur ordinateur.

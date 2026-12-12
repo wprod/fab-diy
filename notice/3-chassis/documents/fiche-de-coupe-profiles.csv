@@ -1,0 +1,5 @@
+ref_mekanika,section_mm,longueur_mm,quantite,taraudage_en_bout,role
+M00058,30×120,1530,2,"4 × M6, les deux bouts",Longerons hauts de l'axe Y
+M00060,60×60,1410,4,aucun,"3 traverses de table, 1 traverse basse à la jonction"
+M00059,30×60,1410,6,aucun,"2 longerons bas, 2 traverses basses (boîtier), 2 traverses de table"
+M00930,30×60,600,4,"2 × M6, les deux bouts",Pieds avant et milieu

@@ -48,7 +48,7 @@ Les sorties d'alarme des drivers (ALM+, ALM−) ne sont pas câblées dans l'ori
 | B− | 4 |
 | *(corps de l'embase)* | − de l'alimentation 72 V |
 
-Câbles moteur d'origine : X 340 cm, Y1 340 cm, Y2 530 cm, Z 570 cm. En façade, les embases sont dans l'ordre X, Y1, Z, Y2 en partant du ventilateur (plan de raccordement du guide officiel) ; les fiches métalliques sont celles des moteurs.
+Câbles moteur d'origine : X 340 cm, Y1 340 cm, Y2 530 cm, Z 570 cm. Mekanika les livre avec leurs fiches ; ici le câble est acheté au mètre, il faut donc **7 fiches XLR 4 de câble en plus** des 3 fiches mâles des moteurs : 4 mâles (NC4MXX) pour le bout côté boîtier, 3 femelles (NC4FXX) pour le bout côté moteur de X, Y1 et Y2. Le câble Z se termine par un connecteur Micro-Fit. En façade, les embases sont dans l'ordre X, Y1, Z, Y2 en partant du ventilateur (plan de raccordement du guide officiel) ; les fiches métalliques sont celles des moteurs.
 
 ### Fins de course
 
@@ -131,10 +131,10 @@ flowchart LR
 | Puissance des 3 CL86T | alimentation 72 V, comme l'original |
 | Puissance du CL57T | alimentation **48 V** séparée. Ne jamais le relier au 72 V |
 | Moteurs | comme l'original, par les XLR 4 broches : A+, A−, B+, B− |
-| Codeurs | câble du kit + rallonge, jusqu'au bornier codeur de chaque driver, par presse-étoupe (voir [boitier-commande.md](boitier-commande.md)) |
+| Codeurs | câble codeur long (CE3M ou CE5M, à la place du câble de 1,7 m du kit), jusqu'au bornier codeur de chaque driver, par presse-étoupe (voir [boitier-commande.md](boitier-commande.md)) |
 | Alarmes | les 4 sorties ALM **en série** sur **IN4**, retour au GND : la boucle est fermée quand tout va bien, et s'ouvre dès qu'un driver est en défaut ou hors tension |
 
-- **Rallonges codeur :** les 4 axes en ont besoin, le câble du kit ne faisant que 1,7 m. X et Y1 ont des câbles moteur de 3,4 m : une rallonge de 3 m suffit. Y2 et Z ont des câbles de 5,3 et 5,7 m : prendre des rallonges de 5 m. Les faire passer dans les chaînes avec les câbles moteur, blindage relié d'un seul côté, au boîtier.
+- **Câbles codeur :** le câble du kit ne fait que 1,7 m, trop court pour les 4 axes. StepperOnline vend le même en 2,7 m (CE3M) et en 4,7 m (CE5M) : il **remplace** le câble du kit, il ne s'y ajoute pas bout à bout (déduit des fiches le 12 décembre 2026, connecteurs non lus). Avec les 0,3 m de fil côté moteur, la longueur utile est de 3 m ou de 5 m. X et Y1 ont des câbles moteur de 3,4 m dans la Fab complète, Y2 et Z de 5,3 et 5,7 m : **mesurer les 4 trajets sur la machine avant de commander.** La demi-Fab raccourcit le trajet le long de Y, mais rien ne garantit que Z tienne en 5 m ; au-delà, il faut rallonger soi-même en câble blindé. Les faire passer dans les chaînes avec les câbles moteur, blindage relié d'un seul côté, au boîtier. Les fiches ne disent rien de leur tenue en chaîne porte-câbles.
 - **Alarme :** c'est le gain principal de la boucle fermée sur un portique à deux moteurs. Si un driver décroche, la machine s'arrête au lieu de se mettre en travers.
 
 ### Arrêt d'urgence et bouton marche

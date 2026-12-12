@@ -10,8 +10,8 @@ Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié ava
 |---|---|---|
 | Au sol, hors tout | **≈ 1,9 × 1,6 m** | ≈ 1,9 × 3,15 m |
 | Zone de travail | ≈ 1330 × **1170** mm | 1330 × 2700 mm |
-| Prix TTC estimé, roulettes comprises | **≈ 5 770 €** | ≈ 7 150 € |
-| Agrandissement, plus tard | ≈ 1 620 € | — |
+| Prix TTC estimé, roulettes comprises | **≈ 5 830 €** | ≈ 7 220 € |
+| Agrandissement, plus tard | ≈ 1 640 € | — |
 
 Construire en deux fois coûte environ **170 € de plus** que tout faire d'un coup, roulettes mises à part. L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).
 
@@ -37,9 +37,10 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab.csv`](../bom/chiffrage/variant
 | Martyr et inserts | 1 panneau, 50 inserts | le même panneau coupé en deux (une moitié attend l'agrandissement), 25 inserts | 18 € |
 | Brosses de protection des longerons | 4 × 1,5 m | 2 × 1,5 m | 29 € |
 | Port des profilés (Dold) | tranche jusqu'à 120 kg | tranche jusqu'à 90 kg | 20 € |
-| Chaîne porte-câbles | 4 sachets | 3 sachets | 20 € |
-| Appuis au sol | 6 pieds réglables et 6 plaques de pied | 4 roulettes FM-60 sur plaques d'acier | − 40 € |
-| **Total** | | | **1 380 €** |
+| Chaîne porte-câbles | 4 sachets | 3 sachets | 21 € |
+| Fixation du martyr (écrous coulissants, rondelles, vis M6×25) | 60 de chaque, donc un 2e sachet de vis | 36 de chaque, pris sur le sachet de vis déjà compté | 16 € |
+| Appuis au sol | 6 pieds réglables et 6 plaques de pied | 4 roulettes FM-60 sur plaques d'acier, 1 sachet de vis M6×16 fraisées | − 43 € |
+| **Total** | | | **1 394 €** |
 
 Les quantités de la moitié arrière ont été comptées pièce par pièce dans le modèle 3D : une cornière, une vis ou un écrou compte pour la moitié arrière s'il touche une pièce de la moitié arrière. Les marges de la nomenclature sont gardées.
 
@@ -127,13 +128,13 @@ La zone de travail fait environ 1330 × 1170 mm. Une plaque de 2500 × 1220 se c
 
 ## L'agrandissement, le jour venu
 
-**À acheter (≈ 1 620 €) :**
+**À acheter (≈ 1 640 €) :**
 
 - profilés : 2 × 30×120 de 1530 (taraudés à un seul bout, comme dans la Fab complète), 5 × 30×60 de 1410, 2 × 60×60 de 1410, 2 pieds de 600, avec leur port (≈ 530 €) ;
 - 2 barres Gambini de 2 m chez DamenCNC, avec leur port (≈ 810 €) ;
 - 18 cornières de 30, 24 cornières de 60, 50 écrous coulissants M5 et 136 M6, environ 140 vis M6×16 et 140 rondelles larges (≈ 180 €) ;
 - 3 m de brosse de 30 mm, 1 sachet de chaîne porte-câbles, 2 roulettes à patin pour les pieds arrière ;
-- 25 inserts pour le martyr.
+- 25 inserts pour le martyr, et de quoi fixer sa deuxième moitié : 24 écrous coulissants M6, 24 rondelles larges et un sachet de vis M6×25.
 
 Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de roulette, la deuxième moitié du panneau de martyr.
 

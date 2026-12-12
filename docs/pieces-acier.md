@@ -60,10 +60,12 @@ Pour faire le développé soi-même : atelier *SheetMetal* de FreeCAD (gratuit) 
 - **Trous des DXF :** pour chaque trou, le DXF donne le plus petit diamètre qui traverse la plaque (correction du 2 décembre 2026). Avant, la coupe à mi-épaisseur tombait dans le lamage de la plaque de pied : le DXF donnait Ø11 au lieu de Ø6,5, et un contour de filetage au lieu du trou central Ø10,3. Les 12 autres plaques n'ont pas changé.
 - **Diamètres des trous** (relevés dans les DXF) :
   - **Passages de vis :** Ø4,5 (M4), Ø5,5 (M5), Ø6,5 (M6), Ø8,5 (M8).
-  - **Trous probablement taraudés, à vérifier sur le modèle 3D :**
-    - Z plate : 8 × Ø5,04, soit un perçage de taraudage M6.
-    - Gantry : 1 × Ø10,2, soit un perçage de taraudage M12.
-    - Drive plate : 4 × Ø4,3, soit un perçage de taraudage M5.
+  - **Trous à tarauder** (vérifié le 12 décembre 2026 sur le modèle 3D et le guide officiel) :
+    - Z plate : 8 × Ø5,04, à tarauder M6. La plaque de broche s'y visse par 8 vis M6.
+    - Plaques de roulette : 4 × Ø5 chacune, à tarauder M6.
+  - **Trous qui ressemblent à des avant-trous mais ne se taraudent pas** (correction du 12 décembre 2026 : la liste de découpe les donnait à tarauder) :
+    - Gantry : 1 × Ø10,2. C'est le passage de la vis à épaulement Ø10 × 45 (filet M8) qui sert de pivot au bloc pignon ; elle est tenue par un écrou frein M8 (guide, chapitre 7, étape 10).
+    - Drive plate : 4 × Ø4,3 sur un cercle de Ø42. Ce sont les passages des 4 vis M4×30 qui serrent les deux paliers FF12 de part et d'autre de la plaque, avec des écrous frein M4 (guide, chapitre 7, étape 1).
 - **Petits trous dans les plaques épaisses :** en découpe laser, on vise un Ø au moins égal à l'épaisseur. Les Ø4,3 et Ø4,5 dans de l'acier de 8 mm sont à faire **pointer au laser puis percer**, ou à percer soi-même. Demander au découpeur.
 - **Regroupement par épaisseur** (utile pour les devis) :
   - **8 mm :** 28 pièces, dont 14 goussets.

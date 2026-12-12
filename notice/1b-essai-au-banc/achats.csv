@@ -1,0 +1,5 @@
+fournisseur,article,ref_mekanika,designation_mekanika,quantite_a_acheter,total_ttc_eur,prix,lien,a_quoi_ca_sert
+AliExpress,"Module optocoupleur 4 canaux PC817, version à entrées 24 V",M00712,Optocoupler 4 channels,1,1.79,estimé,https://www.aliexpress.com/w/wholesale-pc817-4-channel-optocoupler-module.html,interface entre le capteur 24 V et l'entrée de la carte
+Audiophonics (Bordeaux),"Mean Well LRS-350-48 (48 V, 7,3 A, 350 W)",,Alimentation 48 V pour le driver Z,1,39.90,lu sur la fiche,https://www.audiophonics.fr/fr/alimentations-smps/mean-well-lrs-350-48-module-d-alimentation-a-decoupage-smps-48v-73a-350w-p-12170.html,"alimente le driver CL57T du moteur Z, et lui seul"
+PlanetCNC (planet-cnc.com),CNC controller Mk3/4 (4 axes),M00367,CNC USB Controller Mk3/4,1,142.80,lu sur la fiche,https://shop.planet-cnc.com/product/cnc-controller-mk34/,la carte seule suffit pour l'essai
+Reichelt (reichelt.com/be),"Mean Well LRS-75-24 (24 V 3,2 A, 76,8 W)",M00931,SMPS 60W 24V 2.8A (CNC Pro/Fab),1,15.87,lu sur la fiche,https://www.reichelt.com/be/fr/shop/produit/bloc_d_alimentation_a_decoupage_ferme_76_8_w_24_v_3_2_a-202969,alimente la carte et les capteurs

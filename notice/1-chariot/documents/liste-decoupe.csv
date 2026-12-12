@@ -1,0 +1,8 @@
+fichier,piece,matiere,epaisseur_mm,quantite,type,dimensions_mm,reprises
+Fab_XL_X_Bearing_Z_v1_t8mm_x1.dxf,Fab XL - X_Bearing Z v1,acier S235,8,1,plaque (DXF),130.0 x 65.0,
+Fab_XL_X_Bearing_blocks_nuts_v10_t8mm_x1.dxf,Fab XL - X_Bearing blocks & nuts v10,acier S235,8,1,plaque (DXF),178.0 x 240.0,
+Fab_XL_X_Motor_Z_v1_t8mm_x1.dxf,Fab XL - X_Motor Z v1,acier S235,8,1,plaque (DXF),160.0 x 73.0,
+Fab_XL_Z_plate_v4_t8mm_x1.dxf,Fab XL - Z_plate v4,acier S235,8,1,plaque (DXF),160.0 x 190.0,"8 trous Ø5,04 à tarauder M6"
+Nut_Offset_bracket_v2_t8mm_x2.dxf,Nut Offset bracket v2,acier S235,8,2,plaque (DXF),52.0 x 40.0,
+Spindle_plate_t8mm_x1.dxf,Spindle plate,acier S235,8,1,plaque (DXF),117.8 x 110.0,percée pour une broche Ø80 ; trous du support Makita Ø65 à percer à la main
+Bearing_Support_Offset_Plate_v7_t3mm_x2.dxf,Bearing Support Offset Plate v7,acier S235,3,2,plaque (DXF),42.0 x 42.0,

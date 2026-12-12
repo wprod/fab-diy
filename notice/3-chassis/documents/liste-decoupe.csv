@@ -1,0 +1,3 @@
+fichier,piece,matiere,epaisseur_mm,quantite,type,dimensions_mm,reprises
+Plaque_roulette_t8mm_x6.dxf,Plaque de roulette,acier S235,8,6,plaque (DXF),73.0 x 73.0,"trous plus petits que l'épaisseur : à pointer puis percer ; 4 trous Ø5 à tarauder M6 ; 2 trous Ø6,6 à fraiser à 90° côté roulette"
+Triangulation_v6_t8mm_x14.dxf,Triangulation v6,acier S235,8,14,plaque (DXF),396.7 x 30.0,
