@@ -1023,6 +1023,11 @@ Les chaînes porte-câbles de X et de Y, les câbles des moteurs, des codeurs et
 <!-- /achats:6-cables -->
 
 - **Chaîne porte-câbles :** le sachet de 1 m était en rupture chez Motedis le 12 décembre 2026.
+- **Chaîne imprimée en 3D à la place :** c'est possible, et ça retire environ 70 € d'achats (les deux lignes Motedis ci-dessus, qui restent comptées dans le budget). Il faut 1,2 m pour X et environ 1,1 m pour Y. Ce que le modèle choisi doit respecter :
+  - **passage intérieur** d'au moins 25 × 50 mm, celui de la chaîne d'origine Mekanika ;
+  - **largeur hors tout** de 75 mm au plus, comme la chaîne chiffrée (les supports acier font 80 mm de large) ;
+  - **embouts** percés de 2 trous M5 dans l'axe de la chaîne, espacés de 60 mm au plus : ils tombent dans la fente de 5,6 × 67 mm du support acier (relevée sur le DXF) ;
+  - **rayon de courbure :** non vérifié ici. Il dépend de l'écart de hauteur entre le chemin de câbles et le support mobile, à mesurer une fois le portique monté, avant d'imprimer toute la longueur.
 - **Câbles codeur : mesurer avant de commander.** Les câbles longs de StepperOnline font 2,7 m et 4,7 m, et remplacent celui de 1,7 m du kit. Poser une ficelle sur le trajet de chaque câble, de son moteur au boîtier en passant par les chaînes : il faut 5 m au plus. Au-delà, il faut rallonger soi-même en câble blindé.
 - **Fiches XLR 4 :** 4 mâles au bout des câbles côté boîtier, 3 femelles au bout côté moteur pour X, Y1 et Y2, et 3 mâles sur les fils des moteurs. Le câble de Z finit par un connecteur Micro-Fit.
 
