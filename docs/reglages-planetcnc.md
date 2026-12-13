@@ -47,10 +47,12 @@ Les sorties 2 et 4 pilotent toutes deux l'axe Y : c'est le réglage du profil, e
 | Axe | Pas par mm | D'où ça vient |
 |---|---:|---|
 | X | 320 | vis à billes au pas de 20 mm : 6400 / 20 |
-| Y | 271,7 | pignon de 30 mm de diamètre primitif, réduction de 4 : 6400 × 4 / (π × 30) = 271,6 |
+| Y | 271,7 | pignon de 30 mm de diamètre primitif, réduction de 4 : 6400 × 4 / (π × 30) = 271,62 |
 | Z | 1280 | vis à billes au pas de 5 mm : 6400 / 5 |
 
 Ces valeurs supposent des drivers réglés sur **6400 impulsions par tour** (micropas 32). C'est le réglage à reproduire sur les CL86T et le CL57T, avec leurs interrupteurs.
+
+Pour Y, le profil dit 271,7 et le calcul 271,62 : l'écart fait 0,3 mm par mètre. Garder la valeur du profil pour commencer, puis la départager en mesurant un déplacement de 1 m sur une règle.
 
 Elles confirment aussi la mécanique : vis X au pas de 20 (SFS1620), vis Z au pas de 5 (SFU1605), pignon de 15 dents au module 2 et réduction de 4.
 
@@ -83,7 +85,7 @@ Tout cela correspond au [plan de câblage](plan-cablage.md) et à la [carte des 
 ## Prise d'origine
 
 - Ordre : Z d'abord (vers le haut), puis X, puis Y.
-- Vitesses : 2000 mm/min en approche, 1000 mm/min en reprise.
+- Vitesses : 2000 mm/min en approche, 1000 mm/min en reprise. À 2000 mm/min et 250 mm/s², un axe met 2,2 mm à s'arrêter, et les capteurs ne préviennent que 2 à 3 mm avant les butées : pour les premières prises d'origine, baisser l'approche à 500 mm/min.
 - Après la prise d'origine : X et Y reculent à 10 mm, Z redescend à 205 mm.
 - Changement d'outil : la broche monte à 205 mm.
 - Mise d'équerre du portique : sur l'axe Y, à 300 mm/min, avec un recul de 10 mm.
@@ -101,6 +103,13 @@ Tout cela correspond au [plan de câblage](plan-cablage.md) et à la [carte des 
 | Frein du moteur X, variante inclinée seulement | absent | le module relais du frein suit la sortie ENA de l'axe X : vérifier que ENA tombe à chaque arrêt, avec les tests de [demi-fab-inclinee.md](demi-fab-inclinee.md) |
 | Vitesses et accélérations | prévues pour des moteurs en boucle ouverte | garder ces valeurs pour commencer, ne les augmenter qu'après essais |
 | Course Y, en [demi-Fab](demi-fab.md) | 5 à 2700 mm | environ 5 à 1170 mm, à relever au premier essai |
+| Limite basse de Z | 0, pour un capteur d'origine à 215 | le modèle 3D donne environ 216 mm de course utile sous le capteur : à Z = 0, il ne resterait que 1 mm avant la butée basse. Mesurer la course utile ([notice](../notice/README.md), étape 1.13), puis mettre la limite basse à 215 − course mesurée + 5 mm (4 mm pour 216) |
+| Vitesse d'approche de la prise d'origine | 2000 mm/min | 500 mm/min pour les premières ; remonter ensuite si les capteurs déclenchent bien avant les butées |
+| Capteurs de fin de course | cote non écrite dans le guide, donnée par son gabarit | face du capteur à 30 mm de la plaque qui le porte sur X et Y, à 29,5 mm sur Z : c'est la cote du gabarit officiel ([notice](../notice/README.md), étapes 1.13 et 4.8) |
+
+## Essai au banc du chariot seul
+
+Avec le seul axe Z branché, le profil reste en arrêt d'urgence : il attend des contacts fermés sur toutes ses entrées de sécurité. Poser un pont de fil vers GND sur E-Stop, LIM1, LIM2 et LIM4, à retirer au câblage définitif. Détail dans la [notice](../notice/README.md), section 1 bis.
 
 ## Premier essai, portique libre
 

@@ -40,6 +40,8 @@ Cette page vérifie la place disponible, à partir des volumes relevés dans `ca
 - **Refroidissement :** la LRS-350 a son propre ventilateur. Le ventilateur du boîtier souffle sur les drivers ; ne pas boucher ses ouïes avec le pont du rail DIN.
 - **Le pont du rail DIN** est une pièce à faire : une tôle pliée en U ou deux entretoises M4 de 45 mm et une plaque. Elle n'est ni dessinée ni chiffrée.
 - **Câbles codeur :** les kits StepperOnline se branchent sur le driver par un bornier, avec un câble à fils nus. Il n'y a donc pas besoin d'embases en façade : des presse-étoupes suffisent. À confirmer à la réception des kits.
+- **Les 6 trous de Ø12 de la façade** reçoivent 6 embases GX12 : arrêt d'urgence, palpeur, Input 2, Input 3, commande VFD et commande laser (relevé sur le STEP le 13 décembre 2026 ; la liste d'achat en comptait 7).
+- **Pas de disjoncteur :** celui de la nomenclature Mekanika va dans le boîtier du variateur. La tôle n'a pas de perçage pour lui, et le fusible de 10 A de l'embase suffit ([plan-cablage.md](plan-cablage.md)).
 - **Si le contacteur ne tient pas** une fois les pièces en main : il reste la solution d'un boîtier séparé (le boîtier VFD d'origine), au prix d'une liaison secteur entre les deux boîtiers.
 
 ## Perçages à faire à la main
@@ -54,6 +56,7 @@ La tôle fait 1,5 mm : elle se perce sans difficulté après la découpe. Il vau
 | Ø16 environ pour presse-étoupes PG9 | 4 | paroi du fond, près du ventilateur |
 | Découpe de la prise 2P+T (scie cloche, diamètre selon la prise) | 1 | paroi du fond |
 | Ø22 pour le bouton marche | 1 | au choix |
+| Ø4,5 pour la barrette de terre | 1 ou 2 | fond du boîtier, près de l'entrée secteur ; gratter la peinture sous la barrette |
 | Trous des CL86T, seulement si leur entraxe diffère de 142 mm | jusqu'à 6 | fond du boîtier |
 
 Ébavurer et protéger les trous de la rouille : la tôle est brute.
@@ -65,7 +68,7 @@ Comparaison faite le 9 décembre 2026. **Conclusion : garder le boîtier de Meka
 | | Boîtier Mekanika (2 tôles de 1,5 mm) | Coffret acier du commerce 500 × 400 × 200 mm |
 |---|---|---|
 | Prix | ≈ 80 € estimés, de 46 à 137 € selon le découpeur ; plus une bombe de peinture, la tôle est brute | 110 à 145 € TTC (RS PRO, Contactum avec plaque de montage) ; peint, porte à charnière et joint |
-| Ouvertures de la façade (10 embases XLR, 7 GX12, entrée secteur, 2 interrupteurs, 3 USB, HDMI, RJ45, ventilateur) | environ 25, toutes découpées au laser | à faire à la main : environ 25, dont une dizaine rectangulaires. Compter une à deux journées, un foret étagé, une scie cloche, une grignoteuse et des limes (≈ 40 €) |
+| Ouvertures de la façade (10 embases XLR, 6 GX12, entrée secteur, 1 interrupteur, 3 USB, HDMI, RJ45, ventilateur) | environ 25, toutes découpées au laser | à faire à la main : environ 25, dont une dizaine rectangulaires. Compter une à deux journées, un foret étagé, une scie cloche, une grignoteuse et des limes (≈ 40 €) |
 | Fixation des composants | trous déjà percés pour les pièces d'origine | tout à percer sur la plaque de montage |
 | Place | juste, mais tout tient (voir plus haut) | plus large ; rail DIN facile à poser |
 | Guide de câblage de Mekanika | correspond au boîtier | à adapter |

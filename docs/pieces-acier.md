@@ -54,9 +54,9 @@ Pour faire le développé soi-même : atelier *SheetMetal* de FreeCAD (gratuit) 
 - **Écarts à lever :**
   - ~~**Goussets**~~ : **levé, 14.** La nomenclature en donne 12, mais les 14 du STEP sont tous utiles (positions dans [verifications.md](verifications.md), section 5).
   - ~~**CU-VFD Mounting plate 3 mm ×4 (M01379)**~~ : **levé.** Ces pattes servent au nouveau montage du boîtier ; avec ce châssis, le boîtier se pose sans patte. Voir « Fixation des boîtiers » plus bas.
-  - **Spindle plate :** présente dans le STEP mais pas dans la nomenclature de la Fab, car elle est vendue avec la broche.
+  - **Spindle plate :** présente dans le STEP mais pas dans la nomenclature de la Fab, car elle est vendue avec la broche. Elle n'a pas d'alésage central : 8 trous de Ø6,5 pour la visser sur la plaque Z, et 8 trous de Ø9 qui logent les têtes des vis M5 de la plaque Z (patins et équerre d'écrou). Les trous du support de la Makita s'y ajoutent à la main, sans toucher au DXF.
 - **Pièces symétriques :** la *drive plate* gauche et la droite ont la même géométrie. On découpe 2 fois le même DXF et on retourne une des deux pièces au montage.
-- **Logo :** la *Gantry back plate* contient le logo MEKANIKA découpé, vu en miroir dans le DXF (il se lit à l'endroit sur l'autre face). C'est leur marque : à garder pour un usage perso, à retirer si tu publies ou vends ton dérivé.
+- **Logo :** la *Gantry back plate* contient le logo MEKANIKA découpé, vu en miroir dans le DXF (il se lit à l'endroit sur l'autre face). C'est leur marque : à garder pour un usage perso, à retirer si tu publies ou vends ton dérivé. Depuis le 13 décembre 2026, ses courbes sont exportées en 972 points au lieu de 74 000 (écart de 0,02 mm au plus) : le fichier passe de 3,4 Mo à 95 ko, et les logiciels de découpe le lisent sans peine. Les 12 autres plaques, ré-extraites du modèle officiel le même jour, sont identiques trait pour trait.
 - **Trous des DXF :** pour chaque trou, le DXF donne le plus petit diamètre qui traverse la plaque (correction du 2 décembre 2026). Avant, la coupe à mi-épaisseur tombait dans le lamage de la plaque de pied : le DXF donnait Ø11 au lieu de Ø6,5, et un contour de filetage au lieu du trou central Ø10,3. Les 12 autres plaques n'ont pas changé.
 - **Diamètres des trous** (relevés dans les DXF) :
   - **Passages de vis :** Ø4,5 (M4), Ø5,5 (M5), Ø6,5 (M6), Ø8,5 (M8).
@@ -66,9 +66,10 @@ Pour faire le développé soi-même : atelier *SheetMetal* de FreeCAD (gratuit) 
   - **Trous qui ressemblent à des avant-trous mais ne se taraudent pas** (correction du 12 décembre 2026 : la liste de découpe les donnait à tarauder) :
     - Gantry : 1 × Ø10,2. C'est le passage de la vis à épaulement Ø10 × 45 (filet M8) qui sert de pivot au bloc pignon ; elle est tenue par un écrou frein M8 (guide, chapitre 7, étape 10).
     - Drive plate : 4 × Ø4,3 sur un cercle de Ø42. Ce sont les passages des 4 vis M4×30 qui serrent les deux paliers FF12 de part et d'autre de la plaque, avec des écrous frein M4 (guide, chapitre 7, étape 1).
-- **Petits trous dans les plaques épaisses :** en découpe laser, on vise un Ø au moins égal à l'épaisseur. Les Ø4,3 et Ø4,5 dans de l'acier de 8 mm sont à faire **pointer au laser puis percer**, ou à percer soi-même. Demander au découpeur.
+- **Petits trous dans les plaques épaisses :** en découpe laser, on vise un Ø au moins égal à l'épaisseur. Or presque toutes les plaques ont des trous plus petits : de Ø4,3 à Ø6,6 dans le 8 mm, de Ø5,5 à Ø8,5 dans le 10 mm (34 trous par flasque de portique). La liste de découpe les compte pièce par pièce, dans la colonne `trous_plus_petits_que_l_epaisseur`. Selon sa machine, le découpeur les coupe au diamètre, les pointe pour qu'on les perce, ou les refuse : lui poser la question avec la liste.
+- **Écrous à sertir du boîtier de commande** (relevé sur le STEP le 13 décembre 2026) : le fond (Base) a 6 trous de Ø4,22, le perçage d'un écrou à sertir M3 : 4 pour les vis du capot, 2 sur une paroi. Le capot (Cover) n'en a pas : ses 4 trous de Ø3,3 sont des passages.
 - **Regroupement par épaisseur** (utile pour les devis) :
-  - **8 mm :** 28 pièces, dont 14 goussets.
+  - **8 mm :** 34 pièces, dont 14 goussets et 6 plaques de roulette.
   - **10 mm :** 2 gantries (et 6 plaques de pied pour une machine sur pieds réglables).
   - **3 mm :** 2 plaques plates + 4 pliées.
   - **1,5 mm :** 2 capots pliés pour le boîtier de commande ; 2 de plus pour le boîtier VFD, reportés.

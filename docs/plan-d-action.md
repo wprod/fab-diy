@@ -2,7 +2,7 @@
 
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 830 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 5 950 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
 
 - **notice de montage et d'achat :** [`notice/`](../notice/README.md), section par section, en commençant par le chariot monté en lot pilote. Elle reprend ce plan dans l'ordre du montage, avec les fichiers à joindre à chaque commande ;
 - **listes de commande :** [`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md). Celles de [`bom/commandes/`](../bom/commandes/README.md) (Fab complète) et de la variante inclinée ne sont pas à utiliser ;
@@ -24,9 +24,9 @@ Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qu
 | Découpe laser de l'acier, auprès de 2 ou 3 découpeurs | [devis-decoupe.md](devis-decoupe.md) : zip, liste et message type |
 | Pignon-poulie (2 pièces) et brochage des 2 poulies moteur, auprès d'un atelier d'usinage | [pignon-poulie.md](pignon-poulie.md) |
 | Sorotec : confirmer par écrit des rails de 1500 mm rectifiés en bout, appairés deux par deux pour être mis bout à bout. Les 4 rails Y s'achètent maintenant, même si 2 attendent l'agrandissement | point 12 de [budget.md](budget.md) |
-| Crémaillère provisoire de 0,5 m (2 pièces) : trouver une fiche produit conforme | critères dans [demi-fab.md](demi-fab.md), section « Crémaillères » |
+| Crémaillère provisoire de 0,3 à 0,5 m (2 pièces) : trouver une fiche produit conforme | critères dans [demi-fab.md](demi-fab.md), section « Crémaillères » |
 
-Environ 2 100 € du budget sont encore des estimations, dont l'acier découpé (≈ 590 €) : ces devis décident si le budget tient. Le port DamenCNC ne se demandera qu'à l'agrandissement.
+Environ 2 320 € du budget sont encore des estimations, dont l'acier découpé (≈ 590 €) : ces devis décident si le budget tient. Le port DamenCNC ne se demandera qu'à l'agrandissement.
 
 ## Étape 3 : les petites commandes qui débloquent la suite (environ 60 €)
 
@@ -48,11 +48,11 @@ La BOM s'arrête à la machine. Pour s'en servir, il faut aussi :
 
 | Commande | Montant | À préparer avant |
 |---|---:|---|
-| Profilés et accessoires, Dold (aluprofile-express.de) | ~1 100 € port compris | fiche de coupe de [demi-fab.md](demi-fab.md) : les 2 profilés 30×120 **taraudés aux deux bouts** |
+| Profilés et accessoires, Dold (aluprofile-express.de) | ~1 120 € port compris | fiche de coupe de [demi-fab.md](demi-fab.md) : les 2 profilés 30×120 **taraudés aux deux bouts** |
 | Rails, patins et paliers, Sorotec | ~900 € port compris | confirmation des rails aboutés ; les 4 rails Y d'un coup |
 | Crémaillères de 1 m et pièces mécaniques, Dold Mechatronik | ~750 € port compris | — |
 | Acier découpé | ~590 € estimés, port compris | devis retenu |
-| Moteurs et drivers, StepperOnline | ~440 € | stock : 2 kits NEMA 23 seulement à l'entrepôt allemand le 12 décembre 2026 |
+| Moteurs, drivers et rallonges de câble codeur, StepperOnline | ~450 € | stock : 2 kits NEMA 23 seulement à l'entrepôt allemand le 12 décembre 2026 |
 | Contrôleur et licence, PlanetCNC | ~240 € | — |
 | Vis à billes X et Z et autres pièces, AliExpress (entrepôt UE) | ~129 € estimés pour 8 articles | celle de X en **1500 mm hors tout**, pas 1450 ([verifications.md](verifications.md), section 6) |
 
@@ -60,14 +60,14 @@ Le reste (visserie, électricité, câbles) représente une quinzaine de petites
 
 ### Étaler les achats en 4 fois
 
-On peut acheter au fur et à mesure du montage. Les commandes sont réparties par fournisseur : chacun n'est commandé qu'une fois, donc pas de frais de port en plus. Montants TTC, port compris, au 12 décembre 2026.
+On peut acheter au fur et à mesure du montage. Les commandes sont réparties par fournisseur : chacun n'est commandé qu'une fois, donc pas de frais de port en plus. Montants TTC, port compris, au 13 décembre 2026.
 
 | Vague | Fournisseurs | Montant | Ce qu'on peut faire ensuite |
 |---|---|---:|---|
-| 1. Châssis | profilés et cornières (Dold, aluprofile-express.de), tout l'acier découpé, visserie et roulettes (Motedis.fr, TME) | ≈ 2 040 € | monter le châssis, le mettre d'équerre et sur roulettes ; préparer les plaques (taraudages) |
-| 2. Axes | rails et patins (Sorotec), crémaillères et pièces mécaniques (Dold Mechatronik), pignon-poulie usiné, vis à billes (AliExpress), crémaillère provisoire | ≈ 2 070 € | poser les rails, monter le portique et l'axe Z : tout doit glisser à la main, sans point dur |
-| 3. Électronique | moteurs (StepperOnline), carte et licence PlanetCNC, alimentations, câbles, capteurs, arrêt d'urgence, chaînes porte-câbles | ≈ 1 580 € | faire bouger la machine, régler la prise d'origine et l'équerrage, dessiner au feutre fixé à la place de la Makita |
-| 4. Usinage | martyr MDF et inserts, support de la Makita, palpeur | ≈ 140 € | premières découpes |
+| 1. Châssis | profilés et cornières (Dold, aluprofile-express.de), tout l'acier découpé, visserie, roulettes et chaînes porte-câbles (Motedis.fr, TME) | ≈ 2 120 € | monter le châssis, le mettre d'équerre et sur roulettes ; préparer les plaques (taraudages) |
+| 2. Axes | rails et patins (Sorotec), crémaillères et pièces mécaniques (Dold Mechatronik), pignon-poulie usiné, vis à billes (AliExpress), crémaillère provisoire | ≈ 2 050 € | poser les rails, monter le portique et l'axe Z : tout doit glisser à la main, sans point dur |
+| 3. Électronique | moteurs (StepperOnline), carte et licence PlanetCNC, alimentations, câbles, capteurs, arrêt d'urgence, et les petites commandes de l'étape 3 | ≈ 1 680 € | faire bouger la machine, régler la prise d'origine et l'équerrage, dessiner au feutre fixé à la place de la Makita |
+| 4. Usinage | martyr MDF et inserts, palpeur | ≈ 100 € | premières découpes |
 
 - **Monter seulement X, Y et l'électronique d'abord n'étale presque rien :** ensemble, c'est 95 % du budget. Les pièces mécaniques de l'axe Z viennent des mêmes fournisseurs que celles de X et Y, et coûtent peu : autant les prendre avec.
 - **Ne pas couper une commande en deux** (l'acier surtout) : chaque envoi a son port, et le découpeur facture un forfait de mise en route par commande. Seule exception assumée : le lot pilote du chariot de la [notice](../notice/README.md), qui paie quelques ports en plus pour valider le découpeur et l'électronique avant le reste.
@@ -82,7 +82,9 @@ On peut acheter au fur et à mesure du montage. Les commandes sont réparties pa
 - **Palpeur Z :** vérifier qu'il fonctionne en 5 V.
 - **Drivers :** les régler sur 6400 impulsions par tour, et vérifier sur leur notice que la sortie alarme est bien passante en marche normale (c'est le cas sur la notice de la version 3.0) : les 4 sorties se câblent en série.
 - **Roulettes FM-60 :** vérifier l'entraxe des 4 trous de leur platine (58 mm attendus) avant de tarauder les plaques de roulette.
-- **Pieds en caoutchouc :** mesurer leur diamètre (17 mm attendus).
+- **Pieds en caoutchouc du boîtier :** Ø15 chiffrés au lieu de Ø17 : le boîtier garde 2 mm de jeu entre les deux traverses basses, sans conséquence. Ne pas prendre plus gros que Ø17 : ils ne passeraient plus de part et d'autre des traverses.
+- **Support Ø65 de la Makita :** mesurer sa largeur et l'entraxe de ses trous avant tout perçage de la plaque de broche ([notice](../notice/README.md), étape 1.12).
+- **Capteurs inductifs :** vérifier au banc que chacun change d'état quand on approche une lame d'acier à moins de 4 mm ([notice](../notice/README.md), section 1b).
 
 ## Étape 6 : montage
 

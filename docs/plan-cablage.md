@@ -48,7 +48,12 @@ Les sorties d'alarme des drivers (ALM+, ALM−) ne sont pas câblées dans l'ori
 | B− | 4 |
 | *(corps de l'embase)* | − de l'alimentation 72 V |
 
-Câbles moteur d'origine : X 340 cm, Y1 340 cm, Y2 530 cm, Z 570 cm. Mekanika les livre avec leurs fiches ; ici le câble est acheté au mètre, il faut donc **7 fiches XLR 4 de câble en plus** des 3 fiches mâles des moteurs : 4 mâles (NC4MXX) pour le bout côté boîtier, 3 femelles (NC4FXX) pour le bout côté moteur de X, Y1 et Y2. Le câble Z se termine par un connecteur Micro-Fit. En façade, les embases sont dans l'ordre X, Y1, Z, Y2 en partant du ventilateur (plan de raccordement du guide officiel) ; les fiches métalliques sont celles des moteurs.
+Câbles moteur d'origine : X 340 cm, Y1 340 cm, Y2 530 cm, Z 570 cm. Mekanika les livre avec leurs fiches ; ici le câble est acheté au mètre. Il faut donc **12 fiches XLR 4 de câble** : 4 mâles (NC4MXX) pour le bout côté boîtier, 4 femelles (NC4FXX) pour le bout côté moteur, et 4 mâles sur les fils des 4 moteurs. En façade, les embases sont dans l'ordre X, Y1, Z, Y2 en partant du ventilateur (plan de raccordement du guide officiel).
+
+- **Le moteur Z passe en XLR 4 comme les trois autres** (correction du 13 décembre 2026). Dans l'original, le câble Z finit par un connecteur Micro-Fit ; ses contacts n'acceptent que du fil de 0,2 à 0,5 mm², et le câble moteur acheté ici fait 4 × 1,0 mm². Les 4 lignes Micro-Fit sont retirées de la liste d'achat, la pince à sertir spéciale aussi.
+- **Ne jamais brancher ni débrancher une fiche moteur sous tension.** Les XLR sont données pour moins de 50 V et servent ici sous 72 V, comme chez Mekanika : elles ne sont pas faites pour couper ce courant, et un driver dont le moteur est débranché en marche peut être détruit.
+- **Diamètre du câble moteur :** le serre-câble des fiches XLR Neutrik accepte de 3,5 à 8 mm. Vérifier sur l'annonce que le câble 4 × 1,0 mm² blindé fait 8 mm au plus ; sinon prendre du 4 × 0,75 mm².
+- **À regarder à la réception des kits :** si les fils des moteurs portent déjà une fiche ronde à visser (GX16), deux possibilités : la couper pour souder la fiche XLR mâle, comme prévu ; ou la garder et acheter chez StepperOnline les rallonges moteur qui s'y vissent, à faire entrer dans le boîtier par un presse-étoupe. Je n'ai pas pu lire les fiches produit pour trancher.
 
 ### Fins de course
 
@@ -105,9 +110,9 @@ IN4 est libre. Le PlanetCNC est relié au Raspberry Pi par son port USB-B.
 
 ```mermaid
 flowchart LR
-  C14[C14 + fusible 10 A] --> SW[Interrupteur] --> DJ[Disjoncteur 15 A]
-  DJ --> A24[Alimentation 24 V]
-  DJ --> K[Contacteur 25 A]
+  C14[C14 + fusible 10 A] --> SW[Interrupteur]
+  SW --> A24[Alimentation 24 V]
+  SW --> K[Contacteur 25 A]
   K --> A72[Alimentation 72 V]
   K --> A48[Alimentation 48 V]
   K --> R[Relais 25 A]
@@ -117,11 +122,16 @@ flowchart LR
   A48 --> D57[Driver CL57T : Z]
 ```
 
-- **Tout passe par l'embase C14 et son fusible de 10 A**, Makita comprise (environ 3 A). C'est ce fusible qui fixe la limite : le disjoncteur de 15 A, placé derrière, n'ajoute pas de protection, il sert de coupure réarmable. L'interrupteur d'origine reste en tête.
+- **Tout passe par l'embase C14 et son fusible de 10 A**, Makita comprise (environ 3 A). C'est la seule protection, et elle suffit : tout le câblage en aval est en 1,5 mm². L'interrupteur d'origine reste en tête.
+- **Pas de disjoncteur** (correction du 13 décembre 2026). Celui de 15 A de la nomenclature Mekanika appartient au boîtier du variateur, qui n'est pas construit. La tôle du boîtier de commande n'a aucun perçage pour lui, et derrière un fusible de 10 A il ne protégeait rien. Il est retiré de la liste d'achat.
 - **Le 24 V reste hors contacteur** : après un arrêt d'urgence, le contrôleur, le Pi et les capteurs restent alimentés et la position est gardée.
-- **Auto-maintien du contacteur :** la bobine est alimentée à travers le contact NF n° 1 de l'arrêt d'urgence, puis le bouton marche (NO) en parallèle avec un contact auxiliaire NO du contacteur. Après une coupure, rien ne repart sans appui sur le bouton marche.
+- **Le 0 V de l'alimentation 24 V est relié à la terre, en un seul point** (la barrette de terre du boîtier). Sans cela, un fil du circuit de la bobine qui frotterait contre la tôle pourrait maintenir le contacteur collé malgré l'arrêt d'urgence. Avec, le même défaut fait sauter le fusible de 1 A ci-dessous.
+- **Un fusible de 1 A sur le +24 V qui part vers le bouton d'arrêt d'urgence :** ce fil sort du boîtier, il doit être protégé à sa mesure.
+- **Auto-maintien du contacteur :** la bobine est alimentée à travers le contact NF n° 1 de l'arrêt d'urgence, puis par le bouton marche (NO) en parallèle avec un contact NO du contacteur. Après une coupure, rien ne repart sans appui sur le bouton marche.
+- **Pôles du contacteur** (4 contacts NO) : pôles 1 et 2 pour la phase et le neutre, pôle 3 laissé vide, pôle 4 pour l'auto-maintien en 24 V. Le pôle vide sépare le secteur du 24 V ; à confirmer sur la notice du contacteur acheté, qui peut demander un contact auxiliaire à part.
+- **La Makita ne peut pas repartir seule à la remise en marche** (ajout du 13 décembre 2026, voir « Makita » plus bas) : le bouton marche n'agit que si la commande de broche est à l'arrêt.
 - **Contact NF n° 2 de l'arrêt d'urgence :** vers l'entrée E-Stop du PlanetCNC, par le connecteur GX12 2 broches d'origine.
-- **Tout ce circuit de commande est en 24 V** : la bobine du contacteur est en 24 V CC, alimentée par le 24 V du boîtier.
+- **Tout ce circuit de commande est en 24 V** : la bobine du contacteur est en 24 V CC, alimentée par le 24 V du boîtier. Une diode 1N4007 en inverse sur chaque bobine (contacteur et relais 25 A), si elles n'en ont pas d'origine, ménage les contacts qui les coupent.
 
 ### Drivers en boucle fermée
 
@@ -131,19 +141,26 @@ flowchart LR
 | Puissance des 3 CL86T | alimentation 72 V, comme l'original |
 | Puissance du CL57T | alimentation **48 V** séparée. Ne jamais le relier au 72 V |
 | Moteurs | comme l'original, par les XLR 4 broches : A+, A−, B+, B− |
-| Codeurs | câble codeur long (CE3M ou CE5M, à la place du câble de 1,7 m du kit), jusqu'au bornier codeur de chaque driver, par presse-étoupe (voir [boitier-commande.md](boitier-commande.md)) |
-| Alarmes | les 4 sorties ALM **en série** sur **IN4**, retour au GND : la boucle est fermée quand tout va bien, et s'ouvre dès qu'un driver est en défaut ou hors tension |
+| Codeurs | câble codeur long CE5M (4,7 m, à la place du câble de 1,7 m du kit), jusqu'au bornier codeur de chaque driver, par presse-étoupe (voir [boitier-commande.md](boitier-commande.md)) |
+| Alarmes | les 4 sorties ALM **en série** sur **IN4**, retour au GND : IN4 → ALM+ du 1er driver, son ALM− → ALM+ du 2e, et ainsi de suite jusqu'à l'ALM− du 4e → GND. La boucle est fermée quand tout va bien, et s'ouvre dès qu'un driver est en défaut ou hors tension |
 
-- **Câbles codeur :** le câble du kit ne fait que 1,7 m, trop court pour les 4 axes. StepperOnline vend le même en 2,7 m (CE3M) et en 4,7 m (CE5M) : il **remplace** le câble du kit, il ne s'y ajoute pas bout à bout (déduit des fiches le 12 décembre 2026, connecteurs non lus). Avec les 0,3 m de fil côté moteur, la longueur utile est de 3 m ou de 5 m. X et Y1 ont des câbles moteur de 3,4 m dans la Fab complète, Y2 et Z de 5,3 et 5,7 m : **mesurer les 4 trajets sur la machine avant de commander.** La demi-Fab raccourcit le trajet le long de Y, mais rien ne garantit que Z tienne en 5 m ; au-delà, il faut rallonger soi-même en câble blindé. Les faire passer dans les chaînes avec les câbles moteur, blindage relié d'un seul côté, au boîtier. Les fiches ne disent rien de leur tenue en chaîne porte-câbles.
+- **Câbles codeur :** le câble du kit ne fait que 1,7 m, trop court pour les 4 axes. StepperOnline vend le même en 2,7 m (CE3M) et en 4,7 m (CE5M) : il **remplace** le câble du kit, il ne s'y ajoute pas bout à bout (déduit des fiches le 12 décembre 2026, connecteurs non lus). Avec les 0,3 m de fil côté moteur, la longueur utile est de 3 m ou de 5 m. La liste d'achat prend **4 × CE5M** (correction du 13 décembre 2026) : X et Y1 ont des trajets de 3,4 m dans la Fab complète, trop longs pour le CE3M ; le surplus se love dans le boîtier. **Mesurer quand même les 4 trajets sur la machine avant de commander :** rien ne garantit que Z tienne en 5 m ; au-delà, il faut rallonger soi-même en câble blindé. Les faire passer dans les chaînes avec les câbles moteur, blindage relié d'un seul côté, au boîtier. Les fiches ne disent rien de leur tenue en chaîne porte-câbles.
 - **Alarme :** c'est le gain principal de la boucle fermée sur un portique à deux moteurs. Si un driver décroche, la machine s'arrête au lieu de se mettre en travers.
+- **Alarme, à mesurer au premier câblage :** 4 sorties en série ajoutent leurs chutes de tension. Tout allant bien, mesurer la tension entre IN4 et GND : elle doit rester sous 0,8 V environ pour que l'entrée se lise « fermée ». Sinon, mettre 2 drivers sur IN4 et 2 sur IN3, qui est libre. Puis essayer pour de bon : bloquer un axe contre une cale de bois à vitesse lente, le logiciel doit s'arrêter.
 
 ### Arrêt d'urgence et bouton marche
 
+On appelle **P** le fil qui revient du bouton d'arrêt d'urgence : il est au +24 V tant que le bouton n'est pas enfoncé.
+
 | De | Vers |
 |---|---|
-| +24 V | GX12 « Input 3 » broche 1 → contact NF n° 1 de l'arrêt d'urgence → broche 2 |
-| GX12 « Input 3 » broche 2 | bouton marche (NO), en parallèle avec le contact auxiliaire NO du contacteur |
-| Sortie du bouton marche | bobine du contacteur (A1) ; A2 au 0 V |
+| +24 V | fusible 1 A → GX12 « Input 3 » broche 1 → contact NF n° 1 de l'arrêt d'urgence → broche 2 = **P** |
+| P | contact NO du contacteur (pôle 4, auto-maintien) → bobine du contacteur (A1) |
+| P | commun (COM) du module relais 5 V de la Makita |
+| Module relais 5 V, contact repos (NC) | bouton marche (NO) → bobine du contacteur (A1) |
+| Module relais 5 V, contact travail (NO) | bobine du relais 25 A de la Makita ; retour au 0 V |
+| Bobine du contacteur, A2 | 0 V |
+| 0 V de l'alimentation 24 V | barrette de terre, en un seul point |
 | GX12 « E-Stop » broches 1 et 2 | contact NF n° 2 de l'arrêt d'urgence, comme l'original |
 
 - Le connecteur « Input 3 » ne va donc plus à l'entrée IN3 du PlanetCNC : il sert à la boucle de la bobine. « Input 2 » reste libre ; dans la [variante inclinée](demi-fab-inclinee.md), il alimenterait le frein du moteur X.
@@ -169,7 +186,19 @@ Il n'y a pas de boîtier relais : tout est dans le boîtier de commande.
 | Sortie du contacteur, phase et neutre | contacts du relais 25 A → prise 2P+T de la Makita, sur la paroi du fond |
 | Terre | directement à la prise |
 | OUT1 et +5 V du PlanetCNC | module relais 5 V (entrée IN et alimentation), comme dans le boîtier VFD d'origine |
-| +24 V | contact du module relais 5 V → bobine du relais 25 A ; retour au 0 V |
+| P (le +24 V après l'arrêt d'urgence) | commun du module relais 5 V ; son contact travail (NO) → bobine du relais 25 A ; retour au 0 V |
+| Prise de la Makita | rallonge 3G1,5 mm² de 6 m jusqu'au chariot, par les deux chaînes, où se branche le cordon de la Makita |
+
+**Pourquoi le module relais est câblé ainsi** (correction du 13 décembre 2026). Dans la première version, la bobine du relais 25 A venait du +24 V permanent. Après un arrêt d'urgence, si la commande de broche restait active, le relais restait collé : au premier appui sur le bouton marche, la Makita repartait toute seule. Le module relais 5 V a un contact inverseur, et on se sert maintenant de ses deux côtés :
+
+| Situation | Ce qui se passe |
+|---|---|
+| Broche à l'arrêt (OUT1 inactive), appui sur marche | le courant passe par le contact repos du module : le contacteur colle et se maintient |
+| Broche demandée (OUT1 active) | le module bascule : le relais 25 A colle, la Makita tourne ; le contacteur reste maintenu par son propre contact |
+| Arrêt d'urgence | P tombe : le contacteur **et** le relais 25 A retombent |
+| Arrêt d'urgence relâché, broche encore demandée | le relais 25 A recolle, mais le contacteur est ouvert et le bouton marche est sans effet : la prise reste hors tension. Il faut d'abord arrêter la broche dans le logiciel |
+
+Cela ne coûte rien : mêmes pièces, deux fils placés autrement. L'interrupteur de la Makita reste sur « marche », sa molette règle la vitesse. **À faire relire avec le reste de la partie puissance, et à essayer avant la première fraise** (contrôles de la notice, section 5).
 
 Les connecteurs « Commande VFD » et la carte PWM ne servent pas avec la Makita. Ils restent utiles le jour où la broche 2,2 kW et son variateur remplacent l'affleureuse : il faudra alors découper le boîtier VFD et le câbler comme l'original.
 
@@ -187,4 +216,7 @@ Ces choix sont dans `bom/chiffrage/lot-K-cablage.csv`. Pour revenir en arrière,
 - **Palpeur Z :** l'original l'alimente en **5 V**. Celui de la BOM est annoncé « 24 V, 3 fils ». Vérifier qu'il fonctionne en 5 V, ou l'alimenter en 24 V et s'assurer que sa sortie ne renvoie pas 24 V sur IN1.
 - **Sortie alarme des drivers : réglé d'après la notice du CL86T** (version 3.0, la seule publiée ; le kit est en 4.1). La sortie ALM est passante en marche normale et s'ouvre en défaut ; ce sens se change par logiciel. D'où le câblage des 4 sorties en série. À relire sur la notice livrée, avec les noms et l'ordre des bornes codeur.
 - **Entrées du PlanetCNC :** niveau actif de IN4 et de E-Stop, et type des sorties OUT1 (peut-elle commander directement le module relais ?).
-- **Sections :** 1,5 mm² pour le secteur et le 72 V jusqu'aux drivers, 2,5 mm² entre contacteur, relais et prise de la Makita, 0,25 à 0,5 mm² pour les signaux. Embouts sertis sur tous les fils souples.
+- **Sections :** 1,5 mm² pour tout le secteur derrière le fusible de 10 A et pour le 72 V jusqu'aux drivers, 0,25 à 0,5 mm² pour les signaux. Embouts sertis sur tous les fils souples.
+- **Alimentation 72 V :** elle a un sélecteur 110/220 V. Le vérifier sur 220 V avant la première mise sous tension.
+- **Alimentation 48 V :** la régler à 46 ou 47 V. Le driver CL57T est donné pour 48 V au plus, et le moteur renvoie de la tension quand il freine.
+- **Capteurs LJ12A3-4 :** ils ne sont pas « noyables ». Leur face doit dépasser du métal qui les porte, sinon ils détectent leur propre support.

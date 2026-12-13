@@ -3,7 +3,7 @@
 Tout est prêt dans [`cad/steel/devis/`](../cad/steel/devis/) :
 
 - **`fab-diy-decoupe-laser.zip`** : les fichiers rangés par épaisseur (DXF pour les plaques, STEP pour les tôles pliées) et la liste ;
-- **`liste-decoupe.csv`** : une ligne par pièce, avec l'épaisseur, la quantité et les reprises à prévoir.
+- **`liste-decoupe.csv`** : une ligne par pièce, avec l'épaisseur, la quantité, les trous plus petits que l'épaisseur (comptés dans le DXF) et les reprises à prévoir.
 
 Pour le régénérer : `python3 scripts/make_laser_quote.py`.
 
@@ -43,9 +43,10 @@ Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : 
 >
 > - Les plaques sont fournies en DXF à l'échelle 1, en millimètres.
 > - Trois références sont des tôles pliées, fournies en STEP 3D : un support en 3 mm à 1 pli (4 pièces) et les 2 tôles d'un boîtier en 1,5 mm. Merci de me dire si vous faites le pliage, et le développé à partir du STEP.
-> - Certains trous font moins que l'épaisseur de la tôle (Ø4,3 à Ø5,5 dans du 8 mm). Pouvez-vous les pointer au laser, ou les percer ?
-> - Quelques trous sont à tarauder, tous en M6 (voir la colonne « reprises » de la liste). Merci de chiffrer cette option à part.
-> - Finition : brut, ébavuré. Merci de chiffrer en option un thermolaquage noir.
+> - Le fond du boîtier porte 6 écrous à sertir M3, dans ses 6 trous de Ø4,22. Pouvez-vous les poser ?
+> - Presque toutes les plaques ont des trous plus petits que leur épaisseur : de Ø4,3 à Ø6,6 dans le 8 mm, de Ø5,5 à Ø8,5 dans le 10 mm. La liste les compte pièce par pièce (colonne « trous_plus_petits_que_l_epaisseur »). Les découpez-vous au diamètre ? Sinon, merci de les pointer au laser : je les percerai moi-même.
+> - Reprises (colonne « reprises » de la liste) : 32 trous à tarauder M6 (8 sur la plaque Z, 4 sur chacune des 6 plaques de roulette) et 12 fraisures à 90° pour des vis M6 à tête fraisée (2 par plaque de roulette). Merci de les chiffrer à part : je peux les faire moi-même.
+> - Finition : brut, ébavuré. Merci de chiffrer en option un thermolaquage noir, taraudages masqués.
 >
 > Pouvez-vous m'indiquer le prix, le délai et les frais de livraison pour la France ?
 >
@@ -53,7 +54,9 @@ Les découpeurs en ligne donnent un prix dès le téléversement des fichiers : 
 
 ## Avant d'envoyer
 
-1. **Plaque porte-broche :** elle est dessinée pour une broche Ø80. Avec la Makita, les trous du support Ø65 sont à percer à la main dans la plaque de 8 mm, une fois le support reçu.
+1. **Plaque porte-broche :** elle n'a pas d'alésage central. Ses 8 trous de Ø6,5 servent à la visser sur la plaque Z, et ses 8 trous de Ø9 logent les têtes des vis M5 de la plaque Z : aucun ne sert à fixer une broche. Les trous du support Ø65 de la Makita sont à percer à la main dans la plaque, une fois le support reçu ([notice, étape 1.12](../notice/README.md#montage)). On ne modifie donc pas le DXF.
 2. **Boîtier de commande :** aucune modification des tôles n'est nécessaire avant la découpe ([boitier-commande.md](boitier-commande.md)).
 3. **Logo :** la plaque arrière du portique porte le logo Mekanika découpé. À garder pour un usage personnel, à retirer du DXF si tu comptes vendre la machine.
-4. **Pattes des boîtiers :** elles ne sont plus dans le dossier. Le boîtier se pose à plat sur deux traverses, sans patte ([pieces-acier.md](pieces-acier.md)). La patte de blocage de `cad/steel/diy/` est facultative : l'ajouter au devis si tu veux visser le boîtier.
+4. **Si le découpeur ne plie pas :** garder un autre découpeur pour les deux tôles du boîtier. Pour les 4 supports de chaîne, remplacer le STEP par le développé `cad/steel/diy/Cable_chain_support_deplie_t3mm_x4.dxf` et préciser que le calque `PLI_NE_PAS_DECOUPER` est le trait de pliage : il ne se découpe pas.
+5. **Thermolaquage :** c'est la finition des plaques du kit Mekanika. Faire masquer les taraudages, ou les repasser au taraud après. Sans thermolaquage, peindre ou huiler soi-même : l'acier brut rouille.
+6. **Pattes des boîtiers :** elles ne sont plus dans le dossier. Le boîtier se pose à plat sur deux traverses, sans patte ([pieces-acier.md](pieces-acier.md)). La patte de blocage de `cad/steel/diy/` est facultative : l'ajouter au devis si tu veux visser le boîtier.

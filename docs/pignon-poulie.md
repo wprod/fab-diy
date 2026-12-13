@@ -51,9 +51,13 @@ Total : 10 + 5 + 18 + 12 = 45 mm, la longueur de la pièce.
 ## Deux façons de l'obtenir
 
 1. **Assemblage, comme chiffré (~70 € par ensemble).** Un pignon M2 Z15 du commerce (Dold, C45, largeur 20) et une poulie HTD-5M 80 dents du commerce, usinés puis assemblés : alésages et logements ci-dessus, pignon emmanché, collé et goupillé dans la poulie.
-   - Le pignon du commerce fait 20 mm de large au lieu de 25 : vérifier avec l'atelier que la denture reste en face de la crémaillère (24 mm de large).
+   - Le pignon du commerce fait 20 mm de large au lieu de 25 : **placer sa denture au ras du bout libre de la pièce,** moyeu côté poulie. D'après le modèle 3D, la crémaillère ne recouvre que les 16,8 derniers millimètres de ce bout : 20 mm de denture suffisent s'ils sont là, pas s'ils sont décalés vers la poulie.
    - Le pignon C45 n'est pas trempé : c'est une pièce d'usure, à surveiller.
 2. **Pièce monobloc sur plan**, taillée par un atelier d'engrenages. Plus cher, mais conforme à l'original, et on peut demander une denture trempée.
+
+## Avant de lancer l'usinage
+
+Demander à Mekanika le prix de la pièce d'origine (M01685, « FAB - Pinion v2 - 2M Z15 80T ») : leur notice dit que toutes les pièces se vendent à l'unité. Si le prix est proche des 70 € estimés par ensemble, la pièce d'origine supprime le plus gros risque de la machine.
 
 ## À donner à l'atelier
 

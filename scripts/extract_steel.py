@@ -258,6 +258,40 @@ def through_holes(shape: TopoDS_Shape, frame: gp_Trsf, n: gp_Vec) -> dict[tuple[
     return holes
 
 
+POLYLINE_TOL = 0.02  # mm : écart admis entre une courbe libre (logo) et la polyligne qui la remplace
+
+
+def simplify(pts: list[tuple[float, float]], tol: float) -> list[tuple[float, float]]:
+    """Ramer-Douglas-Peucker : ne garde que les sommets nécessaires pour rester à moins de `tol` du tracé.
+
+    La discrétisation d'OCCT rend des segments de quelques microns sur les petites courbes : le logo de la
+    plaque arrière du portique pesait 74 000 sommets pour 0,6 m de découpe, ce que certains logiciels de
+    découpe refusent ou ralentissent.
+    """
+    if len(pts) < 3:
+        return pts
+    keep = [False] * len(pts)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        if b - a < 2:
+            continue
+        (ax, ay), (bx, by) = pts[a], pts[b]
+        dx, dy = bx - ax, by - ay
+        length = math.hypot(dx, dy)
+        worst, at = 0.0, -1
+        for i in range(a + 1, b):
+            px, py = pts[i]
+            d = abs(dx * (py - ay) - dy * (px - ax)) / length if length > 1e-9 else math.hypot(px - ax, py - ay)
+            if d > worst:
+                worst, at = d, i
+        if worst > tol:
+            keep[at] = True
+            stack += [(a, at), (at, b)]
+    return [p for p, k in zip(pts, keep) if k]
+
+
 def write_dxf(part: Part, frame: gp_Trsf, n: gp_Vec, out: Path) -> None:
     # Cut the solid at mid-thickness: gives the through-profile, ignoring chamfers.
     # Round holes are then redrawn at their smallest diameter (see through_holes).
@@ -302,7 +336,7 @@ def write_dxf(part: Part, frame: gp_Trsf, n: gp_Vec, out: Path) -> None:
         else:
             disc = GCPnts_QuasiUniformDeflection(c, 0.01)
             pts = [disc.Value(i) for i in range(1, disc.NbPoints() + 1)]
-            msp.add_lwpolyline([(p.X(), p.Y()) for p in pts])
+            msp.add_lwpolyline(simplify([(p.X(), p.Y()) for p in pts], POLYLINE_TOL))
         xs += [p.X() for p in pts]
         ys += [p.Y() for p in pts]
         exp.Next()

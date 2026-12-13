@@ -17,23 +17,24 @@ Les recherches sont dans [`bom/chiffrage/`](../bom/chiffrage/), rangées en lots
 | L | Axe Z350 (course de Z de 210 mm au lieu de 110), martyr d'une seule épaisseur |
 | M | Clips et gabarit imprimés en 3D |
 | N | Vérification finale du 12 décembre 2026 : prix Motedis et StepperOnline relus, fiches XLR des câbles moteur, gaine spiralée, fixation du martyr |
+| O | Relecture du 13 décembre 2026 : tige filetée des entretoises et des butées, butées à trou taraudé, boîte d'arrêt d'urgence, fiches XLR des capteurs, moteur Z en XLR 4, câbles codeur de 4,7 m, rallonge de la Makita, petit matériel de câblage, lots de visserie trop justes, disjoncteur retiré |
 
 Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge : `FAB_PAYS=BE python3 scripts/price_bom.py`.
 
 ## Total
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 5 830 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 394 €, roulettes comprises, détaillés dans sa page.
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 5 950 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 365 €, roulettes comprises, détaillés dans sa page.
 
 | | Montant TTC |
 |---|---|
-| **Total chiffré, port compris** | **≈ 7 220 €** |
-| dont prix lus sur la page produit | 4 928 € (68 %) |
-| dont estimations | 2 294 € (acier découpé, sécurité électrique, articles AliExpress, port) |
-| Avec 10 % d'imprévus (fils, outillage, oublis) | ≈ 7 940 € |
-| Variante économique (voir plus bas) | ≈ 5 670 € |
-| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 5 830 € (+ ≈ 1 640 € pour l'agrandir) |
-| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 250 € |
-| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 450 € (boîtier VFD compris) |
+| **Total chiffré, port compris** | **≈ 7 320 €** |
+| dont prix lus sur la page produit | 4 926 € (67 %) |
+| dont estimations | 2 393 € (acier découpé, sécurité électrique, articles AliExpress, port) |
+| Avec 10 % d'imprévus (outillage, oublis) | ≈ 8 050 € |
+| Variante économique (voir plus bas) | ≈ 5 770 € |
+| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 5 950 € (+ ≈ 1 600 € pour l'agrandir) |
+| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 360 € |
+| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 550 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
 
 **Ce qui a changé depuis le premier chiffrage (~7 530 €) :**
@@ -53,6 +54,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | Axe Z350 (+14 €) et martyr d'une seule épaisseur (−50 €) (lot L) | ≈ −35 € |
 | Gabarit de montage imprimé en 3D au lieu d'une commande laser à part, masse réelle des clips (lot M) | ≈ −15 € |
 | Vérification finale (lot N) : fiches XLR des câbles moteur (+43 €), fixation du martyr (+28 €), gaine spiralée (+6 €), prix relus (−3 €), sachet de vis M4×16 inutile sans boîtier VFD (−7 €) | ≈ +67 € |
+| Relecture du 13 décembre 2026 (lot O) : petit matériel de câblage (+35 €), fiches XLR 3 des capteurs (+23 €), rallonge de la Makita (+20 €), moteur Z en XLR 4 (+12 €), câbles codeur de 4,7 m (+9 €), boîte d'arrêt d'urgence (+7 €), tiges filetées (+6 €), vis à tête bombée du martyr (+7 €), autre visserie (+3 €) ; retirés : connecteurs Micro-Fit, disjoncteur, un interrupteur et un connecteur en double, 2e sachet de vis M6×25 (−25 €) | ≈ +97 € |
 
 ## Matériel déjà possédé
 
@@ -67,7 +69,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 - **Ajouts :**
   - un support alu Ø65 mm (à vérifier : un vrai 65,0 mm d'alésage) ;
   - une prise de façade 2P+T.
-- **Spindle plate :** percer ses trous au gabarit du support Ø65 avant la découpe.
+- **Plaque de broche :** elle n'a pas d'alésage central. Les trous du support Ø65 se percent à la main, support en main ; commander le support en premier ([notice](../notice/README.md), étape 1.12).
 - **Pas de boîtier VFD pour l'instant (lot K).** Le relais 25 A et la prise de la Makita sont dans le boîtier de commande. PlanetCNC (M3/M5) pilote le module relais 5 V d'origine, qui commande le relais 25 A. Ce relais est en aval du contacteur d'arrêt d'urgence : **l'arrêt d'urgence coupe la Makita électriquement**, sans dépendre du logiciel. Les tôles du boîtier VFD seront à découper le jour où la broche 2,2 kW arrive.
 - **Limites :**
   - 710 W, 3 fois moins de puissance ;
@@ -102,7 +104,7 @@ La commande reste **PlanetCNC Mk3/4 + licence sur le Raspberry Pi 5**, comme l'o
 | Martyr | — | 1 panneau MDF 18 mm 2500×1220 en une seule épaisseur (2 avant le lot L) + 50 inserts M8 acier, ~85 € | N'était pas dans la nomenclature Mekanika |
 
 **À savoir :**
-- Les kits n'ont que 1,7 m de câble codeur : 4 câbles codeur longs sont comptés (2 × CE3M de 2,7 m, 2 × CE5M de 4,7 m, ~38 €). Ils remplacent le câble du kit, ils ne s'y ajoutent pas. Stock en Chine seulement ; tenue en chaîne porte-câbles non précisée. Mesurer le trajet de Y2 et de Z avant de commander : 5 m au plus.
+- Les kits n'ont que 1,7 m de câble codeur : 4 câbles codeur longs sont comptés (4 × CE5M de 4,7 m, ~47 € ; les CE3M de 2,7 m étaient trop courts pour X et Y1). Ils remplacent le câble du kit, ils ne s'y ajoutent pas. Stock en Chine seulement ; tenue en chaîne porte-câbles non précisée. Mesurer les 4 trajets avant de commander : 5 m au plus.
 - Relier la sortie alarme des 4 drivers à une entrée du contrôleur PlanetCNC, pour arrêter la machine dès qu'un driver signale une erreur de suivi. C'est le vrai gain de la boucle fermée sur un portique à deux moteurs. Nombre d'entrées libres sur la Mk3/4 à vérifier.
 - grblHAL (carte Flexi-HAL, ~171 €) a été étudié puis écarté : il aurait fallu changer les capteurs, la carte des fins de course, le relais et redessiner le boîtier.
 - Le MDF 18 mm des enseignes couvre 1220 des 1330 mm de course X. Pour tout couvrir : MDF 19 mm en 2800×2070 chez un négoce bois, sur devis.
@@ -111,12 +113,13 @@ La commande reste **PlanetCNC Mk3/4 + licence sur le Raspberry Pi 5**, comme l'o
 
 La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissance câblée**. L'arrêt d'urgence allait seulement au contrôleur : il dépendait du logiciel, ce qui n'est pas une sécurité. Chaîne retenue :
 
-`C14 + fusible 10 A → interrupteur → disjoncteur 15 A → contacteur 25 A (bobine 24 V CC, auto-maintien) → alimentations 72 V et 48 V, relais Makita (et plus tard VFD)`
+`C14 + fusible 10 A → interrupteur → contacteur 25 A (bobine 24 V CC, auto-maintien) → alimentations 72 V et 48 V, relais Makita (et plus tard VFD)`
 
 - **Arrêt d'urgence Schneider XB5 à 2 contacts NF :** le premier coupe la bobine du contacteur, le second va à l'entrée arrêt d'urgence de PlanetCNC.
 - **Bouton marche vert :** après un arrêt d'urgence ou une coupure secteur, rien ne redémarre seul.
 - **Alimentation 24 V hors contacteur :** la carte, le Pi et les capteurs restent alimentés et gardent la position.
 - **Relais Makita 25 A à bobine 24 V :** le module relais 5 V d'origine ne doit pas couper le secteur d'un moteur universel (ses contacts collent au courant d'appel). Il commande la bobine du relais 25 A.
+- **Relecture du 13 décembre 2026 :** pas de disjoncteur (celui de 15 A n'a ni perçage dans la tôle ni utilité derrière le fusible de 10 A) ; le 0 V du 24 V est relié à la terre en un point ; un fusible de 1 A protège le fil qui part vers le bouton d'arrêt d'urgence ; le module relais est câblé pour que **la Makita ne reparte pas seule** au réarmement. Détail dans [plan-cablage.md](plan-cablage.md).
 
 ## Par poste
 
@@ -125,31 +128,31 @@ La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissa
 | Guidage & transmission | 2 632 € | Crémaillères Q6 rectifiées : **1 277 €**. Rails HGR20 Sorotec : 441 €. Poulies Y clavetées |
 | Structure alu | 1 199 € | Profilés coupés et taraudés M6 chez Dold. 11 profilés 30×60 de 1410 mm, comme dans le STEP (la nomenclature en compte 9) |
 | Moteurs & électronique | 833 € | Kits en boucle fermée (NEMA 34 9 N·m ×3, NEMA 23), alimentations 72, 48 et 24 V, PlanetCNC (carte + licence 226 €), relais 25 A. Raspberry Pi déjà possédé |
-| Visserie & fixations | 752 € | Cornières et écrous coulissants chez Dold, vis chez TME et Motedis.fr |
+| Visserie & fixations | 759 € | Cornières et écrous coulissants chez Dold, vis chez TME et Motedis.fr |
 | Pièces acier découpées | 517 € | **Estimation**, fourchette ~320 à ~850 € selon le découpeur. Sans les tôles du boîtier VFD, reportées |
 | Frais de port | 506 € | ~15 envois, dont 126 € chez DamenCNC (barres de 2 m, estimation prudente) et 52 € chez StepperOnline |
-| Câblage & connectique | 319 € | Prises et multiprise au standard français, câbles codeur longs, fiches XLR des câbles moteur |
+| Câblage & connectique | 406 € | Prises et multiprise au standard français, câbles codeur longs, fiches XLR des câbles moteur et des capteurs, fils et barrette de terre du boîtier, rallonge de la Makita |
 | Gestion des câbles | 191 € | Chaînes, chemin de câbles, goulottes, gaine spiralée |
-| Capteurs & sécurité | 157 € | 6 inductifs M12 PNP, palpeur, arrêt d'urgence 2 NF, contacteur de puissance, bouton marche |
+| Capteurs & sécurité | 160 € | 6 inductifs M12 PNP, palpeur, arrêt d'urgence 2 NF dans sa boîte, contacteur de puissance, bouton marche |
 | Broche | 20 € | Makita déjà possédée : seulement le support Ø65 |
 | Martyr, gabarits, impression 3D, divers | 96 € | Dont martyr MDF et inserts acier : 85 €. Clips et gabarit imprimés en PETG : ~1 € de filament |
 
 **Fournisseurs principaux :**
-- Dold Mechatronik : ~2 600 €, en deux commandes (profilés via aluprofile-express.de, et mécanique : 2 crémaillères de 1 m, pignons, accouplements).
+- Dold Mechatronik : ~2 650 €, en deux commandes (profilés via aluprofile-express.de, et mécanique : 2 crémaillères de 1 m, pignons, accouplements).
 - Sorotec : 897 € (rails, patins, paliers, port compris).
 - DamenCNC : ~810 € (2 crémaillères de 2 m, port compris).
 - Découpe laser : ~590 € (acier, plaques de pied et port estimé ; ≈ 590 € aussi pour la demi-Fab, avec les plaques de roulette).
 - AliExpress : ~430 €.
-- StepperOnline : 442 € (4 kits en boucle fermée, câbles codeur longs, port des kits compris).
+- StepperOnline : 451 € (4 kits en boucle fermée, câbles codeur longs, port des kits compris).
 - PlanetCNC : 240 € (carte Mk3/4, licence, port).
-- Motedis : 257 € (visserie sur motedis.fr, chaînes porte-câbles et pieds).
-- Reichelt : ~240 €.
-- Matériel électrique de sécurité (Reichelt, RS ou Conrad) : ~143 € (contacteur, relais 25 A, arrêt d'urgence XB5, bouton marche, rail DIN).
-- TME : 164 €.
+- Motedis : 265 € (visserie sur motedis.fr, chaînes porte-câbles et pieds).
+- Reichelt : ~260 €.
+- Matériel électrique de sécurité (Reichelt, RS ou Conrad) : ~167 € (contacteur, relais 25 A, arrêt d'urgence dans sa boîte, bouton marche, rail DIN).
+- TME : 145 €.
 
 ## Fournisseurs moins chers à qualité égale : recherche du 8 décembre 2026
 
-Revue des plus gros postes de la demi-Fab (5 790 €). **Aucun changement retenu : les fournisseurs actuels restent les moins chers à qualité égale.** Prix TTC France.
+Revue des plus gros postes de la demi-Fab (≈ 5 790 € à cette date). **Aucun changement retenu : les fournisseurs actuels restent les moins chers à qualité égale.** Prix TTC France.
 
 | Poste (demi-Fab) | Actuel | Alternative regardée | Verdict |
 |---|---|---|---|
@@ -160,7 +163,7 @@ Revue des plus gros postes de la demi-Fab (5 790 €). **Aucun changement retenu
 | Rails HGR20 de 1,5 m (441 €) | Sorotec Blue Line, 73,5 € pièce | HIWIN d'origine chez DamenCNC : 121 €/m, soit ~180 € le rail | Meilleure qualité mais 2,5 fois plus cher : **garder Sorotec** |
 
 **Ce qui peut encore baisser :**
-- **L'acier découpé (≈ 540 €, estimation, fourchette 320 à 850 €).** C'est le plus gros poste encore incertain. Demander 3 devis en ligne et 1 à un atelier proche ([devis-decoupe.md](devis-decoupe.md)).
+- **L'acier découpé (≈ 540 € hors port, ≈ 590 € port compris ; estimation, fourchette 320 à 850 €).** C'est le plus gros poste encore incertain. Demander 3 devis en ligne et 1 à un atelier proche ([devis-decoupe.md](devis-decoupe.md)).
 - **Les crémaillères**, si DamenCNC accepte une longueur de 1 m (voir le tableau) : 150 à 200 € de moins, port compris, à confirmer.
 - **La carte microSD (19 €)** ne sert plus qu'à l'essai et au secours, le Pi ayant un SSD : une carte de 32 Go se trouve à moins de 10 €.
 
@@ -184,12 +187,12 @@ Revue des plus gros postes de la demi-Fab (5 790 €). **Aucun changement retenu
    - ISO 7380 M3×4 : uniquement en inox A2. Ça suffit pour les vis de capot des boîtiers.
 8. **Port DamenCNC** pour des barres de 2 m : estimé à 126 €, non publié. **Demander un devis de port** avant de commander.
 9. **Chaîne porte-câbles.** Chiffrée en 24×60 au lieu de 25×50 : vérifier les embouts face aux supports acier. Le guide officiel monte la chaîne Y en **1900 mm** (1500 + 400), et non 1800 : un 4e sachet de 1 m est ajouté.
-10. **Acier.** Seul un vrai devis donnera le prix. Le dossier est prêt : zip, liste des pièces et message type dans [devis-decoupe.md](devis-decoupe.md). Les trous de Ø4,3 à 5,5 dans le 8 mm sont à faire pointer puis percer.
+10. **Acier.** Seul un vrai devis donnera le prix. Le dossier est prêt : zip, liste des pièces et message type dans [devis-decoupe.md](devis-decoupe.md). Presque toutes les plaques ont des trous plus petits que l'épaisseur de la tôle (Ø4,3 à Ø6,6 dans le 8 mm, Ø5,5 à Ø8,5 dans le 10 mm) : la liste de découpe les compte pièce par pièce, et le message demande au découpeur s'il les perce ou s'il les pointe.
 11. **Boîtier de commande (tôles M00279/M00280).** Étudié dans [boitier-commande.md](boitier-commande.md) : le CL57T, l'alimentation LRS-350-48, le contacteur et le relais tiennent, **sans modifier les tôles avant la découpe**. Les perçages en plus se font à la main dans la tôle de 1,5 mm. Les dimensions des pièces ajoutées restent à confirmer sur leurs fiches, et le pont du rail DIN est à fabriquer.
 12. **Rails Y aboutés.** L'original achète des rails « docking », appairés pour être mis bout à bout. Le guide officiel le confirme : chaque rail a un bout à arête vive, qui sert à l'aboutage, et un bout ébavuré, par lequel on enfile les patins. Faire confirmer par écrit à Sorotec des rails rectifiés en bout, marqués par paire, avec un pas de trous continu à la jonction. Sinon, il y aura une marche à chaque raccord.
 13. ~~**Plan de câblage.**~~ **Rédigé** dans [plan-cablage.md](plan-cablage.md), choix faits (lot K) : contacteur à bobine 24 V CC, relais et prise de la Makita dans le boîtier de commande, bouton marche en façade, presse-étoupes pour les câbles codeur. L'attribution des axes est confirmée par le profil PlanetCNC de Mekanika ([reglages-planetcnc.md](reglages-planetcnc.md)). Restent deux points à confirmer sur les notices : palpeur en 5 V, sortie alarme des drivers.
 14. **Fins de course :** la carte est redessinée, Gerber prêts ([carte-fins-de-course.md](carte-fins-de-course.md)). Elle est passive ; l'optocoupleur est un module séparé, à prendre en version 24 V. **Embases XLR 3 : NC3FAV et non NC3FAV1-0**, qui mettrait les signaux au châssis. Le sens des embases est vérifié sur le plan Neutrik : le circuit peut être commandé.
-15. **Alimentation 48 V :** son potentiomètre monte jusqu'à ~52,8 V. La laisser à 48 V au plus (limite du CL57T). Le lien exact du kit NEMA 23 est dans la liste d'achat depuis le 12 décembre 2026.
+15. **Alimentation 48 V :** son potentiomètre monte jusqu'à ~52,8 V. La régler à 46 ou 47 V (le CL57T est donné pour 48 V au plus, et le moteur renvoie de la tension quand il freine). Le lien exact du kit NEMA 23 est dans la liste d'achat depuis le 12 décembre 2026.
 16. ~~**Goussets.**~~ **Réglé :** 14, comme dans le modèle 3D. Les 14 positions sont relevées dans [verifications.md](verifications.md), section 5. La ligne est chiffrée pour 14.
 17. ~~**Profilés 30×60 de 1410 mm.**~~ **Réglé : 11.** Le guide de montage officiel en utilise 11 (6 traverses et 5 longerons), comme le modèle 3D. La nomenclature publiée, qui en compte 9, est en retard sur le guide ([verifications.md](verifications.md), section 9).
 18. **Jauge de raccord des crémaillères (option conseillée).** La BOM prévoit une crémaillère Dold en C45 non trempé, 20×20, comme jauge (27 €). DamenCNC vend le vrai gabarit de raccord Gambini : Q6, 24×24, 250 mm, dents trempées, fait pour aligner deux crémaillères bout à bout (art. 4897, 50 € HT, soit 60 € TTC, lu le 29 novembre 2026). Pour la Fab complète, il s'ajoute à la commande DamenCNC déjà prévue, sans port en plus : environ 33 € de plus que la jauge Dold, pour des raccords plus justes. Pour la demi-Fab, la jauge Dold suffit jusqu'à l'agrandissement.
@@ -201,4 +204,4 @@ Le kit officiel inclut ce que ce budget ne compte pas :
 - des pièces livrées prêtes à monter : pignon-poulie, crémaillères et profilés appairés ;
 - un montage annoncé à ~25 h, contre plusieurs semaines de sourcing et d'usinage en DIY.
 
-L'économie réelle tourne autour de **7 100 à 7 800 €** (imprévus compris ou non), ou **~9 300 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.
+L'économie réelle tourne autour de **6 900 à 7 640 €** (imprévus compris ou non), ou **~9 200 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.

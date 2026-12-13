@@ -23,7 +23,7 @@ fab-diy/
 │   ├── commandes/           Listes de commande par fournisseur (générées)
 │   ├── variantes/           BOM et listes de commande de la demi-Fab (retenue) et de la variante inclinée (générées)
 │   ├── fab-diy-bom.csv      Liste d'achat chiffrée : 191 lignes d'origine + ajouts et port, fournisseur, lien, prix TTC
-│   └── chiffrage/           Recherche de prix par lots A à N, appliqués dans l'ordre (détail dans docs/budget.md) ; variantes/ : demi-Fab
+│   └── chiffrage/           Recherche de prix par lots A à O, appliqués dans l'ordre (détail dans docs/budget.md) ; variantes/ : demi-Fab
 ├── cad/
 │   ├── source/              STEP officiels (Git LFS, ~280 Mo, non versionnés)
 │   ├── pcb-fins-de-course/  Carte des fins de course : Gerber, perçage, aperçu
@@ -43,7 +43,7 @@ fab-diy/
 │   ├── plan-d-action.md     Par où commencer : vérifications, devis, commandes, dans l'ordre
 │   ├── demi-fab.md          Version retenue : la moitié avant (1,9 × 1,6 m), sur roulettes, agrandissable plus tard
 │   ├── demi-fab-inclinee.md Variante écartée : la table de la demi-Fab, sans pieds, à 70° sur un berceau à roulettes
-│   ├── budget.md            Synthèse du chiffrage France (~7 220 € TTC), fournisseurs alternatifs, variantes, points à régler
+│   ├── budget.md            Synthèse du chiffrage France (~7 320 € TTC), fournisseurs alternatifs, variantes, points à régler
 │   ├── verifications.md     Mesures dans le STEP : rainures, cornières, crémaillère, axe Y en tronçons, comptages
 │   ├── profiles-coupe.md    Fiche de coupe et de taraudage des profilés, à joindre au devis
 │   ├── devis-decoupe.md     Demande de devis pour la découpe laser : contenu du dossier, message type
@@ -112,12 +112,12 @@ python3 scripts/make_laser_quote.py            # dossier de devis laser : liste 
 
 **Par où commencer : la [notice de montage et d'achat](notice/README.md)**, qui suit l'ordre du montage en commençant par le chariot. Le [plan d'action](docs/plan-d-action.md) donne l'ordre des devis et des commandes par fournisseur.
 
-**Version retenue : la [demi-Fab](docs/demi-fab.md) à plat, sur roulettes** : la moitié avant de la machine, 1,9 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 830 € TTC. Elle se range dans un coin du garage et s'agrandit plus tard en Fab complète (≈ 1 620 €). Ses listes de commande sont dans `bom/variantes/demi-fab/commandes/`. Une [variante inclinée](docs/demi-fab-inclinee.md) a été étudiée puis écartée.
+**Version retenue : la [demi-Fab](docs/demi-fab.md) à plat, sur roulettes** : la moitié avant de la machine, 1,9 × 1,6 m au sol, 1330 × 1170 mm de zone de travail, ≈ 5 950 € TTC. Elle se range dans un coin du garage et s'agrandit plus tard en Fab complète (≈ 1 620 €). Ses listes de commande sont dans `bom/variantes/demi-fab/commandes/`. Une [variante inclinée](docs/demi-fab-inclinee.md) a été étudiée puis écartée.
 
 - [x] Récupérer les fichiers officiels (nomenclatures, STEP, schémas, notice)
 - [x] Liste d'achat aplatie avec catégories
 - [x] DXF des plaques acier + STEP des tôles pliées
-- [x] Chiffrer la liste d'achat pour la France : ~7 220 € TTC pour la Fab complète, ≈ 5 830 € pour la demi-Fab sur roulettes, ≈ 6 250 € pour la variante inclinée, voir `docs/budget.md`
+- [x] Chiffrer la liste d'achat pour la France : ~7 320 € TTC pour la Fab complète, ≈ 5 950 € pour la demi-Fab sur roulettes, ≈ 6 360 € pour la variante inclinée, voir `docs/budget.md`
 - [x] Goussets : 14, positions relevées dans le STEP (`docs/verifications.md`)
 - [x] Profilés 30×60 de 1410 mm : 11, confirmé par le guide de montage officiel (`docs/verifications.md`, section 9)
 - [x] Fixation des boîtiers : posés à plat sur les deux traverses basses avant, comme dans le guide officiel pour ce châssis. Pattes facultatives, voir `docs/pieces-acier.md`

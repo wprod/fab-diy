@@ -239,7 +239,7 @@ function setMode(m) {
   $('vFull').setAttribute('aria-pressed', m === 'full');
   $('vNote').textContent = m === 'demi'
     ? "Ce qu'on construit d'abord. L'agrandissement ajoute la moitié arrière du châssis."
-    : "La Fab complète, après l'agrandissement (≈ 1 620 € de plus) : châssis de 3 m, course Y de 2700 mm.";
+    : "La Fab complète, après l'agrandissement (≈ 1 600 € de plus) : châssis de 3 m, course Y de 2700 mm.";
   const max = m === 'demi' ? info.axes.travel.y_demi : info.axes.travel.y_full;
   $('ay').max = max;
   pos.y = Math.min(pos.y, max);

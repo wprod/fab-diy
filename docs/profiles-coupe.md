@@ -30,7 +30,7 @@ Soit 6,12 m de 30×120, 11,52 m de 60×60, 19,11 m de 30×60 et 0,48 m de 30×30
 | 30×120 de 1530 | jonction | rien : bout lisse |
 | 60×60 de 1530 | les deux | Flasques du portique (*Gantry*, 10 mm), 4 × M6×20 par bout |
 | 30×60 de 600 | bas | Plaque de pied 60×30×10 taraudée M12 |
-| 30×60 de 600 | haut | à confirmer au montage |
+| 30×60 de 600 | haut | Vis-guide M6×16 du profilé 30×120, tête laissée à 3 mm (guide, chapitre 1, étape 16) |
 
 ## Fournisseur chiffré
 

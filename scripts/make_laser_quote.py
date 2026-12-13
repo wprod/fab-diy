@@ -2,7 +2,8 @@
 
 Lit les `parts.csv` écrits par extract_steel.py et ajoute les pièces redessinées
 (cad/steel/diy). Écrit dans cad/steel/devis/ :
-- liste-decoupe.csv : une ligne par pièce (fichier, épaisseur, quantité, plis, reprises) ;
+- liste-decoupe.csv : une ligne par pièce (fichier, épaisseur, quantité, trous plus petits que
+  l'épaisseur comptés dans le DXF, reprises) ;
 - fab-diy-decoupe-laser.zip : les DXF des plaques, les STEP des tôles pliées, la liste.
 
 Usage : python3 scripts/make_laser_quote.py
@@ -12,7 +13,10 @@ from __future__ import annotations
 
 import csv
 import zipfile
+from collections import Counter
 from pathlib import Path
+
+import ezdxf
 
 ROOT = Path(__file__).resolve().parent.parent
 STEEL = ROOT / "cad" / "steel"
@@ -24,15 +28,18 @@ QTY = {"Triangulation v6": 14,   # 14 goussets (STEP), la nomenclature en compte
        "Foot Plate 3060 M6 v2": 0}  # remplacées par les plaques de roulette (cad/steel/diy), version retenue
 # Reprises après découpe, par début de nom de pièce (relevées dans docs/pieces-acier.md).
 REWORK = {
-    "Fab XL - Z_plate": "8 trous Ø5,04 à tarauder M6",
+    "Fab XL - Z_plate": "8 trous Ø5,04 à tarauder M6 (les pointer ou les percer à Ø5, puis tarauder)",
     # Ø10,2 : passage de la vis à épaulement Ø10 (pivot du bloc pignon). 4 × Ø4,3 : passages M4 des
     # deux paliers FF12. Ni l'un ni l'autre n'est taraudé (guide officiel, chapitre 7, étapes 1 et 10).
     "Gantry_V2": "aucun taraudage : le trou Ø10,2 est un trou de passage (vis à épaulement Ø10)",
     "Rack & Pinion drive plate": "aucun taraudage : les 4 trous Ø4,3 sont des passages M4, à pointer puis percer ; découper 2 pièces identiques (une se retourne)",
     "Foot Plate 3060": "2 lamages Ø11 × 6 mm côté pied réglable ; trou central Ø10,3 à tarauder M12",
     "Gantry back plate": "logo découpé, vu en miroir dans le DXF",
-    "Spindle plate": "percée pour une broche Ø80 ; trous du support Makita Ø65 à percer à la main",
-    "Fab Control Unit": "tôle pliée : le développé est à calculer par le découpeur ; écrous à sertir M3 à poser",
+    # Les 8 trous Ø9 logent les têtes des vis M5 de la plaque Z ; il n'y a pas d'alésage central.
+    "Spindle plate": "aucune reprise par le découpeur (les trous du support de la fraiseuse seront percés à la main)",
+    # Trous Ø4,22 = perçage d'un écrou à sertir M3 : 4 pour les vis du capot, 2 sur une paroi (relevé sur le STEP).
+    "Fab Control Unit Base": "tôle pliée : le développé est à calculer par le découpeur ; 6 écrous à sertir M3 à poser dans les 6 trous Ø4,22 (4 pour les vis du capot, 2 sur une paroi) ; tous les autres trous sont des passages",
+    "Fab Control Unit Cover": "tôle pliée : le développé est à calculer par le découpeur ; aucun écrou à sertir (4 trous Ø3,3 de passage)",
     "Cable chain support": "tôle pliée, 1 pli",
     "Berceau gousset": "berceau de la variante inclinée ; inutile pour la machine à plat",
 }
@@ -40,7 +47,7 @@ REWORK = {
 EXTRA: list[dict] = [
     {"name": "Plaque de roulette", "qty": 6, "kind": "flat", "thickness_mm": 8.0, "flat_size_mm": "73.0 x 73.0",
      "file": STEEL / "diy" / "Plaque_roulette_t8mm_x6.dxf",
-     "rework": "trous plus petits que l'épaisseur : à pointer puis percer ; 4 trous Ø5 à tarauder M6 ; 2 trous Ø6,6 à fraiser à 90° côté roulette"},
+     "rework": "4 trous Ø5 à tarauder M6 ; 2 trous Ø6,6 à fraiser à 90° pour des vis M6 à tête fraisée, d'un seul côté"},
 ]
 
 
@@ -50,6 +57,18 @@ def zip_write(z: zipfile.ZipFile, path: Path, name: str) -> None:
     info.compress_type = zipfile.ZIP_DEFLATED
     info.external_attr = 0o644 << 16
     z.writestr(info, path.read_bytes())
+
+
+def small_holes(path: Path, thickness: float) -> str:
+    """Trous ronds d'un DXF dont le diamètre est inférieur à l'épaisseur : « 21 × Ø5,5 ; 13 × Ø6,5 ».
+
+    Un laser ne perce pas toujours proprement un trou plus petit que l'épaisseur de la tôle : le découpeur
+    doit le savoir pour chaque pièce, et dire s'il le découpe, le pointe ou le perce.
+    """
+    if path.suffix != ".dxf":
+        return ""
+    holes = Counter(round(e.dxf.radius * 2, 1) for e in ezdxf.readfile(path).modelspace() if e.dxftype() == "CIRCLE")
+    return " ; ".join(f"{n} × Ø{d:g}".replace(".", ",") for d, n in sorted(holes.items()) if d < thickness)
 
 
 def parts() -> list[dict]:
@@ -73,12 +92,13 @@ def main() -> None:
     listing = OUT / "liste-decoupe.csv"
     with open(listing, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["fichier", "piece", "matiere", "epaisseur_mm", "quantite", "type", "dimensions_mm", "reprises"])
+        w.writerow(["fichier", "piece", "matiere", "epaisseur_mm", "quantite", "type", "dimensions_mm",
+                    "trous_plus_petits_que_l_epaisseur", "reprises"])
         for r in rows:
             assert r["file"].exists(), r["file"]
             w.writerow([r["file"].name, r["name"], "acier S235", f"{r['thickness_mm']:g}", r["qty"],
                         "plaque (DXF)" if r["kind"] == "flat" else "tôle pliée (STEP)",
-                        r["flat_size_mm"], r["rework"]])
+                        r["flat_size_mm"], small_holes(r["file"], r["thickness_mm"]), r["rework"]])
     with zipfile.ZipFile(OUT / "fab-diy-decoupe-laser.zip", "w", zipfile.ZIP_DEFLATED) as z:
         zip_write(z, listing, listing.name)
         for r in rows:
