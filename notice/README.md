@@ -642,7 +642,7 @@ Avec les profilés de la section 2, la commande Dold fait environ 53 kg : c'est 
 |---|---|---|
 | 3.1 | 1, étapes 1 à 5 | **Préparer les profilés :** cornières, écrous coulissants M6, rondelles larges et vis M6×16 posés sans serrer. Ici : 4 pieds au lieu de 6, 6 profilés 30×60 de 1410 au lieu de 11, 4 profilés 60×60 de 1410 au lieu de 6. Cornières : 26 de 60 et 18 de 30 sur ce châssis ; il en reste 2 de 60 et 2 de 30 en rechange. |
 | 3.2 | 1, étapes 6 et 7 | **Les deux côtés :** pied avant, pied du milieu (qui devient le pied arrière), longeron bas. |
-| 3.3 | 1, étapes 8 à 10, et 12 | **Les traverses basses :** 2 traverses 30×60 à l'avant, la première à 58 mm derrière les pieds avant (la longueur d'une cornière de 60), la seconde 288 mm plus loin d'axe en axe : le boîtier de commande se posera à plat dessus. Puis la traverse 60×60 de la jonction, entre les pieds du milieu, **avec ses 2 cornières de 60 par-dessous, contre les pieds** (elles manquent sur la vue 3D de la demi-Fab, et avaient été oubliées dans la première liste d'achat). Le « support du boîtier » que le guide fixe à 500 mm de haut n'existe pas ici : il est devenu la seconde traverse avant. |
+| 3.3 | 1, étapes 8 à 10, et 12 | **Les traverses basses :** 2 traverses 30×60 à l'avant, la première à 58 mm derrière les pieds avant (la longueur d'une cornière de 60), la seconde 288 mm plus loin d'axe en axe : le boîtier de commande se posera à plat dessus. Puis la traverse 60×60 de la jonction, entre les pieds du milieu, **avec ses 2 cornières de 60 par-dessous, contre les pieds** (elles avaient été oubliées dans la première liste d'achat). Le « support du boîtier » que le guide fixe à 500 mm de haut n'existe pas ici : il est devenu la seconde traverse avant. |
 | 3.4 | 1, étape 11 | **Les roulettes à la place des pieds réglables :** la plaque de roulette se visse au bout du pied par 2 vis M6×20 à tête fraisée (une vis de 16 ne prendrait que 8 mm dans l'aluminium), puis la roulette sous la plaque par 4 vis M6×16. |
 | 3.5 | 1, étapes 13 à 17 | **Les rails Y sur les profilés 30×120 :** 25 écrous coulissants M5 et 25 vis M5×16 par rail, dessus du rail à 35,0 mm sous le dessus du profilé. Puis les 30×120 sur les pieds : une vis M6×16 dans le taraudage du haut de chaque pied, tête laissée à 3 mm, sert de guide dans la rainure du dessous du 30×120 (étape 16 du guide). Sur les pieds du milieu, la visser dans le trou côté avant : le 30×120 s'arrête au milieu de ce pied, l'autre trou attend l'agrandissement. Un seul rail par côté : pas d'aboutage (étape 19 du guide sans objet). |
 | 3.6 | 1, étape 18 | **Mise à niveau** par les patins des 4 roulettes, à l'endroit où la machine travaillera. |
@@ -993,7 +993,7 @@ Ordre conseillé :
 2. **Présenter chaque composant dans la tôle avant de percer** : driver CL57T, alimentation 48 V, pont du rail DIN, prise de la Makita, 4 presse-étoupes, bouton marche, barrette de terre.
 3. **Câbler la partie 24 V et la carte PlanetCNC,** avant de fixer l'alimentation 48 V, qui passe près de ses borniers.
 4. **Câbler la puissance,** en 1,5 mm² : embase et fusible 10 A, interrupteur, contacteur, puis les alimentations 72 V et 48 V et le relais de la Makita. Pas de disjoncteur : le fusible de 10 A est la seule protection. Toutes les terres sur la barrette, et le 0 V de l'alimentation 24 V relié à cette barrette en un seul point.
-5. **Câbler l'arrêt d'urgence, le bouton marche et le relais de la Makita** en suivant le tableau « Arrêt d'urgence et bouton marche » du plan de câblage, fil par fil : fusible de 1 A sur le +24 V qui part vers le bouton, diode sur chaque bobine. C'est ce câblage qui empêche la Makita de repartir seule.
+5. **Câbler l'arrêt d'urgence, le bouton marche et le relais de la Makita** en suivant le tableau « Arrêt d'urgence et bouton marche » du plan de câblage, fil par fil : fusible de 1 A sur le +24 V qui part vers le bouton, diode sur chaque bobine.
 6. **Régler :** les 4 drivers sur 6400 impulsions par tour, et sur 5 V s'ils ont un sélecteur de niveau des signaux ; le sélecteur secteur des alimentations 72 V et 48 V sur 230 V ; la sortie de l'alimentation 48 V sur 46 ou 47 V.
 7. **Câbler les alarmes** des 4 drivers en série sur l'entrée IN4, en respectant la polarité de chaque sortie. Tout allant bien, mesurer la tension entre IN4 et GND : au-dessus de 0,8 V, la carte ne lit plus la boucle comme fermée, et il faut mettre 2 drivers sur IN4 et 2 sur IN3.
 
@@ -1007,7 +1007,7 @@ Trois règles : le driver CL57T ne se branche **jamais** sur le 72 V ; le 24 V r
 - [ ] Tensions à vide : 24 V, 48 V (pas plus), 72 V.
 - [ ] Le contacteur ne colle qu'après un appui sur le bouton marche, et retombe à l'arrêt d'urgence. Arrêt d'urgence relâché, rien ne repart seul.
 - [ ] Arrêt d'urgence enfoncé : plus de 72 V ni de 48 V, plus de tension sur la prise de la Makita, mais la carte et le Pi restent alimentés.
-- [ ] **La Makita ne repart pas seule.** Une lampe sur la prise à la place de la Makita : broche demandée dans le logiciel, enfoncer l'arrêt d'urgence, le relâcher, appuyer sur marche. La lampe reste éteinte et le contacteur ne colle pas tant que la broche n'a pas été arrêtée dans le logiciel.
+- [ ] **Savoir ce que fait la Makita au réarmement.** Une lampe sur la prise à la place de la Makita : broche demandée dans le logiciel, enfoncer l'arrêt d'urgence, le relâcher, appuyer sur marche. Si la lampe se rallume, la Makita repartirait de même : arrêter la broche dans le logiciel, ou couper l'interrupteur de la Makita, avant chaque appui sur marche.
 - [ ] Entre IN4 et GND, tout allant bien : moins de 0,8 V.
 - [ ] PlanetCNC signale l'arrêt d'urgence, et l'alarme quand on débranche le codeur d'un driver.
 
@@ -1221,6 +1221,7 @@ Deux relectures, le 12 puis le 13 décembre 2026, sur les fichiers de ce dépôt
 | Quantités de chaque étape du guide, additionnées, comparées à la liste d'achat (refait vis par vis le 13 décembre) | couvertes, une fois les corrections ci-dessous faites |
 | Capteurs, butées et course de l'axe Z, relevés sur le modèle 3D officiel et sur les DXF (13 décembre) | cohérents avec le profil PlanetCNC de Mekanika : il suppose 215 mm de course sous le capteur, le modèle en donne 216 |
 | Dépassement des capteurs (30 mm) et des butées (31 mm sur X, 26 mm sur Y), comparé au contour du gabarit officiel `FAB_Mounting_Gauge.dxf` | identiques à 0,1 mm près : encoche de 30 mm, doigts de 31 et 26 mm |
+| Vue 3D de la demi-Fab, corrigée puis recomptée pièce par pièce (13 décembre) | 8 goussets, 18 cornières de 30, 28 cornières de 60 (26 au châssis, 2 au portique) et 140 rondelles larges au châssis : les nombres de la liste d'achat. Rails de l'axe Z de 300 mm à 5 vis, martyr de 1500 mm |
 | Somme des 8 listes d'achat par section, plus les ports | égale au total de la nomenclature, au centime près |
 | Prix et stock de 35 lignes chez Motedis et StepperOnline, relus sur les fiches (12 décembre) | 30 conformes, 4 prix changés (+5,54 € en tout), 1 estimation remplacée par des références réelles |
 
@@ -1266,7 +1267,7 @@ Deux relectures, le 12 puis le 13 décembre 2026, sur les fichiers de ce dépôt
 
 **Dans le câblage.**
 
-- **La Makita pouvait repartir seule** au réarmement après un arrêt d'urgence, si la broche était restée demandée dans le logiciel. Le module relais est maintenant câblé pour l'empêcher ([plan-cablage.md](../docs/plan-cablage.md), « Makita »).
+- **La Makita peut repartir au réarmement** après un arrêt d'urgence, si la broche est restée demandée dans le logiciel. Un câblage qui l'empêche a été étudié, puis écarté à votre demande : l'affleureuse est provisoire. Le câblage reste le plus simple, et un contrôle de la section 5 montre ce qui se passe ([plan-cablage.md](../docs/plan-cablage.md), « Makita »).
 - **Le 0 V du 24 V n'était pas relié à la terre,** et le fil qui part vers le bouton d'arrêt d'urgence n'avait pas de fusible.
 - **« Retenir la plaque à la main »** pour essayer la boucle fermée : retiré. Ce moteur pousse plus de 300 kg.
 
@@ -1276,7 +1277,6 @@ Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 
 
 | Choix | Pourquoi | Ce que ça change pour vous |
 |---|---|---|
-| Verrouillage de la Makita par le module relais | elle ne doit pas repartir seule | deux fils câblés autrement, aucune pièce en plus ; à faire relire et à essayer à la lampe |
 | Moteur Z en XLR 4 | le Micro-Fit n'accepte pas le câble | une paire de fiches en plus, plus de pince à sertir spéciale |
 | Pas de disjoncteur | pas de place prévue, pas d'utilité | le fusible de 10 A de l'embase est la seule protection |
 | Butées à trou taraudé sur goujon M8 | réglage du guide impossible autrement | un goujon à couper et à coller par butée |
@@ -1284,10 +1284,6 @@ Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 
 | Martyr de 1500 × 1220 mm | il porte sur 5 traverses au lieu de 4 | le reste du panneau fait 1000 mm, pour l'agrandissement |
 | Vis du martyr à tête bombée | une tête cylindrique resterait à 2,4 mm de la surface | un sachet de vis en plus (7 €) |
 | Support de la Makita commandé en premier, percé à la main | ses cotes ne sont connues qu'à la réception | deux perçages à faire soi-même |
-
-### Défauts connus, non corrigés
-
-- **Vue 3D de la demi-Fab.** Elle montre 6 goussets au lieu de 8, des rails d'axe Z de 200 mm sous l'étiquette « 300 mm », 6 cornières de 30 en trop à la jonction, un martyr de 1250 mm, et il lui manque les 2 cornières de 60 sous la traverse basse de la jonction. Les textes, la liste d'achat et les DXF sont justes ; seul le dessin est en retard.
 
 ## Ce qui reste à vérifier
 
@@ -1306,7 +1302,7 @@ Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 
 | Accouplement de l'axe X avec un arbre de moteur de 37 mm ; épaisseur de la bride des moteurs NEMA 34 | plans du moteur non joignables | à la réception, étapes 2.9 et 4.3 |
 | Fiches déjà montées sur les moteurs, connecteurs des câbles codeur longs, diamètre du câble moteur | fiches techniques non joignables | avant la section 6 |
 | Sélecteur 5 V / 24 V et bornes des drivers ; tension de la boucle d'alarme | notice de la version livrée non lue | sections 1 bis et 5 |
-| Câblage qui empêche la Makita de repartir seule | conçu sur le papier le 13 décembre, jamais câblé | à faire relire, puis essai à la lampe, section 5 |
+| Ce que fait PlanetCNC de la sortie broche après un arrêt d'urgence | non vérifié | essai à la lampe, section 5 |
 | Démarrage de l'image Mekanika sur un Raspberry Pi 5 ; prise d'origine de l'axe Z seul | image prévue pour le Pi 4B ; logiciel non essayé | section 1 bis |
 | Crémaillère provisoire à trous conformes (axe à 8 mm du dos) | aucune référence trouvée | avant la section 4 |
 | Entraxe des embouts de la chaîne porte-câbles | la fiche ne le donne pas | à la réception |

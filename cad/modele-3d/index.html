@@ -83,7 +83,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
     <div class="fig"><b id="fSize">–</b><span>au sol, hors tout</span></div>
     <div class="fig"><b id="fH">–</b><span>hauteur</span></div>
     <div class="fig"><b id="fArea">–</b><span>zone de travail (X × Y × Z)</span></div>
-    <div class="fig"><b id="fPrice">≈ 5 790 €</b><span>prix estimé TTC</span></div>
+    <div class="fig"><b id="fPrice">≈ 5 950 €</b><span>prix estimé TTC</span></div>
   </div>
 </div></header>
 
@@ -140,7 +140,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       <li><b>Axe Z350</b><span>Supports de 340 mm, rails de 300 mm, vis de 350 mm : 210 mm de course au lieu de 110. Le moteur Z monte de 10 cm.</span></li>
       <li><b>Affleureuse Makita</b><span>Dans un support Ø65, à la place de la broche 2,2 kW et de son variateur.</span></li>
       <li><b>Roulettes à patin</b><span>4 roulettes FM-60 sur des plaques d'acier de 8 mm, à la place des pieds réglables.</span></li>
-      <li><b>Martyr de 18 mm</b><span>Un demi-panneau de MDF, vissé sur les traverses. L'autre moitié attend l'agrandissement.</span></li>
+      <li><b>Martyr de 18 mm</b><span>Le panneau de MDF coupé à 1500 mm, vissé sur les traverses. Le morceau de 1000 mm attend l'agrandissement.</span></li>
       <li><b>Boîtier de commande</b><span>Posé à plat sur les deux traverses basses avant, comme dans le modèle d'origine.</span></li>
     </ul>
   </div>
@@ -230,7 +230,7 @@ function figures() {
   $('fSize').textContent = mode === 'demi' ? '≈ 1,9 × 1,6 m' : '≈ 1,9 × 3,15 m';
   $('fH').textContent = `${m2(s.y)} m`;
   $('fArea').textContent = `${m2(travel.x)} × ${m2(mode === 'demi' ? travel.y_demi : travel.y_full)} × ${m2(travel.z)} m`;
-  $('fPrice').textContent = mode === 'demi' ? '≈ 5 790 €' : '≈ 7 170 €';
+  $('fPrice').textContent = mode === 'demi' ? '≈ 5 950 €' : '≈ 7 550 €';
 }
 
 function setMode(m) {

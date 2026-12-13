@@ -2,11 +2,11 @@
 
 `fab-diy.glb` est la machine telle que ce dépôt la construit, en un seul fichier 3D (format glTF, 2 Mo) :
 
-- la **demi-Fab** ; la moitié arrière du châssis est dans le fichier, marquée « agrandissement » ;
-- l'**axe Z350** : supports de 340 mm, rails de 300 mm, vis de 350 mm, moteur Z 100 mm plus haut ;
+- la **demi-Fab**, avec ses 8 goussets, ses 18 cornières de 30 et ses 28 cornières de 60, comme dans la liste d'achat ; la moitié arrière du châssis est dans le fichier, marquée « agrandissement » ;
+- l'**axe Z350** : supports de 340 mm, rails de 300 mm à 5 vis, vis à billes de 350 mm, moteur Z 100 mm plus haut ;
 - l'**affleureuse Makita** dans un support Ø65, à la place de la broche 2,2 kW ;
 - les **roulettes FM-60** sur plaques de 8 mm, à la place des pieds réglables ;
-- le **martyr** d'une seule épaisseur de MDF 18 mm ;
+- le **martyr** d'une seule épaisseur de MDF 18 mm : le morceau de 1500 × 1220 mm, et celui de 1000 mm dans la vue agrandie ;
 - le **boîtier de commande** posé sur les deux traverses basses avant.
 
 La Makita, les roulettes et le boîtier sont des silhouettes simplifiées. Les vis sont dessinées sans filets. Les câbles, chaînes porte-câbles et brosses ne sont pas dessinés. Les moteurs sont ceux du modèle Mekanika : les moteurs en boucle fermée retenus sont plus longs.

@@ -119,7 +119,7 @@ La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissa
 - **Bouton marche vert :** après un arrêt d'urgence ou une coupure secteur, rien ne redémarre seul.
 - **Alimentation 24 V hors contacteur :** la carte, le Pi et les capteurs restent alimentés et gardent la position.
 - **Relais Makita 25 A à bobine 24 V :** le module relais 5 V d'origine ne doit pas couper le secteur d'un moteur universel (ses contacts collent au courant d'appel). Il commande la bobine du relais 25 A.
-- **Relecture du 13 décembre 2026 :** pas de disjoncteur (celui de 15 A n'a ni perçage dans la tôle ni utilité derrière le fusible de 10 A) ; le 0 V du 24 V est relié à la terre en un point ; un fusible de 1 A protège le fil qui part vers le bouton d'arrêt d'urgence ; le module relais est câblé pour que **la Makita ne reparte pas seule** au réarmement. Détail dans [plan-cablage.md](plan-cablage.md).
+- **Relecture du 13 décembre 2026 :** pas de disjoncteur (celui de 15 A n'a ni perçage dans la tôle ni utilité derrière le fusible de 10 A) ; le 0 V du 24 V est relié à la terre en un point ; un fusible de 1 A protège le fil qui part vers le bouton d'arrêt d'urgence. Au réarmement, la Makita repart si la broche est encore demandée dans le logiciel : c'est accepté, l'affleureuse étant provisoire. Détail dans [plan-cablage.md](plan-cablage.md).
 
 ## Par poste
 

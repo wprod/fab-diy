@@ -129,7 +129,7 @@ flowchart LR
 - **Un fusible de 1 A sur le +24 V qui part vers le bouton d'arrêt d'urgence :** ce fil sort du boîtier, il doit être protégé à sa mesure.
 - **Auto-maintien du contacteur :** la bobine est alimentée à travers le contact NF n° 1 de l'arrêt d'urgence, puis par le bouton marche (NO) en parallèle avec un contact NO du contacteur. Après une coupure, rien ne repart sans appui sur le bouton marche.
 - **Pôles du contacteur** (4 contacts NO) : pôles 1 et 2 pour la phase et le neutre, pôle 3 laissé vide, pôle 4 pour l'auto-maintien en 24 V. Le pôle vide sépare le secteur du 24 V ; à confirmer sur la notice du contacteur acheté, qui peut demander un contact auxiliaire à part.
-- **La Makita ne peut pas repartir seule à la remise en marche** (ajout du 13 décembre 2026, voir « Makita » plus bas) : le bouton marche n'agit que si la commande de broche est à l'arrêt.
+- **Au réarmement, la Makita repart si la broche est encore demandée dans le logiciel** (voir « Makita » plus bas). C'est accepté : l'affleureuse est provisoire, et le câblage reste le plus simple.
 - **Contact NF n° 2 de l'arrêt d'urgence :** vers l'entrée E-Stop du PlanetCNC, par le connecteur GX12 2 broches d'origine.
 - **Tout ce circuit de commande est en 24 V** : la bobine du contacteur est en 24 V CC, alimentée par le 24 V du boîtier. Une diode 1N4007 en inverse sur chaque bobine (contacteur et relais 25 A), si elles n'en ont pas d'origine, ménage les contacts qui les coupent.
 
@@ -155,10 +155,8 @@ On appelle **P** le fil qui revient du bouton d'arrêt d'urgence : il est au +24
 | De | Vers |
 |---|---|
 | +24 V | fusible 1 A → GX12 « Input 3 » broche 1 → contact NF n° 1 de l'arrêt d'urgence → broche 2 = **P** |
+| P | bouton marche (NO) → bobine du contacteur (A1) |
 | P | contact NO du contacteur (pôle 4, auto-maintien) → bobine du contacteur (A1) |
-| P | commun (COM) du module relais 5 V de la Makita |
-| Module relais 5 V, contact repos (NC) | bouton marche (NO) → bobine du contacteur (A1) |
-| Module relais 5 V, contact travail (NO) | bobine du relais 25 A de la Makita ; retour au 0 V |
 | Bobine du contacteur, A2 | 0 V |
 | 0 V de l'alimentation 24 V | barrette de terre, en un seul point |
 | GX12 « E-Stop » broches 1 et 2 | contact NF n° 2 de l'arrêt d'urgence, comme l'original |
@@ -186,19 +184,12 @@ Il n'y a pas de boîtier relais : tout est dans le boîtier de commande.
 | Sortie du contacteur, phase et neutre | contacts du relais 25 A → prise 2P+T de la Makita, sur la paroi du fond |
 | Terre | directement à la prise |
 | OUT1 et +5 V du PlanetCNC | module relais 5 V (entrée IN et alimentation), comme dans le boîtier VFD d'origine |
-| P (le +24 V après l'arrêt d'urgence) | commun du module relais 5 V ; son contact travail (NO) → bobine du relais 25 A ; retour au 0 V |
+| +24 V | contact travail (NO) du module relais 5 V → bobine du relais 25 A ; retour au 0 V |
 | Prise de la Makita | rallonge 3G1,5 mm² de 6 m jusqu'au chariot, par les deux chaînes, où se branche le cordon de la Makita |
 
-**Pourquoi le module relais est câblé ainsi** (correction du 13 décembre 2026). Dans la première version, la bobine du relais 25 A venait du +24 V permanent. Après un arrêt d'urgence, si la commande de broche restait active, le relais restait collé : au premier appui sur le bouton marche, la Makita repartait toute seule. Le module relais 5 V a un contact inverseur, et on se sert maintenant de ses deux côtés :
+**Au réarmement** (choix du 13 décembre 2026). L'arrêt d'urgence coupe la prise de la Makita par le contacteur, sans dépendre du logiciel. En revanche, si la broche est encore demandée dans le logiciel quand on appuie sur le bouton marche, le relais 25 A est resté collé et la Makita repart aussitôt. Un câblage qui l'empêche a été étudié puis écarté : l'affleureuse est provisoire, en attendant une broche pilotée par le programme.
 
-| Situation | Ce qui se passe |
-|---|---|
-| Broche à l'arrêt (OUT1 inactive), appui sur marche | le courant passe par le contact repos du module : le contacteur colle et se maintient |
-| Broche demandée (OUT1 active) | le module bascule : le relais 25 A colle, la Makita tourne ; le contacteur reste maintenu par son propre contact |
-| Arrêt d'urgence | P tombe : le contacteur **et** le relais 25 A retombent |
-| Arrêt d'urgence relâché, broche encore demandée | le relais 25 A recolle, mais le contacteur est ouvert et le bouton marche est sans effet : la prise reste hors tension. Il faut d'abord arrêter la broche dans le logiciel |
-
-Cela ne coûte rien : mêmes pièces, deux fils placés autrement. L'interrupteur de la Makita reste sur « marche », sa molette règle la vitesse. **À faire relire avec le reste de la partie puissance, et à essayer avant la première fraise** (contrôles de la notice, section 5).
+Deux précautions simples : arrêter la broche dans le logiciel avant d'appuyer sur marche, ou couper l'interrupteur de la Makita. Vérifier une fois, à la lampe, ce que fait PlanetCNC de la sortie broche après un arrêt d'urgence (contrôles de la notice, section 5). En marche normale, l'interrupteur de la Makita reste sur « marche » et sa molette règle la vitesse.
 
 Les connecteurs « Commande VFD » et la carte PWM ne servent pas avec la Makita. Ils restent utiles le jour où la broche 2,2 kW et son variateur remplacent l'affleureuse : il faudra alors découper le boîtier VFD et le câbler comme l'original.
 

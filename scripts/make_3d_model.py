@@ -5,13 +5,15 @@ et applique les choix du projet :
 
 - demi-Fab : la moitié arrière du châssis est marquée « agrandissement » (montrée
   à la demande) ; crémaillère provisoire de 0,5 m, supports de capteurs arrière et
-  chemin de câbles avancés comme dans docs/demi-fab.md ;
-- axe Z350 : profilés 30×30 de 340 mm, rails de 300 mm, vis de 350 mm, moteur et
-  palier du haut 100 mm plus haut (docs/notes-de-montage.md) ;
+  chemin de câbles avancés comme dans docs/demi-fab.md ; une cornière, un gousset
+  ou un pied est montré avec toute sa visserie, ou pas du tout ;
+- axe Z350 : profilés 30×30 de 340 mm, rails de 300 mm à 5 vis, vis à billes de
+  350 mm, moteur et palier du haut 100 mm plus haut (docs/notes-de-montage.md) ;
 - affleureuse Makita dans un support Ø65 à la place de la broche 2,2 kW
   (silhouette simplifiée) ;
 - roulettes FM-60 sur plaques de 8 mm à la place des pieds réglables ;
-- martyr d'une seule épaisseur de MDF 18 mm ;
+- martyr d'une seule épaisseur de MDF 18 mm : le morceau de 1500 mm, puis celui
+  de 1000 mm à l'agrandissement ;
 - boîtier de commande posé à plat sur les deux traverses basses avant (sa
   position le long des traverses est approximative).
 
@@ -51,6 +53,9 @@ JOINT = 105.0          # jonction des longerons (Y), fin de la demi-Fab
 REAR_SHIFT = -1530.0   # supports de capteurs arrière : du bout de la Fab au bout de la demi-Fab
 TRAY_SHIFT = -1470.0   # chemin de câbles : entre pied avant et pied du milieu
 Z_EXTRA = 100.0        # Z350 au lieu de Z250
+Z_RAIL_SHIFT = 20.0    # rail Z de 300 mm : 1er trou à 30 mm du bout, au lieu de 10 mm sur le rail de 200 mm
+LEG_REAR = JOINT + 30  # face arrière des pieds du milieu et de la traverse de jonction
+GUSSET_T = 8.0         # épaisseur des goussets
 GANTRY_FRONT = 695.9   # bord avant du portique dans le STEP
 Y_HOME = -1395.0       # bord avant du portique en butée avant
 
@@ -216,6 +221,26 @@ def stretch(axis: int, anchor: float, factor: float) -> np.ndarray:
     s[axis, axis] = factor
     s[axis, 3] = anchor * (1 - factor)
     return s
+
+
+def z_rail_300(m: dict, z0: float) -> dict:
+    """Rail Z de 200 mm (4 trous à 10 mm des bouts) -> rail de 300 mm (5 trous au pas de 60, à 30 mm des bouts).
+
+    Le rail du STEP est une extrusion : seuls ses deux bouts et ses trous portent des sommets. Deux copies
+    mises bout à bout : la première décalée de 20 mm et prolongée de 0 à 240 mm (4 trous), la seconde réduite
+    à son dernier trou, de 240 à 300 mm. Les trous restent ronds, ce qu'un simple étirement ne permet pas."""
+    z = m["pos"][:, 2].astype(np.float64) - z0
+    assert not ((z > 0.5) & (z < 5)).any() and not ((z > 195) & (z < 199.5)).any(), "rail Z : maillage inattendu"
+    lower = np.where(z < 0.5, 0.0, np.where(z > 199.5, 240.0, z + Z_RAIL_SHIFT))
+    upper = np.where(z < 160, 240.0, np.where(z > 199.5, 300.0, z + Z_RAIL_SHIFT + 60))
+    tz = z[m["idx"]]
+    parts = []
+    for new_z, keep in ((lower, ~(tz > 199.5).all(1)),      # sans le bout haut, noyé dans la seconde copie
+                        (upper, ~(tz < 160).all(1))):       # sans ce qui est écrasé sur le plan de raccord
+        pos = m["pos"].copy()
+        pos[:, 2] = z0 + new_z
+        parts.append({"pos": pos, "nor": m["nor"], "idx": m["idx"][keep]})
+    return merge(*parts)
 
 
 def occ_box(x0, x1, y0, y1, z0, z1):
@@ -475,6 +500,24 @@ def main(cache: str) -> None:
     # un clic les sélectionne ensemble.
     units = r"Inductive Sensor|Nema|Flange Bearing Support|Pinion & Pulley|Coupler|Ballscrew Nut|Slide Block|Radial Ball Bearing|Cable Chain Male|Rubber bump"
 
+    # Sous-ensembles du châssis : une cornière, un gousset ou un pied, avec sa visserie. Toute la visserie
+    # suit la pièce principale : elle apparaît dans les mêmes vues qu'elle, jamais seule ni sans elle.
+    sub_rx = re.compile(r"Angle Bracket 3030 \+ Screws|Angle Bracket 6060 \(Gubo\) & Screws|Gusset plate"
+                        r"|600mm I-type profile 3060")
+
+    def sub_key(lf):
+        hit = [i for i, n in enumerate(lf["path"]) if sub_rx.search(n)]
+        return tuple(lf["path"][:hit[-1] + 1]) if hit else None
+
+    main_ext: dict[tuple, list[float]] = {}    # encombrement de la pièce principale (la plus grande)
+    for lf in leaves:
+        k = sub_key(lf)
+        if k is not None:
+            e = lf["ext"]
+            size = (e[1] - e[0]) + (e[3] - e[2]) + (e[5] - e[4])
+            if k not in main_ext or size > main_ext[k][0]:
+                main_ext[k] = (size, e)
+
     spindle = None
     for lf in leaves:
         top = lf["path"][1] if len(lf["path"]) > 1 else ""
@@ -497,9 +540,15 @@ def main(cache: str) -> None:
                 add(group, bake(protos[lf["proto"]], stretch(2, z0, (z1 - z0 + Z_EXTRA) / (z1 - z0)) @ mat),
                     np.eye(4), cat, label, key, shade)
                 continue
-            if "Linear Rail" in path and z1 - z0 > 150:
-                add(group, bake(protos[lf["proto"]], stretch(2, z0, 300 / (z1 - z0)) @ mat),
-                    np.eye(4), cat, label, key, shade)
+            if "Linear Rail" in ref and z1 - z0 > 150:     # rail de 300 mm, au ras du bas du profilé
+                add(group, z_rail_300(bake(protos[lf["proto"]], mat), z0), np.eye(4), cat, label, key, shade)
+                continue
+            if "Profile +rail" in path and ("M5x16" in ref or "T-slot Nut I-Type M5" in ref):
+                # vis et écrous du rail : 5 par rail au lieu de 4, la 5e copiée de celle du haut
+                add(group, lf["proto"], translate(dz=Z_RAIL_SHIFT) @ mat, cat, label, key, shade, unit=unit)
+                if z0 > 440:
+                    add(group, lf["proto"], translate(dz=Z_RAIL_SHIFT + 60) @ mat, cat, label, key, shade,
+                        unit=unit)
                 continue
             if "Ballscrew SFU" in ref:
                 add(group, bake(protos[lf["proto"]], stretch(2, z0, (z1 - z0 + Z_EXTRA) / (z1 - z0)) @ mat),
@@ -529,6 +578,17 @@ def main(cache: str) -> None:
         if "Cable Tray" in ref or "Canti Lever" in ref:
             add(group, lf["proto"], translate(dy=TRAY_SHIFT) @ mat, cat, label, key, shade, "demi")
             add(group, lf["proto"], mat, cat, label, key, shade, "full")
+            continue
+        k = sub_key(lf)
+        if k is not None:
+            a = main_ext[k][1]
+            if "Gusset" in k[-1]:
+                # Demi-Fab : 8 goussets. Ceux des pieds du milieu en font partie, sauf les deux qui partent
+                # vers l'arrière ; les deux en travers sont vissés sur la face arrière de ces pieds.
+                in_demi = a[3] <= LEG_REAR + GUSSET_T + 1
+            else:
+                in_demi = (a[2] + a[3]) / 2 <= JOINT + 1
+            add(group, lf["proto"], mat, cat, label, key, shade, None if in_demi else "full", unit)
             continue
         if cy > 1615:   # bout arrière : supports de capteurs, capteurs, butées
             add(group, lf["proto"], translate(dy=REAR_SHIFT) @ mat, cat, label, key, shade, "demi", unit)
@@ -578,10 +638,13 @@ def main(cache: str) -> None:
                 extra.append(("chassis", shape, "roulettes", "Roulette à patin de calage FM-60",
                               "Roulettes à patin de calage", shade, var, f"roulette {cx:.0f} {cy:.0f}"))
     # Martyr : une épaisseur de MDF 18 mm sur les traverses de table (dessus à Z 135)
-    extra.append(("chassis", occ_box(110, 1330, -1361, -111, 135, 153), "martyr",
-                  "Martyr MDF 18 mm, 1250 × 1220 (demi-panneau)", "Martyr : panneaux MDF 18 mm 250×122 cm", None, "demi", None))
-    extra.append(("chassis", occ_box(110, 1330, -1361, 1139, 135, 153), "martyr",
-                  "Martyr MDF 18 mm, 2500 × 1220", "Martyr : panneaux MDF 18 mm 250×122 cm", None, "full", None))
+    # Le panneau de 2500 × 1220 est coupé à 1500 mm : ce morceau va du bord avant de la table (Y_HOME) au
+    # milieu de la traverse de jonction ; celui de 1000 mm le prolonge à l'agrandissement.
+    extra.append(("chassis", occ_box(110, 1330, Y_HOME, JOINT, 135, 153), "martyr",
+                  "Martyr MDF 18 mm, 1500 × 1220", "Martyr : panneaux MDF 18 mm 250×122 cm", None, None, None))
+    extra.append(("chassis", occ_box(110, 1330, JOINT, JOINT + 1000, 135, 153), "martyr",
+                  "Martyr MDF 18 mm, 1000 × 1220 (second morceau du panneau)",
+                  "Martyr : panneaux MDF 18 mm 250×122 cm", None, "full", None))
     # Boîtier de commande posé sur les deux traverses basses avant (Y -1262 et -974, dessus à Z -375)
     box = occ_fillet(occ_box(60, 513, -1308, -928, -360, -228), 4)
     extra.append(("chassis", box, "boitier", "Boîtier de commande (position approximative)",
