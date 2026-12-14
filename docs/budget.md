@@ -167,6 +167,11 @@ Revue des plus gros postes de la demi-Fab (≈ 5 790 € à cette date). **Aucun
 - **Les crémaillères**, si DamenCNC accepte une longueur de 1 m (voir le tableau) : 150 à 200 € de moins, port compris, à confirmer.
 - **La carte microSD (19 €)** ne sert plus qu'à l'essai et au secours, le Pi ayant un SSD : une carte de 32 Go se trouve à moins de 10 €.
 
+**Nouvelle passe du 14 décembre 2026 (recherche web ; Mädler, Dold, Sorotec et aluprofile24 non joignables directement d'ici) :**
+- **Rien de moins cher à qualité égale** sur les crémaillères (Dold 293,79 € TTC DE dès 2, toujours le seul Q6 droit 24×24 de 1 m trouvé ; la Dold hélicoïdale à 157 € imposerait un autre pignon), les rails et patins (Sorotec 72,90 € le rail ; les HIWIN d'origine coûtent 50 à 85 € le patin, les kits à 60-90 € sont des copies sans marque), l'alimentation 72 V (aucune 72 V de marque sous 270 € HT), le contacteur (Lovato 4 NO à ≈ 48 € HT), le relais (Finder 22.32 à ≈ 30 € HT) et le bouton d'arrêt d'urgence (Schneider XALK178 à ≈ 38 €, en stock chez TME : peut rejoindre la commande TME).
+- **Un seul panier Dold (≈ −58 €, à vérifier au panier).** Les profilés existent aussi sur dold-mechatronik.de. Si leur prix y est le même que sur aluprofile-express.de, tout commander sur un seul site met profilés, crémaillères et petites pièces dans un seul colis GLS (≈ 75 kg, tranche jusqu'à 90 kg à 89,90 €) au lieu de deux ports.
+- **Profilés chez aluprofile24.de (piste, non retenue).** Prix affichés coupe comprise : 30×60 Nut 6I ≈ 16 €/m et 60×60 ≈ 26 €/m TTC DE, contre 21,9 et 36,7 €/m chez Dold, soit 150 à 200 € de moins sur la demi-Fab. Mais le taraudage est facturé 2 € le trou, l'envoi au-delà de 40 kg part en messagerie sur devis, et la tolérance de ces profilés n'est pas connue alors que les rails et crémaillères s'y vissent directement. À ne retenir qu'avec un devis port compris et la fiche de tolérance (rectitude, torsion) équivalente à Dold.
+
 ## Variante économique (≈ −1 545 €, avec perte de qualité)
 
 | Changement | Économie | Contrepartie |
