@@ -79,6 +79,8 @@ Même encombrement, mêmes roulements, mêmes entretoises, même vis à épaulem
 
 Coût : **≈ 230 € par ensemble, estimation non chiffrée** (fourchette 150 à 300 € : taillage, nitruration en sous-traitance, poulie ≈ 45 €). Ce qui est chiffré dans la liste d'achat de la demi-Fab.
 
+**Variante étudiée :** monter un pignon du commerce trempé et rectifié sur un arbre tournant. Meilleure mécaniquement, mais plus chère et non validée : voir [etude-arbre-tournant.md](etude-arbre-tournant.md).
+
 **Toujours avant de lancer :** demander à Mekanika le prix et la matière de la pièce d'origine. Si elle est trempée ou nitrurée, et à un prix proche, elle reste le meilleur choix : elle est déjà validée sur la machine.
 
 ## Les deux façons étudiées avant
