@@ -83,7 +83,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
     <div class="fig"><b id="fSize">–</b><span>au sol, hors tout</span></div>
     <div class="fig"><b id="fH">–</b><span>hauteur</span></div>
     <div class="fig"><b id="fArea">–</b><span>zone de travail (X × Y × Z)</span></div>
-    <div class="fig"><b id="fPrice">≈ 5 950 €</b><span>prix estimé TTC</span></div>
+    <div class="fig"><b id="fPrice">≈ 6 280 €</b><span>prix estimé TTC</span></div>
   </div>
 </div></header>
 
@@ -230,7 +230,7 @@ function figures() {
   $('fSize').textContent = mode === 'demi' ? '≈ 1,9 × 1,6 m' : '≈ 1,9 × 3,15 m';
   $('fH').textContent = `${m2(s.y)} m`;
   $('fArea').textContent = `${m2(travel.x)} × ${m2(mode === 'demi' ? travel.y_demi : travel.y_full)} × ${m2(travel.z)} m`;
-  $('fPrice').textContent = mode === 'demi' ? '≈ 5 950 €' : '≈ 7 550 €';
+  $('fPrice').textContent = mode === 'demi' ? '≈ 6 280 €' : '≈ 7 880 €';
 }
 
 function setMode(m) {

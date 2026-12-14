@@ -8,6 +8,7 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Sorotec (Blue Line) | 6 | 867 € | 0 € | [`sorotec-blue-line.csv`](sorotec-blue-line.csv) |
 | Dold Mechatronik | 9 | 754 € | 83 € | [`dold-mechatronik.csv`](dold-mechatronik.csv) |
 | Découpe laser en ligne (Laserboost / Fractory / Xometry) - devis à faire | 17 | 586 € | 586 € | [`decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv`](decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv) |
+| Atelier d'engrenages (sur plan) + poulie alu de marque européenne | 1 | 460 € | 460 € | [`atelier-d-engrenages-sur-plan-poulie-alu-de-marque-europeenn.csv`](atelier-d-engrenages-sur-plan-poulie-alu-de-marque-europeenn.csv) |
 | StepperOnline (entrepôt DE) | 4 | 451 € | 99 € | [`stepperonline-entrepot-de.csv`](stepperonline-entrepot-de.csv) |
 | AliExpress | 22 | 339 € | 339 € | [`aliexpress.csv`](aliexpress.csv) |
 | Motedis (motedis.fr) | 32 | 283 € | 17 € | [`motedis-motedis-fr.csv`](motedis-motedis-fr.csv) |
@@ -16,7 +17,6 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Reichelt / RS / Conrad | 5 | 150 € | 150 € | [`reichelt-rs-conrad.csv`](reichelt-rs-conrad.csv) |
 | Achat local (bricolage / grossiste électrique) | 8 | 143 € | 143 € | [`achat-local-bricolage-grossiste-electrique.csv`](achat-local-bricolage-grossiste-electrique.csv) |
 | TME (tme.eu/fr, Pologne, UE) | 16 | 139 € | 45 € | [`tme-tme-eu-fr-pologne-ue.csv`](tme-tme-eu-fr-pologne-ue.csv) |
-| Dold Mechatronik (pignon) + AliExpress (poulie) + atelier d'usinage local | 1 | 138 € | 138 € | [`dold-mechatronik-pignon-aliexpress-poulie-atelier-d-usinage-.csv`](dold-mechatronik-pignon-aliexpress-poulie-atelier-d-usinage-.csv) |
 | AliExpress (vendeur entrepôt UE si dispo) | 8 | 129 € | 129 € | [`aliexpress-vendeur-entrepot-ue-si-dispo.csv`](aliexpress-vendeur-entrepot-ue-si-dispo.csv) |
 | Dold Mechatronik + atelier local | 1 | 59 € | 59 € | [`dold-mechatronik-atelier-local.csv`](dold-mechatronik-atelier-local.csv) |
 | Leroy Merlin (retrait en magasin) | 1 | 50 € | 50 € | [`leroy-merlin-retrait-en-magasin.csv`](leroy-merlin-retrait-en-magasin.csv) |
@@ -34,4 +34,4 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Achat local (quincaillerie) | 1 | 6 € | 6 € | [`achat-local-quincaillerie.csv`](achat-local-quincaillerie.csv) |
 | Reichelt / Kubii | 1 | 6 € | 6 € | [`reichelt-kubii.csv`](reichelt-kubii.csv) |
 | Impression 3D maison (filament PETG) | 2 | 1 € | 1 € | [`impression-3d-maison-filament-petg.csv`](impression-3d-maison-filament-petg.csv) |
-| **Total** | | **5954 €** | | |
+| **Total** | | **6276 €** | | |

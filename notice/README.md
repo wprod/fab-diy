@@ -22,12 +22,12 @@ Chaque section donne :
 | [1b. Essai du chariot au banc (facultatif)](#1b-essai-du-chariot-au-banc-facultatif) | 241,92 € |
 | [2. Le portique (axe X)](#2-le-portique-axe-x) | 818,08 € |
 | [3. Le châssis sur roulettes](#3-le-châssis-sur-roulettes) | 1 315,81 € |
-| [4. Le portique sur le châssis et l'axe Y](#4-le-portique-sur-le-châssis-et-laxe-y) | 1 510,87 € |
+| [4. Le portique sur le châssis et l'axe Y](#4-le-portique-sur-le-châssis-et-laxe-y) | 1 833,02 € |
 | [5. Le boîtier de commande](#5-le-boîtier-de-commande) | 645,28 € |
 | [6. Les câbles et les chaînes](#6-les-câbles-et-les-chaînes) | 440,43 € |
 | [7. La mise en route et le martyr](#7-la-mise-en-route-et-le-martyr) | 119,79 € |
 | Frais de port, toutes commandes | 359,90 € |
-| **Total de la demi-Fab** | **5 954,03 €** |
+| **Total de la demi-Fab** | **6 276,18 €** |
 <!-- /synthese -->
 
 Les sachets de visserie sont comptés dans la première section qui s'en sert : la section 1 paraît donc plus chère qu'un chariot seul, et les suivantes moins.
@@ -676,6 +676,12 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 | [Zahnstange M2 L=502,65 mm C45 non trempée 20x20 (GG-446-020-0005), utilisée comme jauge de raccord](https://www.dold-mechatronik.de/Zahnstange-f.-fortlaufende-Montage-Modul2-Material-C45-Laenge-waehlbar_1) | 1 | 27,14 € | jauge de raccord entre deux crémaillères |
 | [Zahnstange M=2 24x24x1005,31 mm, trempée et rectifiée C45, denture droite Q6, L1=1000, avec perçages (G&G 445-020-0210)](https://www.dold-mechatronik.de/Zahnstange-M2-24x24x1005,31mm-gehaertet-und-geschliffen-aus-C45,-gerade-verzahnt-6h25,-L11000,-mit-Bohrbild) | 2 | 592,52 € | 2 crémaillères de 1 m, trempées et rectifiées |
 
+**Atelier d'engrenages (sur plan) + poulie alu de marque européenne** : 460,00 €
+
+| Article | Qté | Prix TTC | À quoi ça sert |
+|---|---:|---:|---|
+| Pignon-poulie renforcé v3 : âme 42CrMo4 traité, denture M2 Z15 de 25 mm taillée puis nitrurée ≥ 600 HV, poulie alu HTD-5M 80 dents (Norelem / Dold / Mädler) collée Loctite 648 et goupillée, logements 6801 et 6301 finis en dernier | 2 | 460,00 € (estimé) | pignon-poulie renforcé v3, fait sur plan par un atelier d'engrenages (docs/pignon-poulie.md) |
+
 **StepperOnline (entrepôt DE)** : 187,56 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
@@ -688,12 +694,6 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 |---|---:|---:|---|
 | [Palier libre à bride FF12 Blue Line (roulement 6000ZZ)](https://www.sorotec.de/shop/CNC-Mechanics/linear-technology/ball-screw-spindle/sorotec-blue-line/) | 4 | 48,00 € | 6 en tout : 1 en bas de la vis Z (section 1), 1 pour la vis X (section 2), 4 pour les deux blocs pignon (section 4) |
 | [HGH20CA slide block short Blue Line](https://www.sorotec.de/shop/CNC-Mechanics/linear-technology/profile-rail-guides/sorotec-blue-line-936/) | 4 | 104,45 € | 6 en tout : 2 pour l'axe Z (section 1), 4 sous le portique pour l'axe Y (section 4) |
-
-**Dold Mechatronik (pignon) + AliExpress (poulie) + atelier d'usinage local** : 137,85 €
-
-| Article | Qté | Prix TTC | À quoi ça sert |
-|---|---:|---:|---|
-| [Pignon M2 Z15 C45 largeur 20 (Dold GG-416-020-0015) + poulie HTD-5M 80 dents type AF alésage 12, assemblés](https://www.dold-mechatronik.de/Spur-gear-M2-Z15-tooth-width20) | 2 | 137,85 € (estimé) | pignon du commerce et poulie de 80 dents, usinés et assemblés par un atelier |
 
 **Découpe laser en ligne (Laserboost / Fractory / Xometry) - devis à faire** : 109,78 €
 
@@ -777,7 +777,7 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 |---|---:|---:|---|
 | Tige filetée acier zingué M6 × 1 m et M8 × 1 m | 1 | 3,00 € (estimé) | la tige M6 donne les 2 tiges de 115 mm des entretoises de 90 mm (section 1) ; la tige M8, les 6 goujons de 50 mm des butées (section 4) |
 
-**Total de la section, hors port : 1 510,87 €**
+**Total de la section, hors port : 1 833,02 €**
 <!-- /achats:4-axe-y -->
 
 ### Documents à joindre
@@ -1271,7 +1271,7 @@ Deux relectures, le 12 puis le 13 décembre 2026, sur les fichiers de ce dépôt
 - **Le 0 V du 24 V n'était pas relié à la terre,** et le fil qui part vers le bouton d'arrêt d'urgence n'avait pas de fusible.
 - **« Retenir la plaque à la main »** pour essayer la boucle fermée : retiré. Ce moteur pousse plus de 300 kg.
 
-Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 5 830 € le 12 décembre et de 5 774 € avant.
+Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 5 830 € le 12 décembre et de 5 774 € avant. Le 14 décembre, le pignon-poulie renforcé (v3, fait sur plan) l'a porté à **≈ 6 280 €**.
 
 ### Choix faits pendant la relecture, à valider
 
