@@ -18,7 +18,7 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Achat local (bricolage / grossiste électrique) | 8 | 143 € | 143 € | [`achat-local-bricolage-grossiste-electrique.csv`](achat-local-bricolage-grossiste-electrique.csv) |
 | TME (tme.eu/fr, Pologne, UE) | 16 | 139 € | 45 € | [`tme-tme-eu-fr-pologne-ue.csv`](tme-tme-eu-fr-pologne-ue.csv) |
 | AliExpress (vendeur entrepôt UE si dispo) | 8 | 129 € | 129 € | [`aliexpress-vendeur-entrepot-ue-si-dispo.csv`](aliexpress-vendeur-entrepot-ue-si-dispo.csv) |
-| Dold Mechatronik + atelier local | 1 | 59 € | 59 € | [`dold-mechatronik-atelier-local.csv`](dold-mechatronik-atelier-local.csv) |
+| Z24.de | 2 | 100 € | 100 € | [`z24-de.csv`](z24-de.csv) |
 | Leroy Merlin (retrait en magasin) | 1 | 50 € | 50 € | [`leroy-merlin-retrait-en-magasin.csv`](leroy-merlin-retrait-en-magasin.csv) |
 | Audiophonics (Bordeaux) | 2 | 47 € | 7 € | [`audiophonics-bordeaux.csv`](audiophonics-bordeaux.csv) |
 | Reichelt / achat local | 1 | 35 € | 35 € | [`reichelt-achat-local.csv`](reichelt-achat-local.csv) |
@@ -34,4 +34,4 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Achat local (quincaillerie) | 1 | 6 € | 6 € | [`achat-local-quincaillerie.csv`](achat-local-quincaillerie.csv) |
 | Reichelt / Kubii | 1 | 6 € | 6 € | [`reichelt-kubii.csv`](reichelt-kubii.csv) |
 | Impression 3D maison (filament PETG) | 2 | 1 € | 1 € | [`impression-3d-maison-filament-petg.csv`](impression-3d-maison-filament-petg.csv) |
-| **Total** | | **6230 €** | | |
+| **Total** | | **6271 €** | | |

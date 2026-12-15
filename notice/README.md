@@ -22,12 +22,12 @@ Chaque section donne :
 | [1b. Essai du chariot au banc (facultatif)](#1b-essai-du-chariot-au-banc-facultatif) | 241,92 € |
 | [2. Le portique (axe X)](#2-le-portique-axe-x) | 818,08 € |
 | [3. Le châssis sur roulettes](#3-le-châssis-sur-roulettes) | 1 315,81 € |
-| [4. Le portique sur le châssis et l'axe Y](#4-le-portique-sur-le-châssis-et-laxe-y) | 1 745,02 € |
+| [4. Le portique sur le châssis et l'axe Y](#4-le-portique-sur-le-châssis-et-laxe-y) | 1 773,81 € |
 | [5. Le boîtier de commande](#5-le-boîtier-de-commande) | 645,28 € |
 | [6. Les câbles et les chaînes](#6-les-câbles-et-les-chaînes) | 440,43 € |
 | [7. La mise en route et le martyr](#7-la-mise-en-route-et-le-martyr) | 119,79 € |
-| Frais de port, toutes commandes | 401,90 € |
-| **Total de la demi-Fab** | **6 230,18 €** |
+| Frais de port, toutes commandes | 414,00 € |
+| **Total de la demi-Fab** | **6 271,07 €** |
 <!-- /synthese -->
 
 Les sachets de visserie sont comptés dans la première section qui s'en sert : la section 1 paraît donc plus chère qu'un chariot seul, et les suivantes moins.
@@ -56,6 +56,7 @@ La liste d'achat d'origine est groupée **par fournisseur** : chacun est command
 | Sorotec | 30,40 € | lu | 1 | 866,67 € |
 | AliExpress (vendeur entrepôt UE si dispo) | 19,83 € | estimé | 1 | 109,10 € |
 | PlanetCNC (planet-cnc.com) | 14,88 € | estimé | 1b | 225,60 € |
+| Z24.de | 12,10 € | estimé | 4 | 88,03 € |
 | AliExpress | 9,92 € | estimé | 1 | 328,93 € |
 | JLCPCB | 7,93 € | estimé | 5 | 2,28 € |
 | Bits and Parts (bitsandparts.nl) | 7,88 € | estimé | 4 | 11,31 € |
@@ -76,7 +77,7 @@ Ce qu'il faut en retenir :
 
 **À lancer en même temps que la section 1, parce que les délais sont longs :**
 
-- le devis du **pignon-poulie** et du brochage des poulies moteur ([fiche pour l'atelier](../docs/pignon-poulie.md)) : l'usinage prend plusieurs semaines, et c'est la pièce la plus risquée de la machine ;
+- la commande du **pignon-poulie** d'origine chez Mekanika (devis S34566 reçu le 15 décembre) et celle des 2 poulies moteur chez Z24.de, livrées avec alésage de 14 mm et rainure de clavette : plus aucun usinage à faire faire ([fiche du pignon-poulie](../docs/pignon-poulie.md)) ;
 - le devis de découpe laser du **lot complet**, pour connaître le vrai prix de l'acier (≈ 590 € estimés) ;
 - la confirmation écrite de Sorotec sur les rails de 1500 mm aboutables (point 12 de [budget.md](../docs/budget.md)) ;
 - la recherche d'une crémaillère provisoire de 0,3 à 0,5 m conforme ([demi-fab.md](../docs/demi-fab.md), « Crémaillères ») ;
@@ -138,7 +139,7 @@ Le chariot est l'ensemble qui porte la broche : une plaque d'acier, deux profil�
 - le support de la Makita se monte sur la plaque de broche ;
 - avec la section 1 bis : le moteur en boucle fermée, son driver, la carte PlanetCNC, le Raspberry Pi 5 et un capteur fonctionnent ensemble.
 
-**Ce qu'elle ne prouve pas :** le pignon-poulie usiné et l'entraînement par crémaillère (le point le plus risqué), les poulies moteur brochées, l'équerrage du châssis, la vis à billes de 1500 mm, les moteurs NEMA 34 sous 72 V.
+**Ce qu'elle ne prouve pas :** le pignon-poulie et l'entraînement par crémaillère (le point le plus risqué), les poulies moteur clavetées, l'équerrage du châssis, la vis à billes de 1500 mm, les moteurs NEMA 34 sous 72 V.
 
 ### À acheter
 
@@ -662,7 +663,7 @@ Avec les profilés de la section 2, la commande Dold fait environ 53 kg : c'est 
 
 Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NEMA 34 entraîne par courroie un pignon qui roule sur une crémaillère vissée au châssis. Puis les fins de course.
 
-**Ce que cette section prouve :** le pignon-poulie usiné, les poulies brochées, la crémaillère provisoire (0,3 à 0,5 m) et son raccord avec la crémaillère Dold. C'est la partie de la machine qui a le moins de pièces de catalogue.
+**Ce que cette section prouve :** le pignon-poulie d'origine Mekanika, les poulies moteur clavetées, la crémaillère provisoire (0,3 à 0,5 m) et son raccord avec la crémaillère Dold. C'est la partie de la machine qui a le moins de pièces de catalogue.
 
 ### À acheter
 
@@ -704,17 +705,17 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 | [Pièce acier S235 découpée laser 8 mm : Limit_switches_support_02_v15_t8mm_x4.dxf](https://www.laserboost.com) | 4 | 26,51 € (estimé) | les 4 supports de capteurs de fin de course |
 | [Pièce acier S235 découpée laser 8 mm : Rack_Pinion_drive_plate_04_v21_t8mm_x2.dxf](https://www.laserboost.com) | 2 | 37,56 € (estimé) | les 2 plaques d'entraînement ; aucun taraudage |
 
+**Z24.de** : 88,03 €
+
+| Article | Qté | Prix TTC | À quoi ça sert |
+|---|---:|---:|---|
+| [Poulie HTD 20-5M-15 acier, 20 dents, livrée avec alésage 14 H7 et rainure de clavette DIN 6885 de 5 mm (usinage à la commande, art. 414992)](https://www.z24.de/a/40140-zahnscheiben-5m/414992) | 2 | 88,03 € (estimé) | poulies moteur de 20 dents, livrées finies : alésage 14 mm et rainure de clavette |
+
 **AliExpress** : 70,00 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
 |---|---:|---:|---|
 | Crémaillère droite module 2, section 24×24, longueur 300 à 500 mm, trous latéraux Ø7 lamés Ø11 à 8 mm du dos (ou sans trous et non trempée, à percer soi-même) | 2 | 70,00 € (estimé) | 2 bouts de 0,3 à 0,5 m, remplacés par des barres de 2 m à l'agrandissement |
-
-**Dold Mechatronik + atelier local** : 59,24 €
-
-| Article | Qté | Prix TTC | À quoi ça sert |
-|---|---:|---:|---|
-| [Poulie HTD-5M 20 dents acier BSY205M15-B-P14 (alésage 14 H7) + rainure de clavette 5 mm DIN 6885 brochée](https://www.dold-mechatronik.de/Toothed-belt-wheel-HTD-5M-15mm-wide-20-teeth-bore-14.00mm-H7-with-clamping-screws-steel) | 2 | 59,24 € (estimé) | poulies moteur de 20 dents, alésées à 14 mm avec rainure de clavette |
 
 **Motedis (motedis.fr)** : 46,79 €
 
@@ -778,7 +779,7 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 |---|---:|---:|---|
 | Tige filetée acier zingué M6 × 1 m et M8 × 1 m | 1 | 3,00 € (estimé) | la tige M6 donne les 2 tiges de 115 mm des entretoises de 90 mm (section 1) ; la tige M8, les 6 goujons de 50 mm des butées (section 4) |
 
-**Total de la section, hors port : 1 745,02 €**
+**Total de la section, hors port : 1 773,81 €**
 <!-- /achats:4-axe-y -->
 
 ### Documents à joindre
@@ -793,7 +794,7 @@ Dans [`4-axe-y/documents/`](4-axe-y/documents/) :
 | `Cable_chain_support_deplie_t3mm_x4.dxf` | découpeur | la même pièce à plat, si le découpeur ne plie pas : on la plie soi-même à l'étau |
 | `liste-decoupe.csv` | découpeur | ces références |
 
-Pour l'atelier d'usinage : la [fiche du pignon-poulie](../docs/pignon-poulie.md) et son dessin, avec une vis à épaulement Ø12 × 50, les deux roulements et les trois entretoises, pour ajuster les logements. Lui demander aussi les 2 poulies moteur : alésage 14 H7 et rainure de clavette de 5 mm.
+Plus d'atelier d'usinage : le pignon-poulie est la pièce d'origine Mekanika (acier trempé), et les 2 poulies moteur sont commandées finies chez Z24.de (alésage 14 H7, rainure de clavette de 5 mm). La [fiche du pignon-poulie](../docs/pignon-poulie.md) garde les cotes et la version sur plan, en solution de secours.
 
 ### Montage
 
@@ -1272,7 +1273,7 @@ Deux relectures, le 12 puis le 13 décembre 2026, sur les fichiers de ce dépôt
 - **Le 0 V du 24 V n'était pas relié à la terre,** et le fil qui part vers le bouton d'arrêt d'urgence n'avait pas de fusible.
 - **« Retenir la plaque à la main »** pour essayer la boucle fermée : retiré. Ce moteur pousse plus de 300 kg.
 
-Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 5 830 € le 12 décembre et de 5 774 € avant. Le 14 décembre, le pignon-poulie renforcé (v3, fait sur plan) l'a porté à ≈ 6 280 €. Le 15 décembre, la pièce d'origine achetée chez Mekanika (devis S34566, acier trempé) l'a ramené à **≈ 6 230 €**.
+Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 5 830 € le 12 décembre et de 5 774 € avant. Le 14 décembre, le pignon-poulie renforcé (v3, fait sur plan) l'a porté à ≈ 6 280 €. Le 15 décembre, la pièce d'origine achetée chez Mekanika (devis S34566, acier trempé) l'a ramené à ≈ 6 230 €, puis les poulies moteur livrées finies (Z24.de, à la place de la rainure faite par un atelier) l'ont porté à **≈ 6 270 €**.
 
 ### Choix faits pendant la relecture, à valider
 

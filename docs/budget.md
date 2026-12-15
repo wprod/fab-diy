@@ -20,23 +20,24 @@ Les recherches sont dans [`bom/chiffrage/`](../bom/chiffrage/), rangées en lots
 | O | Relecture du 13 décembre 2026 : tige filetée des entretoises et des butées, butées à trou taraudé, boîte d'arrêt d'urgence, fiches XLR des capteurs, moteur Z en XLR 4, câbles codeur de 4,7 m, rallonge de la Makita, petit matériel de câblage, lots de visserie trop justes, disjoncteur retiré |
 | P | Pignon-poulie renforcé (v3) : âme 42CrMo4 nitrurée, denture de 25 mm, poulie alu de marque, fait sur plan par un atelier d'engrenages |
 | Q | Pignon-poulie d'origine acheté chez Mekanika (devis S34566 du 15 décembre 2026), port compris |
+| R | Poulies moteur livrées finies par Z24.de (alésage 14 mm et rainure de clavette), à la place de la rainure faite par un atelier |
 
 Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge : `FAB_PAYS=BE python3 scripts/price_bom.py`.
 
 ## Total
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 6 230 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 365 €, roulettes comprises, détaillés dans sa page.
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 6 270 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 365 €, roulettes comprises, détaillés dans sa page.
 
 | | Montant TTC |
 |---|---|
-| **Total chiffré, port compris** | **≈ 7 590 €** |
+| **Total chiffré, port compris** | **≈ 7 640 €** |
 | dont prix lus sur la page produit | 5 340 € (70 %) |
-| dont estimations | 2 255 € (acier découpé, sécurité électrique, articles AliExpress, port) |
-| Avec 10 % d'imprévus (outillage, oublis) | ≈ 8 350 € |
-| Variante économique (voir plus bas) | ≈ 6 050 € |
-| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 6 230 € (+ ≈ 1 600 € pour l'agrandir) |
-| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 630 € |
-| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 820 € (boîtier VFD compris) |
+| dont estimations | 2 296 € (acier découpé, sécurité électrique, articles AliExpress, port) |
+| Avec 10 % d'imprévus (outillage, oublis) | ≈ 8 400 € |
+| Variante économique (voir plus bas) | ≈ 6 090 € |
+| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 6 270 € (+ ≈ 1 600 € pour l'agrandir) |
+| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 670 € |
+| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 870 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
 
 **Ce qui a changé depuis le premier chiffrage (~7 530 €) :**
@@ -59,6 +60,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | Relecture du 13 décembre 2026 (lot O) : petit matériel de câblage (+35 €), fiches XLR 3 des capteurs (+23 €), rallonge de la Makita (+20 €), moteur Z en XLR 4 (+12 €), câbles codeur de 4,7 m (+9 €), boîte d'arrêt d'urgence (+7 €), tiges filetées (+6 €), vis à tête bombée du martyr (+7 €), autre visserie (+3 €) ; retirés : connecteurs Micro-Fit, disjoncteur, un interrupteur et un connecteur en double, 2e sachet de vis M6×25 (−25 €) | ≈ +97 € |
 | Pignon-poulie renforcé v3 au lieu de l'assemblage pignon C45 non trempé + poulie AliExpress (lot P, estimation) | ≈ +322 € |
 | Pignon-poulie d'origine Mekanika en acier trempé au lieu de la v3 (lot Q, devis reçu : 372 € + 42 € de port) | ≈ −46 € |
+| Poulies moteur livrées finies par Z24.de, port compris (lot R, prix à vérifier au panier) | ≈ +41 € |
 
 ## Matériel déjà possédé
 
@@ -185,7 +187,7 @@ Revue des plus gros postes de la demi-Fab (≈ 5 790 € à cette date). **Aucun
 
 ## À régler avant de commander
 
-1. **Arbres moteurs.** Les NEMA 34 en boucle fermée (34HS46-6004D-E1000, 9 N·m) ont un arbre Ø14 mm claveté au lieu de 12,7, et le NEMA 23 un arbre Ø8 au lieu de 6,35. **Lot J :** les 2 poulies Y sont à faire brocher (clavette 5 mm DIN 6885) et l'accouplement X passe à moyeux serrants. Trouver l'atelier de brochage, ou une poulie vendue clavetée.
+1. **Arbres moteurs.** Les NEMA 34 en boucle fermée (34HS46-6004D-E1000, 9 N·m) ont un arbre Ø14 mm claveté au lieu de 12,7, et le NEMA 23 un arbre Ø8 au lieu de 6,35. **Lot J :** l'accouplement X passe à moyeux serrants. **Lot R (15 décembre) :** les 2 poulies Y sont commandées finies chez Z24.de, avec alésage 14 H7 et rainure de clavette de 5 mm, à vérifier au panier ; secours : poulie Dold et rainure brochée par un atelier.
 2. ~~**NEMA23 à 72 V.**~~ **Réglé :** le driver CL57T a sa propre alimentation 48 V. **Stock :** il ne restait que 2 kits NEMA 23 à l'entrepôt allemand le 8 novembre.
 3. **Pignon-poulie de l'axe Y.** **Réglé le 15 décembre : pièce d'origine achetée chez Mekanika** (devis S34566, 155 € HT pièce, acier trempé). La v3 ci-dessous reste la solution de secours. Version renforcée v3 étudiée le 14 décembre (denture nitrurée de 25 mm, poulie alu de marque, ≈ 230 € l'ensemble, estimation à faire chiffrer par 2 ateliers d'engrenages). Fiche pour l'atelier dans [pignon-poulie.md](pignon-poulie.md) : denture et poulie mesurées dans le STEP (M2 de 15 dents, HTD-5M de 80 dents), alésages de la version v2 déduits de l'empilage décrit dans le guide officiel. À faire valider par l'atelier.
 4. **Vis à billes X de 1500 mm.** Beaucoup de vendeurs plafonnent à 1450 mm. **Vérifié dans le STEP : il faut bien 1500 mm hors tout**, une 1450 n'atteint pas le palier libre ([verifications.md](verifications.md), section 6). L'écrou SFS1620 doit faire Ø28 pour entrer dans le boîtier DSG16H.
@@ -213,4 +215,4 @@ Le kit officiel inclut ce que ce budget ne compte pas :
 - des pièces livrées prêtes à monter : pignon-poulie, crémaillères et profilés appairés ;
 - un montage annoncé à ~25 h, contre plusieurs semaines de sourcing et d'usinage en DIY.
 
-L'économie réelle tourne autour de **6 600 à 7 370 €** (imprévus compris ou non), ou **~8 900 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.
+L'économie réelle tourne autour de **6 560 à 7 320 €** (imprévus compris ou non), ou **~8 870 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.
