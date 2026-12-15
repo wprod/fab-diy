@@ -184,7 +184,7 @@ USAGE: dict[str, str] = {
     "M00283": "les 2 plaques d'entraînement ; aucun taraudage",
     "M00282": "les 4 supports de capteurs de fin de course",
     "M00279": "fond du boîtier, tôle pliée", "M00280": "capot du boîtier, tôle pliée",
-    "M01685": "pignon-poulie renforcé v3, fait sur plan par un atelier d'engrenages (docs/pignon-poulie.md)",
+    "M01685": "pignon-poulie d'origine Mekanika, en acier trempé (devis S34566)",
     "M00733": "poulies moteur de 20 dents, alésées à 14 mm avec rainure de clavette",
     "Crémaillère provisoire": "2 bouts de 0,3 à 0,5 m, remplacés par des barres de 2 m à l'agrandissement",
     "Roulettes à patin": "sachet de 4 roulettes FM-60",
