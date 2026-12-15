@@ -49,7 +49,7 @@ Cet empilage fixe les alésages du pignon-poulie : voir [pignon-poulie.md](pigno
 - **Rails Y :** le bout à arête vive sert à l'aboutage, le bout ébavuré à enfiler les patins. Bout non taraudé du 30×120 vers la jonction (chapitre 1, étapes 13 à 17).
 - **Chaîne porte-câbles Y :** 1500 + 400 = **1900 mm**, et non 1800 comme dans la nomenclature. Un 4e sachet de 1 m est ajouté à la BOM de la Fab complète. En demi-Fab, la chaîne Y fait environ 1,2 m : 3 sachets suffisent pour X et Y.
 - **Supports de chaîne :** les 4 supports servent d'abord, à deux, de cale pour poser le portique (chapitre 6), puis sont démontés et remontés à leur place définitive (chapitre 9).
-- **Tension de la courroie :** deux galets sur une vis M5×50, poussés contre la courroie dans une lumière de la plaque (chapitre 7, étape 7).
+- **Tension de la courroie :** deux galets sur une vis M5×50, poussés contre la courroie dans une lumière de la plaque (chapitre 7, étape 7). Calcul du 15 décembre 2026 : avec 20 et 80 dents et l'entraxe de 101,5 mm de la plaque (relevé sur le DXF et dans le STEP), le trajet tendu fait 475,9 mm pour une courroie de 475 mm. Le jeu des vis du moteur rattrape le demi-millimètre d'entraxe : laisser le moteur desserré, le pousser vers le pignon, poser la courroie, puis serrer.
 - **Pression du pignon sur la crémaillère :** un ressort sur une vis M5×50, serré en laissant 2 à 3 mm de course (chapitre 8, étape 8).
 - **Mise à niveau :** elle se fait par le pied du milieu, avant de serrer la jonction des longerons (chapitre 1, étape 18).
 - **Arrêt d'urgence :** à l'avant gauche, sur le profilé avant, câble vers le bas (chapitre 9, étape 14).
