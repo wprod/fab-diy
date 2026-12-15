@@ -5,23 +5,23 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Fournisseur | Articles | Total TTC | dont estimé | Liste |
 |---|---:|---:|---:|---|
 | Dold Mechatronik (aluprofile-express.de) | 18 | 1509 € | 135 € | [`dold-mechatronik-aluprofile-express-de.csv`](dold-mechatronik-aluprofile-express-de.csv) |
+| Mekanika (pièce d'origine) | 11 | 1105 € | 0 € | [`mekanika-piece-d-origine.csv`](mekanika-piece-d-origine.csv) |
 | Sorotec (Blue Line) | 6 | 867 € | 0 € | [`sorotec-blue-line.csv`](sorotec-blue-line.csv) |
-| Dold Mechatronik | 9 | 754 € | 83 € | [`dold-mechatronik.csv`](dold-mechatronik.csv) |
 | StepperOnline (entrepôt DE) | 5 | 511 € | 159 € | [`stepperonline-entrepot-de.csv`](stepperonline-entrepot-de.csv) |
 | Découpe laser en ligne (Laserboost / Fractory / Xometry) - devis à faire | 16 | 475 € | 475 € | [`decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv`](decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv) |
-| Mekanika (pièce d'origine) | 2 | 414 € | 0 € | [`mekanika-piece-d-origine.csv`](mekanika-piece-d-origine.csv) |
-| AliExpress | 24 | 346 € | 346 € | [`aliexpress.csv`](aliexpress.csv) |
+| AliExpress | 23 | 276 € | 276 € | [`aliexpress.csv`](aliexpress.csv) |
 | Reichelt (reichelt.com/be) | 29 | 249 € | 180 € | [`reichelt-reichelt-com-be.csv`](reichelt-reichelt-com-be.csv) |
 | PlanetCNC (planet-cnc.com) | 3 | 240 € | 15 € | [`planetcnc-planet-cnc-com.csv`](planetcnc-planet-cnc-com.csv) |
 | Motedis (motedis.fr) | 31 | 229 € | 17 € | [`motedis-motedis-fr.csv`](motedis-motedis-fr.csv) |
+| Dold Mechatronik | 8 | 162 € | 83 € | [`dold-mechatronik.csv`](dold-mechatronik.csv) |
 | Achat local (bricolage / grossiste électrique) | 9 | 151 € | 151 € | [`achat-local-bricolage-grossiste-electrique.csv`](achat-local-bricolage-grossiste-electrique.csv) |
 | Reichelt / RS / Conrad | 5 | 150 € | 150 € | [`reichelt-rs-conrad.csv`](reichelt-rs-conrad.csv) |
-| TME (tme.eu/fr, Pologne, UE) | 17 | 145 € | 51 € | [`tme-tme-eu-fr-pologne-ue.csv`](tme-tme-eu-fr-pologne-ue.csv) |
+| TME (tme.eu/fr, Pologne, UE) | 16 | 138 € | 45 € | [`tme-tme-eu-fr-pologne-ue.csv`](tme-tme-eu-fr-pologne-ue.csv) |
 | AliExpress / Amazon | 3 | 130 € | 130 € | [`aliexpress-amazon.csv`](aliexpress-amazon.csv) |
-| AliExpress (vendeur entrepôt UE si dispo) | 8 | 129 € | 129 € | [`aliexpress-vendeur-entrepot-ue-si-dispo.csv`](aliexpress-vendeur-entrepot-ue-si-dispo.csv) |
 | Z24.de | 2 | 100 € | 100 € | [`z24-de.csv`](z24-de.csv) |
 | Leroy Merlin (retrait en magasin) | 1 | 50 € | 50 € | [`leroy-merlin-retrait-en-magasin.csv`](leroy-merlin-retrait-en-magasin.csv) |
 | Audiophonics (Bordeaux) | 2 | 47 € | 7 € | [`audiophonics-bordeaux.csv`](audiophonics-bordeaux.csv) |
+| AliExpress (vendeur entrepôt UE si dispo) | 2 | 44 € | 44 € | [`aliexpress-vendeur-entrepot-ue-si-dispo.csv`](aliexpress-vendeur-entrepot-ue-si-dispo.csv) |
 | Reichelt / achat local | 1 | 35 € | 35 € | [`reichelt-achat-local.csv`](reichelt-achat-local.csv) |
 | Sorotec | 1 | 30 € | 0 € | [`sorotec.csv`](sorotec.csv) |
 | Bits and Parts (bitsandparts.nl) | 2 | 19 € | 8 € | [`bits-and-parts-bitsandparts-nl.csv`](bits-and-parts-bitsandparts-nl.csv) |
@@ -34,4 +34,4 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Achat local (quincaillerie) | 1 | 6 € | 6 € | [`achat-local-quincaillerie.csv`](achat-local-quincaillerie.csv) |
 | Reichelt / Kubii | 1 | 6 € | 6 € | [`reichelt-kubii.csv`](reichelt-kubii.csv) |
 | Impression 3D maison (filament PETG) | 2 | 1 € | 1 € | [`impression-3d-maison-filament-petg.csv`](impression-3d-maison-filament-petg.csv) |
-| **Total** | | **6673 €** | | |
+| **Total** | | **6610 €** | | |

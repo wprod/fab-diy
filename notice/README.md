@@ -20,14 +20,14 @@ Chaque section donne :
 |---|---:|
 | [1. Le chariot et l'axe Z](#1-le-chariot-et-laxe-z) | 501,95 € |
 | [1b. Essai du chariot au banc (facultatif)](#1b-essai-du-chariot-au-banc-facultatif) | 241,92 € |
-| [2. Le portique (axe X)](#2-le-portique-axe-x) | 818,08 € |
+| [2. Le portique (axe X)](#2-le-portique-axe-x) | 867,62 € |
 | [3. Le châssis sur roulettes](#3-le-châssis-sur-roulettes) | 1 315,81 € |
-| [4. Le portique sur le châssis et l'axe Y](#4-le-portique-sur-le-châssis-et-laxe-y) | 1 773,81 € |
+| [4. Le portique sur le châssis et l'axe Y](#4-le-portique-sur-le-châssis-et-laxe-y) | 1 612,45 € |
 | [5. Le boîtier de commande](#5-le-boîtier-de-commande) | 645,28 € |
 | [6. Les câbles et les chaînes](#6-les-câbles-et-les-chaînes) | 440,43 € |
 | [7. La mise en route et le martyr](#7-la-mise-en-route-et-le-martyr) | 119,79 € |
-| Frais de port, toutes commandes | 414,00 € |
-| **Total de la demi-Fab** | **6 271,07 €** |
+| Frais de port, toutes commandes | 463,20 € |
+| **Total de la demi-Fab** | **6 208,45 €** |
 <!-- /synthese -->
 
 Les sachets de visserie sont comptés dans la première section qui s'en sert : la section 1 paraît donc plus chère qu'un chariot seul, et les suivantes moins.
@@ -48,19 +48,19 @@ La liste d'achat d'origine est groupée **par fournisseur** : chacun est command
 <!-- ports -->
 | Fournisseur | Port de la commande complète | | Première section concernée | Achats chez lui |
 |---|---:|---|---|---:|
+| Mekanika (pièce d'origine) | 91,20 € | lu | 2 | 1 014,17 € |
 | Dold Mechatronik (aluprofile-express.de) | 89,16 € | estimé | 1 | 1 034,53 € |
-| Dold Mechatronik | 58,41 € | estimé | 1 | 696,00 € |
+| Dold Mechatronik | 58,41 € | estimé | 1 | 103,49 € |
 | StepperOnline (entrepôt DE) | 52,00 € | estimé | 1 | 399,35 € |
 | Découpe laser en ligne (Laserboost / Fractory / Xometry) - devis à faire | 44,63 € | estimé | 1 | 541,31 € |
-| Mekanika (pièce d'origine) | 42,00 € | lu | 4 | 372,00 € |
 | Sorotec | 30,40 € | lu | 1 | 866,67 € |
-| AliExpress (vendeur entrepôt UE si dispo) | 19,83 € | estimé | 1 | 109,10 € |
+| AliExpress (vendeur entrepôt UE si dispo) | 19,83 € | estimé | 1 | 23,80 € |
 | PlanetCNC (planet-cnc.com) | 14,88 € | estimé | 1b | 225,60 € |
 | Z24.de | 12,10 € | estimé | 4 | 88,03 € |
-| AliExpress | 9,92 € | estimé | 1 | 328,93 € |
+| AliExpress | 9,92 € | estimé | 1 | 258,93 € |
 | JLCPCB | 7,93 € | estimé | 5 | 2,28 € |
 | Bits and Parts (bitsandparts.nl) | 7,88 € | estimé | 4 | 11,31 € |
-| TME (tme.eu/fr, Pologne, UE) | 7,08 € | lu | 1 | 131,52 € |
+| TME (tme.eu/fr, Pologne, UE) | 7,08 € | lu | 1 | 125,34 € |
 | Audiophonics (Bordeaux) | 6,90 € | estimé | 1b | 39,90 € |
 | Reichelt (reichelt.com/be) | 6,89 € | estimé | 1b | 242,11 € |
 | Amazon.fr (optionnel, décoratif) | 3,99 € | estimé | 6 | 7,00 € |
@@ -77,10 +77,9 @@ Ce qu'il faut en retenir :
 
 **À lancer en même temps que la section 1, parce que les délais sont longs :**
 
-- la commande du **pignon-poulie** d'origine chez Mekanika (devis S34566 reçu le 15 décembre) et celle des 2 poulies moteur chez Z24.de, livrées avec alésage de 14 mm et rainure de clavette : plus aucun usinage à faire faire ([fiche du pignon-poulie](../docs/pignon-poulie.md)) ;
+- la commande du **pignon-poulie** d'origine chez Mekanika (devis S34566 reçu le 15 décembre ; il comprend aussi les crémaillères, la vis à billes X et les petites pièces du pignon) et celle des 2 poulies moteur chez Z24.de, livrées avec alésage de 14 mm et rainure de clavette : plus aucun usinage à faire faire ([fiche du pignon-poulie](../docs/pignon-poulie.md)) ;
 - le devis de découpe laser du **lot complet**, pour connaître le vrai prix de l'acier (≈ 590 € estimés) ;
 - la confirmation écrite de Sorotec sur les rails de 1500 mm aboutables (point 12 de [budget.md](../docs/budget.md)) ;
-- la recherche d'une crémaillère provisoire de 0,3 à 0,5 m conforme ([demi-fab.md](../docs/demi-fab.md), « Crémaillères ») ;
 - la commande du **support Ø65 de la Makita** : ses cotes décident de deux perçages de la section 1, il faut l'avoir en main avant de monter le chariot.
 
 ## 0. Avant de commencer
@@ -482,17 +481,17 @@ Deux poutres 60×60 de 1530 mm, portant chacune un rail de 1500 mm, serrées ent
 | [Pièce acier S235 découpée laser 10 mm : Gantry_V2_v25_t10mm_x2.dxf](https://www.laserboost.com) | 2 | 88,90 € (estimé) | les 2 flasques du portique ; aucun taraudage |
 | [Pièce acier S235 découpée laser 8 mm : Gantry_back_plate_v12_t8mm_x1.dxf](https://www.laserboost.com) | 1 | 40,56 € (estimé) | plaque arrière du portique |
 
+**Mekanika (pièce d'origine)** : 114,00 €
+
+| Article | Qté | Prix TTC | À quoi ça sert |
+|---|---:|---:|---|
+| [Mekanika M00080 : vis à billes SFS1620 de 1500 mm avec écrou, extrémités usinées](https://www.mekanika.io) | 1 | 114,00 € | vis à billes d'origine Mekanika, 1500 mm, extrémités usinées pour FK12 et FF12 |
+
 **StepperOnline (entrepôt DE)** : 93,78 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
 |---|---:|---:|---|
 | [Kit boucle fermée 1-CL86T-S90-V41 : NEMA 34 9,0 N·m 34HS46-6004D-E1000 (codeur 1000 ppr) + driver CL86T V4.1](https://www.omc-stepperonline.com/fr/kit-cnc-pas-a-pas-a-boucle-fermee-1-axe-serie-ts-9-nm-1274-76oz-in-nema-34-moteur-et-pilote-1-cl86t-s90-v41) | 1 | 93,78 € | 3 kits en tout : 1 pour l'axe X (section 2), 2 pour l'axe Y (section 4) |
-
-**AliExpress (vendeur entrepôt UE si dispo)** : 64,46 €
-
-| Article | Qté | Prix TTC | À quoi ça sert |
-|---|---:|---:|---|
-| [Vis à billes roulée C7 SFS1620, longueur 1500 mm sur mesure, extrémités usinées standard BK/FK12, avec écrou](https://fr.aliexpress.com/item/1005012349041890.html) | 1 | 64,46 € (estimé) | vis à billes de 1500 mm hors tout, pas 1450 |
 
 **Dold Mechatronik** : 35,05 €
 
@@ -516,7 +515,7 @@ Deux poutres 60×60 de 1530 mm, portant chacune un rail de 1500 mm, serrées ent
 | [Rondelle DIN 9021 M5, acier zingué (réf. DIN9021-ZN-M5), lot de 10](https://www.motedis.fr/fr/Rondelle-DIN-9021-for-M3-M4-M5-M6-M8-M10-and-M12/DIN-9021-x-M5) | 3 | 0,81 € | 8 pour les chemins de câbles (section 6) ; le reste pour reculer le moteur X si son arbre gêne l'accouplement (étape 2.9) |
 | [Rondelle DIN 9021 M6, acier zingué (réf. DIN9021-ZN-M6), lot de 10](https://www.motedis.fr/fr/Rondelle-DIN-9021-for-M3-M4-M5-M6-M8-M10-and-M12/DIN-9021-x-M6) | 1 | 0,40 € | 17 lots en tout : 8 rondelles sous les vis de la plaque de broche (section 1), 8 au portique (section 2), le reste au châssis et aux câbles |
 
-**Total de la section, hors port : 818,08 €**
+**Total de la section, hors port : 867,62 €**
 <!-- /achats:2-portique -->
 
 **À partir d'ici, commander par fournisseur et non plus par section.** Passer les commandes complètes de Sorotec, des deux boutiques Dold et du découpeur : ce qui reste chez eux sert aux sections 2 à 7. Les listes par fournisseur sont dans [`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md). Il n'existe pas de liste « reste après le pilote » : en retirer à la main ce qui a été acheté pour le pilote, en pointant ligne par ligne le tableau de la section 1. Les tableaux des sections 2 à 7 servent alors à savoir à quoi sert chaque pièce, et à pointer les colis. Les 4 rails de l'axe Y s'achètent avec ceux de X, même si 2 attendent l'agrandissement.
@@ -536,7 +535,7 @@ La seconde équerre d'écrou et la seconde cale de palier ont été découpées 
 
 ### Contrôles à la réception
 
-- **Vis à billes X : 1500 mm hors tout.** Beaucoup de vendeurs s'arrêtent à 1450 mm, et une 1450 n'atteint pas le palier libre ([verifications.md](../docs/verifications.md), section 6). À faire confirmer par écrit avant l'achat : SFS1620 ; bride de l'écrou du côté du bout long ; bout long (palier fixe FK12) : Ø12 sur 25 mm, filetage M12×1 sur 14 mm, Ø10 sur 15 mm ; bout court (palier libre FF12) : Ø10 sur 11 mm. À la réception : le corps de l'écrou entre dans le logement DSG16H.
+- **Vis à billes X : la pièce d'origine Mekanika** (M00080, devis S34566), 1500 mm hors tout. Mekanika confirme par mail que les extrémités sont usinées pour les paliers FK12 et FF12. À la réception, contrôler quand même : bout long (palier fixe FK12) Ø12 sur 25 mm, filetage M12×1 sur 14 mm, Ø10 sur 15 mm ; bout court (palier libre FF12) Ø10 sur 11 mm ; le corps de l'écrou entre dans le logement DSG16H.
 - **Accouplement D30L40 :** alésages de 14 mm (moteur, avec clavette) et de 10 mm (vis). Mesurer la profondeur de chaque alésage et le trou central de l'étoile en élastomère : l'arbre de ce moteur fait 37 mm, plus long que celui du moteur d'origine (étape 2.9).
 - **Poutres 60×60 :** même longueur à 0,2 mm près ; une vis M6×20 se visse dans les 8 taraudages.
 - **Vis M4×45 :** elles étaient en rupture chez TME au moment du chiffrage.
@@ -663,26 +662,24 @@ Avec les profilés de la section 2, la commande Dold fait environ 53 kg : c'est 
 
 Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NEMA 34 entraîne par courroie un pignon qui roule sur une crémaillère vissée au châssis. Puis les fins de course.
 
-**Ce que cette section prouve :** le pignon-poulie d'origine Mekanika, les poulies moteur clavetées, la crémaillère provisoire (0,3 à 0,5 m) et son raccord avec la crémaillère Dold. C'est la partie de la machine qui a le moins de pièces de catalogue.
+**Ce que cette section prouve :** le pignon-poulie d'origine Mekanika, les poulies moteur clavetées, les crémaillères d'origine Mekanika (1 m et 500 mm) et leur raccord. C'est la partie de la machine qui a le moins de pièces de catalogue.
 
 ### À acheter
 
 <!-- achats:4-axe-y -->
-**Dold Mechatronik** : 640,04 €
+**Mekanika (pièce d'origine)** : 900,17 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
 |---|---:|---:|---|
-| [Rillenkugellager 6301 2RS 12x37x12 mm](https://www.dold-mechatronik.de/Rillenkugellager-6301-2RS-12x37x12-mm) | 2 | 2,98 € | nom dans la nomenclature Mekanika : Ball Bearing 6301-2RS 12x37x12mm |
-| [Zahnriemen geschlossen HTD-5M, largeur 15 mm, 475 mm / 95 dents (HTD-5M-15-475/95)](https://www.dold-mechatronik.de/Toothed-belt-HTD-5M-closed,-width-15mm,-length-selectable) | 2 | 14,52 € | nom dans la nomenclature Mekanika : Belt HTD-5M 15mm 475mm / 95 teeth |
-| [Rillenkugellager 6801 / 61801 ZZ 12x21x5 mm](https://www.dold-mechatronik.de/Rillenkugellager-6801-ZZ-12x21x5-mm) | 2 | 2,88 € | nom dans la nomenclature Mekanika : FAB- Pinion v2 - Ball Bearing 6801-ZZ - 12x21x5mm |
-| [Zahnstange M2 L=502,65 mm C45 non trempée 20x20 (GG-446-020-0005), utilisée comme jauge de raccord](https://www.dold-mechatronik.de/Zahnstange-f.-fortlaufende-Montage-Modul2-Material-C45-Laenge-waehlbar_1) | 1 | 27,14 € | jauge de raccord entre deux crémaillères |
-| [Zahnstange M=2 24x24x1005,31 mm, trempée et rectifiée C45, denture droite Q6, L1=1000, avec perçages (G&G 445-020-0210)](https://www.dold-mechatronik.de/Zahnstange-M2-24x24x1005,31mm-gehaertet-und-geschliffen-aus-C45,-gerade-verzahnt-6h25,-L11000,-mit-Bohrbild) | 2 | 592,52 € | 2 crémaillères de 1 m, trempées et rectifiées |
-
-**Mekanika (pièce d'origine)** : 372,00 €
-
-| Article | Qté | Prix TTC | À quoi ça sert |
-|---|---:|---:|---|
+| [Mekanika M00411 : ressort de compression 14,5×9,6×1,6 mm](https://www.mekanika.io) | 2 | 5,69 € | nom dans la nomenclature Mekanika : Compression Spring 14.5x9.6x1.6mm |
 | [Pignon-poulie d'origine Mekanika M01685, acier trempé (denture M2 Z15 + poulie HTD-5M 80 dents, une seule pièce)](https://www.mekanika.io) | 2 | 372,00 € | pignon-poulie d'origine Mekanika, en acier trempé (devis S34566) |
+| [Mekanika M00273 : sachet de 2 entretoises 10×14×12 du pivot](https://www.mekanika.io) | 1 | 4,20 € | nom dans la nomenclature Mekanika : Offset spacer 10x14x12mm |
+| [Mekanika M01688 : sachet de 2 entretoises C 12×18×18 du pignon v2](https://www.mekanika.io) | 1 | 4,08 € | nom dans la nomenclature Mekanika : Spacer - 12x18x18 |
+| [Mekanika M01687 : sachet de 2 entretoises B 12×18×8 du pignon v2](https://www.mekanika.io) | 1 | 4,20 € | nom dans la nomenclature Mekanika : Spacer - 12x18x8 |
+| [Mekanika M01686 : sachet de 2 entretoises A 12×16×3 du pignon v2](https://www.mekanika.io) | 1 | 3,00 € | nom dans la nomenclature Mekanika : Spacer -12x16x3 |
+| [Mekanika M00832 : crémaillère droite M2 Q6 de 500 mm (2 pièces)](https://www.mekanika.io) | 2 | 204,00 € | 2 crémaillères de 500 mm, montées à la suite de celles de 1 m ; jauges de raccord après l'agrandissement |
+| [Crémaillère droite d'origine Mekanika M00831, M2, 24×24×1005,31 mm (2 pièces)](https://www.mekanika.io) | 2 | 300,00 € | 2 crémaillères de 1 m d'origine Mekanika (devis S34566) |
+| [Mekanika M00260 : sachet de 2 vis à épaulement ISO 7379 Ø12×50, filet M10](https://www.mekanika.io) | 1 | 3,00 € | nom dans la nomenclature Mekanika : ISO 7379 M10x50 Shoulder Screw |
 
 **StepperOnline (entrepôt DE)** : 187,56 €
 
@@ -711,11 +708,14 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 |---|---:|---:|---|
 | [Poulie HTD 20-5M-15 acier, 20 dents, livrée avec alésage 14 H7 et rainure de clavette DIN 6885 de 5 mm (usinage à la commande, art. 414992)](https://www.z24.de/a/40140-zahnscheiben-5m/414992) | 2 | 88,03 € (estimé) | poulies moteur de 20 dents, livrées finies : alésage 14 mm et rainure de clavette |
 
-**AliExpress** : 70,00 €
+**Dold Mechatronik** : 47,53 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
 |---|---:|---:|---|
-| Crémaillère droite module 2, section 24×24, longueur 300 à 500 mm, trous latéraux Ø7 lamés Ø11 à 8 mm du dos (ou sans trous et non trempée, à percer soi-même) | 2 | 70,00 € (estimé) | 2 bouts de 0,3 à 0,5 m, remplacés par des barres de 2 m à l'agrandissement |
+| [Rillenkugellager 6301 2RS 12x37x12 mm](https://www.dold-mechatronik.de/Rillenkugellager-6301-2RS-12x37x12-mm) | 2 | 2,98 € | nom dans la nomenclature Mekanika : Ball Bearing 6301-2RS 12x37x12mm |
+| [Zahnriemen geschlossen HTD-5M, largeur 15 mm, 475 mm / 95 dents (HTD-5M-15-475/95)](https://www.dold-mechatronik.de/Toothed-belt-HTD-5M-closed,-width-15mm,-length-selectable) | 2 | 14,52 € | nom dans la nomenclature Mekanika : Belt HTD-5M 15mm 475mm / 95 teeth |
+| [Rillenkugellager 6801 / 61801 ZZ 12x21x5 mm](https://www.dold-mechatronik.de/Rillenkugellager-6801-ZZ-12x21x5-mm) | 2 | 2,88 € | nom dans la nomenclature Mekanika : FAB- Pinion v2 - Ball Bearing 6801-ZZ - 12x21x5mm |
+| [Zahnstange M2 L=502,65 mm C45 non trempée 20x20 (GG-446-020-0005), utilisée comme jauge de raccord](https://www.dold-mechatronik.de/Zahnstange-f.-fortlaufende-Montage-Modul2-Material-C45-Laenge-waehlbar_1) | 1 | 27,15 € | sert à régler le raccord entre la crémaillère de 1 m et celle de 500 mm |
 
 **Motedis (motedis.fr)** : 46,79 €
 
@@ -737,16 +737,6 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 | Bande brosse à talon alu, poils 20 mm, au mètre (bas de porte à brosse ou brossier) | 1 | 8,83 € (estimé) | nom dans la nomenclature Mekanika : Brush FBL0706 20mm (m) |
 | Bande brosse à talon alu, poils 30 mm, au mètre | 3 | 29,45 € (estimé) | nom dans la nomenclature Mekanika : Brush FBL0706 30mm (m) |
 
-**AliExpress (vendeur entrepôt UE si dispo)** : 20,84 €
-
-| Article | Qté | Prix TTC | À quoi ça sert |
-|---|---:|---:|---|
-| [Ressorts de compression fil 1,6 mm, Ø ext. ≈ 9,6 mm, longueur libre ≈ 14,5 mm (lot)](https://fr.aliexpress.com/w/wholesale-ressort-compression-1.6mm.html) | 1 | 4,96 € (estimé) | nom dans la nomenclature Mekanika : Compression Spring 14.5x9.6x1.6mm |
-| [Entretoise acier/inox Ø int. 10, Ø ext. 14, L 12 mm (lot)](https://fr.aliexpress.com/w/wholesale-entretoise-acier-10x14.html) | 1 | 3,97 € (estimé) | nom dans la nomenclature Mekanika : Offset spacer 10x14x12mm |
-| [Entretoise acier/inox Ø int. 12, Ø ext. 18, L 18 mm (lot)](https://fr.aliexpress.com/w/wholesale-entretoise-acier-12x18.html) | 1 | 3,97 € (estimé) | nom dans la nomenclature Mekanika : Spacer - 12x18x18 |
-| [Entretoise acier/inox Ø int. 12, Ø ext. 18, L 8 mm (lot)](https://fr.aliexpress.com/w/wholesale-entretoise-acier-12x18.html) | 1 | 3,97 € (estimé) | nom dans la nomenclature Mekanika : Spacer - 12x18x8 |
-| [Entretoise / rondelle épaisse Ø int. 12, Ø ext. 16, ép. 3 mm (lot)](https://fr.aliexpress.com/w/wholesale-entretoise-acier-12x16.html) | 1 | 3,97 € (estimé) | nom dans la nomenclature Mekanika : Spacer -12x16x3 |
-
 **TME / Amazon / AliExpress** : 12,00 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
@@ -759,13 +749,6 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 |---|---:|---:|---|
 | [V-Slot wheel Creality/OpenBuilds noire, 625ZZ, Ø24 x 11 mm](https://www.bitsandparts.nl/en/v-slot-wheel-for-creality-openbuilds-3d-printer-black-p1911592) | 4 | 11,31 € | nom dans la nomenclature Mekanika : Wheel with Bearings for V-slot Profile - Type B |
 
-**TME (tme.eu/fr, Pologne, UE)** : 10,92 €
-
-| Article | Qté | Prix TTC | À quoi ça sert |
-|---|---:|---:|---|
-| [Elesa+Ganter ISO 7379-12-M10-50 : vis épaulée Ø12 x 50, filet M10, acier 12.9 noirci](https://www.tme.eu/fr/details/iso7379-12-m10-50/vis-epaulees/elesa-ganter/) | 2 | 6,18 € (estimé) | nom dans la nomenclature Mekanika : ISO 7379 M10x50 Shoulder Screw |
-| [Elesa+Ganter ISO 7379-10-M8-45 : vis épaulée Ø10 x 45, filet M8, acier 12.9 noirci](https://www.tme.eu/fr/details/iso7379-10-m8-45/vis-epaulees/elesa-ganter/) | 2 | 4,74 € | nom dans la nomenclature Mekanika : ISO 7379 M8x45 Shoulder Screw |
-
 **Dold Mechatronik (aluprofile-express.de)** : 10,81 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
@@ -773,13 +756,19 @@ Le portique se pose sur les 4 patins des rails Y. De chaque côté, un moteur NE
 | [Winkel 20 B-Typ Nut 6, trous pour vis M5 (art. F093W203N06S05)](https://www.aluprofile-express.de/Winkel-20-B-Typ-Nut-6-mit-Bohrungen-fuer-M5-Schrauben) | 4 | 3,55 € | nom dans la nomenclature Mekanika : Angle Bracket Simple 20x20 M5 |
 | [Nutenstein mit Steg I-Typ Nut 6 M6, einschwenkbar, Federkugel (art. 62354-VK)](https://www.aluprofile-express.de/Nutenstein-mit-Steg-I-Typ-Nut-6-Gewindedurchmesser-M6) | 24 | 7,26 € | 232 en tout ; répartition indicative : 10 au chariot (6 nécessaires), 18 au portique, 176 au châssis, 24 aux crémaillères, 4 aux câbles |
 
+**TME (tme.eu/fr, Pologne, UE)** : 4,74 €
+
+| Article | Qté | Prix TTC | À quoi ça sert |
+|---|---:|---:|---|
+| [Elesa+Ganter ISO 7379-10-M8-45 : vis épaulée Ø10 x 45, filet M8, acier 12.9 noirci](https://www.tme.eu/fr/details/iso7379-10-m8-45/vis-epaulees/elesa-ganter/) | 2 | 4,74 € | nom dans la nomenclature Mekanika : ISO 7379 M8x45 Shoulder Screw |
+
 **Achat local (quincaillerie)** : 3,00 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
 |---|---:|---:|---|
 | Tige filetée acier zingué M6 × 1 m et M8 × 1 m | 1 | 3,00 € (estimé) | la tige M6 donne les 2 tiges de 115 mm des entretoises de 90 mm (section 1) ; la tige M8, les 6 goujons de 50 mm des butées (section 4) |
 
-**Total de la section, hors port : 1 773,81 €**
+**Total de la section, hors port : 1 612,45 €**
 <!-- /achats:4-axe-y -->
 
 ### Documents à joindre
@@ -808,7 +797,7 @@ Chapitres [6](https://support.mekanika.io/products/fab-cnc/assembly-guide/6-gant
 | 4.4 | 7, étape 4 | **Le pignon-poulie.** Sur la vis à épaulement Ø12 × 50, depuis la tête : entretoise 12×16×3, petit roulement, entretoise 12×18×18 (chanfrein côté petit roulement), pignon-poulie, gros roulement, entretoise 12×18×8, plaque, écrou frein M10 serré à 10 N·m. | — |
 | 4.5 | 7, étapes 5 à 7 | **La poulie moteur,** alignée avec une barre de MDF de 18 mm posée à plat ; la courroie ; le tendeur à 2 galets. | 2 × M5×50, 2 douilles de 6, 2 écrous frein M5 |
 | 4.6 | 7, étapes 8 à 10 | **La cornière de liaison** (son nez de centrage est à limer s'il gêne), **la brosse** dans l'encoche du haut de la plaque (20 mm d'après la nomenclature Mekanika, 15 mm d'après le guide : recouper les poils s'ils frottent trop), **puis le bloc sur le flasque :** une entretoise 10×14×12 sur la vis à épaulement, la vis dans le trou de Ø10,2 du flasque, écrou frein M8. Pièce lourde : à deux. | 2 vis à tête bombée M5×20, 2 écrous frein M5, 2 écrous frein M8 |
-| 4.7 | 8, étapes 1 et 2 | **Les crémaillères,** dans la rainure du bas des 30×120. De chaque côté : la Dold de 1 m à l'avant, mise en place et serrée avec la barre de MDF de 18 mm et un serre-joint comme dans le guide (8 vis). Puis le bout provisoire derrière : la crémaillère Dold de 502 mm, posée dents dans les dents à cheval sur le raccord, lui donne sa place ; serrer ses vis. Il doit s'arrêter avant le support du capteur arrière (502 mm de libre) : si, une fois en phase, il est trop long, le raccourcir par son bout libre. Seuls ses 28 premiers centimètres servent. | M6×25, écrous coulissants M6 |
+| 4.7 | 8, étapes 1 et 2 | **Les crémaillères,** dans la rainure du bas des 30×120. De chaque côté : la crémaillère Mekanika de 1 m à l'avant, mise en place et serrée avec la barre de MDF de 18 mm et un serre-joint comme dans le guide (8 vis). Puis la crémaillère Mekanika de 500 mm derrière : la jauge Dold de 502 mm, posée dents dans les dents à cheval sur le raccord, lui donne sa place ; serrer ses vis. Elle doit s'arrêter avant le support du capteur arrière (502,7 mm de libre pour 502,65 mm théoriques) : la présenter à blanc d'abord. Elle est trempée et ne se recoupe pas : si elle bute, décaler le support du capteur. | M6×25, écrous coulissants M6 |
 | 4.8 | 8, étapes 3 à 6 | **Les 4 supports de capteurs** en bout des 30×120. Ceux de l'arrière se vissent au bout côté jonction, d'où ses taraudages. Puis les capteurs X−, X+, Y1−, Y1+ et Y2−, face à **30 mm** de la tôle qui les porte, comme pour Z. À côté de chacun, une butée : un goujon M8 de 50 mm coupé dans la tige filetée, collé au frein-filet dans la butée en caoutchouc, tenu sur la tôle par un contre-écrou de chaque côté, plus un troisième pour bloquer. Le bout de la butée dépasse de la tôle de **31 mm sur X** et de **26 mm sur Y** : détail sous ce tableau. | 16 × M6×20 ; 6 goujons M8 de 50 mm, 18 contre-écrous M8 |
 | 4.9 | 8, étape 7 | **Les brosses de 30 mm** dans la rainure du dessus des 2 longerons. | — |
 | 4.10 | 8, étape 8 | **Le pignon contre la crémaillère :** ressort sur une vis M5×50, serré en laissant 2 à 3 mm de course. | 2 × M5×50, 2 vis à tête bombée M5×20, 4 écrous frein M5 |
@@ -1273,7 +1262,7 @@ Deux relectures, le 12 puis le 13 décembre 2026, sur les fichiers de ce dépôt
 - **Le 0 V du 24 V n'était pas relié à la terre,** et le fil qui part vers le bouton d'arrêt d'urgence n'avait pas de fusible.
 - **« Retenir la plaque à la main »** pour essayer la boucle fermée : retiré. Ce moteur pousse plus de 300 kg.
 
-Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 5 830 € le 12 décembre et de 5 774 € avant. Le 14 décembre, le pignon-poulie renforcé (v3, fait sur plan) l'a porté à ≈ 6 280 €. Le 15 décembre, la pièce d'origine achetée chez Mekanika (devis S34566, acier trempé) l'a ramené à ≈ 6 230 €, puis les poulies moteur livrées finies (Z24.de, à la place de la rainure faite par un atelier) l'ont porté à **≈ 6 270 €**.
+Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 5 830 € le 12 décembre et de 5 774 € avant. Le 14 décembre, le pignon-poulie renforcé (v3, fait sur plan) l'a porté à ≈ 6 280 €. Le 15 décembre, la pièce d'origine achetée chez Mekanika (devis S34566, acier trempé) l'a ramené à ≈ 6 230 €, puis les poulies moteur livrées finies (Z24.de, à la place de la rainure faite par un atelier) l'ont porté à ≈ 6 270 €. Enfin, le devis Mekanika complété (crémaillères de 1 m et de 500 mm, vis à billes X, entretoises, vis à épaulement et ressorts d'origine : 1 105,37 € TTC port compris) l'a ramené à **≈ 6 210 €**.
 
 ### Choix faits pendant la relecture, à valider
 
@@ -1306,7 +1295,7 @@ Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 
 | Sélecteur 5 V / 24 V et bornes des drivers ; tension de la boucle d'alarme | notice de la version livrée non lue | sections 1 bis et 5 |
 | Ce que fait PlanetCNC de la sortie broche après un arrêt d'urgence | non vérifié | essai à la lampe, section 5 |
 | Démarrage de l'image Mekanika sur un Raspberry Pi 5 ; prise d'origine de l'axe Z seul | image prévue pour le Pi 4B ; logiciel non essayé | section 1 bis |
-| Crémaillère provisoire à trous conformes (axe à 8 mm du dos) | aucune référence trouvée | avant la section 4 |
+| Longueur réelle de la crémaillère Mekanika de 500 mm (502,7 mm de libre) | non communiquée | à la réception, avant la section 4 |
 | Entraxe des embouts de la chaîne porte-câbles | la fiche ne le donne pas | à la réception |
 | Profondeur des rainures des profilés Dold (vis du martyr) | plan non joignable | section 7 |
 | Dimensions des composants ajoutés dans le boîtier | relevées de mémoire des catalogues | pièces en main, avant de percer |

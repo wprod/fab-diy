@@ -19,25 +19,25 @@ Les recherches sont dans [`bom/chiffrage/`](../bom/chiffrage/), rangées en lots
 | N | Vérification finale du 12 décembre 2026 : prix Motedis et StepperOnline relus, fiches XLR des câbles moteur, gaine spiralée, fixation du martyr |
 | O | Relecture du 13 décembre 2026 : tige filetée des entretoises et des butées, butées à trou taraudé, boîte d'arrêt d'urgence, fiches XLR des capteurs, moteur Z en XLR 4, câbles codeur de 4,7 m, rallonge de la Makita, petit matériel de câblage, lots de visserie trop justes, disjoncteur retiré |
 | P | Pignon-poulie renforcé (v3) : âme 42CrMo4 nitrurée, denture de 25 mm, poulie alu de marque, fait sur plan par un atelier d'engrenages |
-| Q | Pignon-poulie d'origine acheté chez Mekanika (devis S34566 du 15 décembre 2026), port compris |
+| Q | Pièces d'origine achetées chez Mekanika (devis S34566 du 15 décembre 2026, 1 105,37 € TTC port compris) : pignon-poulie, ses entretoises, vis à épaulement et ressorts, crémaillères de 1 m et de 500 mm, vis à billes X |
 | R | Poulies moteur livrées finies par Z24.de (alésage 14 mm et rainure de clavette), à la place de la rainure faite par un atelier |
 
 Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge : `FAB_PAYS=BE python3 scripts/price_bom.py`.
 
 ## Total
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 6 270 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 365 €, roulettes comprises, détaillés dans sa page.
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 6 210 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 408 €, roulettes comprises, détaillés dans sa page.
 
 | | Montant TTC |
 |---|---|
-| **Total chiffré, port compris** | **≈ 7 640 €** |
-| dont prix lus sur la page produit | 5 340 € (70 %) |
-| dont estimations | 2 296 € (acier découpé, sécurité électrique, articles AliExpress, port) |
+| **Total chiffré, port compris** | **≈ 7 620 €** |
+| dont prix lus sur la page produit | 5 412 € (71 %) |
+| dont estimations | 2 204 € (acier découpé, sécurité électrique, articles AliExpress, port) |
 | Avec 10 % d'imprévus (outillage, oublis) | ≈ 8 400 € |
 | Variante économique (voir plus bas) | ≈ 6 090 € |
-| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 6 270 € (+ ≈ 1 600 € pour l'agrandir) |
-| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 670 € |
-| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 870 € (boîtier VFD compris) |
+| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 6 210 € (+ ≈ 1 600 € pour l'agrandir) |
+| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 610 € |
+| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 850 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
 
 **Ce qui a changé depuis le premier chiffrage (~7 530 €) :**
@@ -61,6 +61,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | Pignon-poulie renforcé v3 au lieu de l'assemblage pignon C45 non trempé + poulie AliExpress (lot P, estimation) | ≈ +322 € |
 | Pignon-poulie d'origine Mekanika en acier trempé au lieu de la v3 (lot Q, devis reçu : 372 € + 42 € de port) | ≈ −46 € |
 | Poulies moteur livrées finies par Z24.de, port compris (lot R, prix à vérifier au panier) | ≈ +41 € |
+| Crémaillères, vis à billes X et petites pièces du pignon achetées chez Mekanika (lot Q complété, devis reçu) : crémaillères de 1 m à 150 € au lieu de 296 €, port Mekanika porté de 42 à 91 € | ≈ −20 € (−63 € sur la demi-Fab) |
 
 ## Matériel déjà possédé
 
@@ -162,7 +163,7 @@ Revue des plus gros postes de la demi-Fab (≈ 5 790 € à cette date). **Aucun
 
 | Poste (demi-Fab) | Actuel | Alternative regardée | Verdict |
 |---|---|---|---|
-| Crémaillères Q6 de 1 m (592 €) | Dold, 294 € pièce | DamenCNC (Gambini Q6) : seulement en 2010,6 mm, 300 € HT, 285 € HT dès 2, soit ~150 € HT le mètre contre 245 € HT chez Dold. Schneeberger Q6 1005,3 mm denture droite : boutique réservée aux professionnels, sans trous | **Garder Dold.** Piste : demander par mail à DamenCNC s'ils fournissent la Gambini en 1005 mm (ou 1508 mm, qui supprimerait les bouts provisoires) |
+| Crémaillères Q6 de 1 m (592 €) | Dold, 294 € pièce | DamenCNC (Gambini Q6) : seulement en 2010,6 mm, 300 € HT, 285 € HT dès 2, soit ~150 € HT le mètre contre 245 € HT chez Dold. Schneeberger Q6 1005,3 mm denture droite : boutique réservée aux professionnels, sans trous | **Remplacé le 15 décembre 2026 : crémaillères d'origine Mekanika,** 125 € HT pièce (150 € TTC), devis S34566. Les 500 mm viennent aussi de Mekanika (85 € HT pièce) |
 | Profilés 30×60 coupés (263 €) | Dold, 21,9 €/m coupe comprise | Motedis 30x60L type I rainure 6 : 15,25 € HT/m coupé, soit 18,3 € TTC | Environ 30 € de moins sur les 6 traverses, mais un colis de profilés en plus : **garder Dold** |
 | Profilés 30×120 (153 €) | Dold, 49,9 €/m taraudage compris | Motedis : 47,46 € HT/m, soit 57 € TTC, taraudage en plus | **Dold moins cher** |
 | Profilés 60×60 (338 €) | Dold, 36,7 €/m coupe comprise | Motedis : pas de coupe à l'unité, barre de 6 m entière à 38,05 € HT/m | **Dold moins cher** |
@@ -190,11 +191,11 @@ Revue des plus gros postes de la demi-Fab (≈ 5 790 € à cette date). **Aucun
 1. **Arbres moteurs.** Les NEMA 34 en boucle fermée (34HS46-6004D-E1000, 9 N·m) ont un arbre Ø14 mm claveté au lieu de 12,7, et le NEMA 23 un arbre Ø8 au lieu de 6,35. **Lot J :** l'accouplement X passe à moyeux serrants. **Lot R (15 décembre) :** les 2 poulies Y sont commandées finies chez Z24.de, avec alésage 14 H7 et rainure de clavette de 5 mm, à vérifier au panier ; secours : poulie Dold et rainure brochée par un atelier.
 2. ~~**NEMA23 à 72 V.**~~ **Réglé :** le driver CL57T a sa propre alimentation 48 V. **Stock :** il ne restait que 2 kits NEMA 23 à l'entrepôt allemand le 8 novembre.
 3. **Pignon-poulie de l'axe Y.** **Réglé le 15 décembre : pièce d'origine achetée chez Mekanika** (devis S34566, 155 € HT pièce, acier trempé). La v3 ci-dessous reste la solution de secours. Version renforcée v3 étudiée le 14 décembre (denture nitrurée de 25 mm, poulie alu de marque, ≈ 230 € l'ensemble, estimation à faire chiffrer par 2 ateliers d'engrenages). Fiche pour l'atelier dans [pignon-poulie.md](pignon-poulie.md) : denture et poulie mesurées dans le STEP (M2 de 15 dents, HTD-5M de 80 dents), alésages de la version v2 déduits de l'empilage décrit dans le guide officiel. À faire valider par l'atelier.
-4. **Vis à billes X de 1500 mm.** Beaucoup de vendeurs plafonnent à 1450 mm. **Vérifié dans le STEP : il faut bien 1500 mm hors tout**, une 1450 n'atteint pas le palier libre ([verifications.md](verifications.md), section 6). L'écrou SFS1620 doit faire Ø28 pour entrer dans le boîtier DSG16H.
+4. **Vis à billes X de 1500 mm.** Beaucoup de vendeurs plafonnent à 1450 mm. **Vérifié dans le STEP : il faut bien 1500 mm hors tout**, une 1450 n'atteint pas le palier libre ([verifications.md](verifications.md), section 6). L'écrou SFS1620 doit faire Ø28 pour entrer dans le boîtier DSG16H. **Réglé le 15 décembre 2026 :** la vis d'origine est achetée chez Mekanika (95 € HT), qui confirme les extrémités usinées pour FK12 et FF12.
 5. ~~**Rainure du 60×60.**~~ **Vérifié** ([verifications.md](verifications.md)) : tout est en rainure 6, et les crémaillères Dold et Gambini sont identiques à celle du STEP.
 6. **Licence PlanetCNC.** Elle est vendue à part, incluse dans les 240 €. Sans elle, la carte est limitée à 25 lignes de G-code. **TVA StepperOnline :** le panier n'ajoute aucune ligne de TVA depuis l'entrepôt allemand ; les prix sont lus comme TTC, à confirmer au paiement.
 7. ~~**Visserie Wegertseder.**~~ **Réglé :** TME et Motedis.fr livrent les particuliers en France.
-   - Ruptures de stock chez TME : DIN 912 M4×45 et ISO 7379 M10×50 (prix estimés). La M4×55 n'existe que par 200, à 26 €.
+   - Rupture de stock chez TME : DIN 912 M4×45 (prix estimé). L'ISO 7379 M10×50, aussi en rupture, vient désormais de Mekanika. La M4×55 n'existe que par 200, à 26 €.
    - ISO 7380 M3×4 : uniquement en inox A2. Ça suffit pour les vis de capot des boîtiers.
 8. **Port DamenCNC** pour des barres de 2 m : estimé à 126 €, non publié. **Demander un devis de port** avant de commander.
 9. **Chaîne porte-câbles.** Chiffrée en 24×60 au lieu de 25×50 : vérifier les embouts face aux supports acier. Le guide officiel monte la chaîne Y en **1900 mm** (1500 + 400), et non 1800 : un 4e sachet de 1 m est ajouté.
@@ -206,7 +207,7 @@ Revue des plus gros postes de la demi-Fab (≈ 5 790 € à cette date). **Aucun
 15. **Alimentation 48 V :** son potentiomètre monte jusqu'à ~52,8 V. La régler à 46 ou 47 V (le CL57T est donné pour 48 V au plus, et le moteur renvoie de la tension quand il freine). Le lien exact du kit NEMA 23 est dans la liste d'achat depuis le 12 décembre 2026.
 16. ~~**Goussets.**~~ **Réglé :** 14, comme dans le modèle 3D. Les 14 positions sont relevées dans [verifications.md](verifications.md), section 5. La ligne est chiffrée pour 14.
 17. ~~**Profilés 30×60 de 1410 mm.**~~ **Réglé : 11.** Le guide de montage officiel en utilise 11 (6 traverses et 5 longerons), comme le modèle 3D. La nomenclature publiée, qui en compte 9, est en retard sur le guide ([verifications.md](verifications.md), section 9).
-18. **Jauge de raccord des crémaillères (option conseillée).** La BOM prévoit une crémaillère Dold en C45 non trempé, 20×20, comme jauge (27 €). DamenCNC vend le vrai gabarit de raccord Gambini : Q6, 24×24, 250 mm, dents trempées, fait pour aligner deux crémaillères bout à bout (art. 4897, 50 € HT, soit 60 € TTC, lu le 29 novembre 2026). Pour la Fab complète, il s'ajoute à la commande DamenCNC déjà prévue, sans port en plus : environ 33 € de plus que la jauge Dold, pour des raccords plus justes. Pour la demi-Fab, la jauge Dold suffit jusqu'à l'agrandissement.
+18. **Jauge de raccord des crémaillères (option conseillée).** La BOM prévoit une crémaillère Dold en C45 non trempé, 20×20, comme jauge (27 €). DamenCNC vend le vrai gabarit de raccord Gambini : Q6, 24×24, 250 mm, dents trempées, fait pour aligner deux crémaillères bout à bout (art. 4897, 50 € HT, soit 60 € TTC, lu le 29 novembre 2026). Pour la Fab complète, il s'ajoute à la commande DamenCNC déjà prévue, sans port en plus : environ 33 € de plus que la jauge Dold, pour des raccords plus justes. Pour la demi-Fab, la jauge Dold suffit ; à l'agrandissement, les 2 crémaillères Mekanika de 500 mm démontées servent de jauges Q6.
 
 ## Ce que le DIY ne remplace pas
 
@@ -215,4 +216,4 @@ Le kit officiel inclut ce que ce budget ne compte pas :
 - des pièces livrées prêtes à monter : pignon-poulie, crémaillères et profilés appairés ;
 - un montage annoncé à ~25 h, contre plusieurs semaines de sourcing et d'usinage en DIY.
 
-L'économie réelle tourne autour de **6 560 à 7 320 €** (imprévus compris ou non), ou **~8 870 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.
+L'économie réelle tourne autour de **6 580 à 7 340 €** (imprévus compris ou non), ou **~8 890 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.

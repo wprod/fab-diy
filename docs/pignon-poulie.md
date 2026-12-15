@@ -1,6 +1,6 @@
 # Pignon-poulie de l'axe Y : fiche pour l'atelier
 
-> **Décision du 15 décembre 2026 : la pièce d'origine est achetée chez Mekanika** (devis S34566 : 155 € HT pièce, soit 372 € TTC les deux, plus 42 € de port). Mekanika confirme qu'elle est en acier trempé. Le reste de cette fiche (cotes, version v3 sur plan) sert de référence et de solution de secours.
+> **Décision du 15 décembre 2026 : la pièce d'origine est achetée chez Mekanika** (devis S34566 : 155 € HT pièce, soit 372 € TTC les deux). Mekanika confirme qu'elle est en acier trempé. Les 3 entretoises, la vis à épaulement et le ressort viennent aussi de Mekanika ; les roulements 6301 et 6801 restent chez Dold. Le reste de cette fiche (cotes, version v3 sur plan) sert de référence et de solution de secours.
 
 Il en faut **2, identiques**. C'est une pièce spéciale Mekanika (M01685), introuvable toute faite.
 Cette fiche donne les cotes relevées dans le STEP officiel, pour faire fabriquer ou assembler la pièce.

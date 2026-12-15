@@ -10,10 +10,10 @@ Pour un garage où la Fab complète ne tient pas. On ne monte que la moitié ava
 |---|---|---|
 | Au sol, hors tout | **≈ 1,9 × 1,6 m** | ≈ 1,9 × 3,15 m |
 | Zone de travail | ≈ 1330 × **1170** mm | 1330 × 2700 mm |
-| Prix TTC estimé, roulettes comprises | **≈ 6 270 €** | ≈ 7 640 € |
+| Prix TTC estimé, roulettes comprises | **≈ 6 210 €** | ≈ 7 620 € |
 | Agrandissement, plus tard | ≈ 1 600 € | — |
 
-Construire en deux fois coûte environ **170 € de plus** que tout faire d'un coup, roulettes mises à part. L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et des deux bouts de crémaillère provisoires (70 €).
+Construire en deux fois coûte environ **130 € de plus** que tout faire d'un coup, roulettes mises à part. L'écart vient surtout d'un second envoi de profilés (≈ 90 €) et de la jauge de raccord Dold (27 €).
 
 La largeur de 1,9 m compte les moteurs Y, qui dépassent d'environ 13 cm de chaque côté (ils ne sont pas dans le modèle 3D ; longueur prise sur la fiche du moteur). Prévoir environ 60 cm libres autour de la machine pour charger une plaque et tourner autour, soit un espace d'environ 2,5 × 2,2 m.
 
@@ -33,7 +33,7 @@ Chiffrage dans [`bom/chiffrage/variantes/demi-fab.csv`](../bom/chiffrage/variant
 
 | Poste | Fab complète | Demi-Fab | Économie |
 |---|---|---|---:|
-| Crémaillères | 2 × 2 m DamenCNC + 2 × 1 m Dold, port 126 € | 2 × 1 m Dold + 2 bouts provisoires de 0,3 à 0,5 m | 740 € |
+| Crémaillères | 2 × 2 m DamenCNC + 2 × 1 m Mekanika, port 126 € ; les 2 × 500 mm Mekanika servent de jauges | 2 × 1 m + 2 × 500 mm Mekanika, plus une jauge Dold | 783 € |
 | Profilés | voir la fiche de coupe plus bas | 2 profilés sur 4 en 30×120, 6 sur 11 en 30×60, 4 sur 6 en 60×60, 4 pieds | 430 € |
 | Cornières, écrous, vis, rondelles | 38 + 50 cornières, 168 + 368 écrous, 4 sachets de vis M6×16 | 20 + 30 cornières, 118 + 232 écrous, 3 sachets | 143 € |
 | Martyr et inserts | 1 panneau, 50 inserts | le même panneau coupé à 1500 mm (le morceau de 1000 mm attend l'agrandissement), 25 inserts | 18 € |
@@ -93,23 +93,17 @@ Par côté, dans le repère du modèle 3D (Y croît vers l'arrière) :
 
 | | Fab complète | Demi-Fab | Après agrandissement |
 |---|---|---|---|
-| De Y = −1403 à −398 | Dold 1 m | **Dold 1 m** | Dold 1 m (gardée) |
-| De Y = −398 à la jonction (105) | barre Gambini de 2 m | **bout provisoire de 0,3 à 0,5 m** | barre Gambini de 2 m |
+| De Y = −1403 à −398 | Mekanika 1 m | **Mekanika 1 m** | Mekanika 1 m (gardée) |
+| De Y = −398 à la jonction (105) | barre Gambini de 2 m | **Mekanika 500 mm** | barre Gambini de 2 m |
 | Au-delà de la jonction | (même barre de 2 m) | — | (même barre de 2 m) |
 
-À l'agrandissement, on retire le bout provisoire et on pose la barre de 2 m : on retombe exactement sur la Fab complète.
+À l'agrandissement, on retire la crémaillère de 500 mm et on pose la barre de 2 m : on retombe exactement sur la Fab complète. Les deux pièces de 500 mm servent alors de jauges de raccord.
 
-**Le bout provisoire** doit avoir la même denture que la Dold, et se visser à la même hauteur. À vérifier sur la fiche avant d'acheter (liste complétée le 13 décembre 2026) :
+**La crémaillère de 500 mm** est la pièce d'origine Mekanika (M00832, devis S34566 du 15 décembre 2026, 85 € HT pièce). Mekanika confirme par mail qu'elle a les mêmes caractéristiques que la crémaillère de 1 m et qu'elle se monte dans son prolongement. Elle remplace le bout provisoire AliExpress prévu jusque-là : même qualité sur toute la course, et plus de fiche produit à chercher.
 
-- module 2, denture droite (pas hélicoïdale) ;
-- section 24 × 24 mm, ligne primitive à 22 mm de la face d'appui ;
-- trous traversants sur le côté, de Ø7 lamés à Ø11, **dont l'axe est à 8 mm du dos** (la face opposée aux dents), comme sur la Dold. C'est la rainure du longeron qui fixe la hauteur des vis : des trous à une autre cote feraient une marche au raccord. L'écartement des trous le long de la barre importe peu, puisqu'elle se visse sur des écrous coulissants ;
-- à défaut de trous conformes : une crémaillère **sans trous et non trempée**, à percer soi-même. Une crémaillère trempée ne se perce pas ;
-- longueur : **502 mm au plus** (il y a 502,7 mm de libre jusqu'au support du capteur arrière). 300 mm suffisent : le pignon ne roule que sur ses 28 premiers centimètres. Une fois la denture mise en phase avec la jauge, le bout peut devoir être raccourci par son extrémité libre.
+**À contrôler au montage :** sa longueur réelle n'est pas communiquée. 80 dents font 502,65 mm, pour 502,7 mm de libre jusqu'au support du capteur arrière : la présenter à blanc avant de serrer. Elle est trempée, donc elle ne se recoupe pas : si elle bute, c'est le support du capteur qu'il faut décaler.
 
-Elle est comptée à 35 € pièce port compris chez AliExpress, sans prix relevé. Il n'existe pas de version de précision de cette longueur chez les vendeurs déjà retenus : DamenCNC ne vend la Gambini Q6 qu'en 2010,6 mm, et Dold n'a pas de Q6 de 500 mm (vérifié le 29 novembre 2026).
-
-**Le compromis :** un bout chinois est moins précis qu'une crémaillère Q6. Les 50 derniers centimètres de course seront un peu moins réguliers tant que la machine n'est pas agrandie. Pour l'éviter, on peut prendre une deuxième crémaillère Dold de 1 m par côté et la faire recouper à 502 mm par un atelier (la pièce est trempée). Elle reviendrait à environ 300 € pièce, au lieu de 35 €, et serait aussi retirée à l'agrandissement.
+**Le raccord** entre la crémaillère de 1 m et celle de 500 mm se règle avec une jauge posée dents dans les dents, à cheval sur le joint. Comme les deux pièces de 500 mm sont montées, la liste garde une jauge à part : la crémaillère Dold en C45 de 502 mm (27 €).
 
 ## Montage : ce qui diffère
 
@@ -144,8 +138,8 @@ Déjà achetés et rangés : 2 rails, 6 goussets, 2 plaques de roulette, le morc
 
 **À faire :**
 
-1. Démonter les supports de capteurs de la jonction et les bouts de crémaillère provisoires.
+1. Démonter les supports de capteurs de la jonction et les crémaillères de 500 mm.
 2. Monter la moitié arrière du châssis, comme au chapitre 1 du guide.
-3. Abouter les rails et poser les barres de 2 m, en alignant la jonction avec une jauge de raccord. C'est le point le plus délicat : prendre son temps. La jauge Dold (M00832) suffit ; le gabarit Gambini Q6 de DamenCNC (60 € TTC, à ajouter à la commande des barres) est plus juste, voir le point 18 de [budget.md](budget.md).
+3. Abouter les rails et poser les barres de 2 m, en alignant la jonction avec une jauge de raccord. C'est le point le plus délicat : prendre son temps. Les crémaillères Mekanika de 500 mm qu'on vient de démonter servent de jauges Q6 ; la jauge Dold reste utilisable.
 4. Remonter les supports de capteurs au bout arrière. Déplacer le chemin de câbles Y entre le pied du milieu et le pied arrière, rallonger la chaîne à 1,9 m et poser son bout fixe comme dans le guide.
 5. Refaire la mise à niveau par le pied du milieu, puis passer la course Y à 2700 mm dans PlanetCNC.
