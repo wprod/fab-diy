@@ -25,7 +25,8 @@ OUT = STEEL / "devis"
 # Boîtier VFD : reporté tant que la Makita sert de broche (bom/chiffrage/lot-K-cablage.csv).
 ASSEMBLIES = ["fab", "fab-cu"]  # + "berceau" pour la variante inclinée (scripts/make_cradle.py)
 QTY = {"Triangulation v6": 14,   # 14 goussets (STEP), la nomenclature en compte 12 ; 0 pour la variante inclinée
-       "Foot Plate 3060 M6 v2": 0}  # remplacées par les plaques de roulette (cad/steel/diy), version retenue
+       "Foot Plate 3060 M6 v2": 0,
+       "Gantry back plate v12": 0}  # remplacée par la plaque « Mekanika + » (cad/steel/diy)  # remplacées par les plaques de roulette (cad/steel/diy), version retenue
 # Reprises après découpe, par début de nom de pièce (relevées dans docs/pieces-acier.md).
 REWORK = {
     "Fab XL - Z_plate": "8 trous Ø5,04 à tarauder M6 (les pointer ou les percer à Ø5, puis tarauder)",
@@ -48,6 +49,10 @@ EXTRA: list[dict] = [
     {"name": "Plaque de roulette", "qty": 6, "kind": "flat", "thickness_mm": 8.0, "flat_size_mm": "73.0 x 73.0",
      "file": STEEL / "diy" / "Plaque_roulette_t8mm_x6.dxf",
      "rework": "4 trous Ø5 à tarauder M6 ; 2 trous Ø6,6 à fraiser à 90° pour des vis M6 à tête fraisée, d'un seul côté"},
+    # Plaque arrière d'origine, logo Mekanika gardé, plus un « + » (scripts/make_gantry_plate.py).
+    {"name": "Gantry back plate +", "qty": 1, "kind": "flat", "thickness_mm": 8.0, "flat_size_mm": "550.0 x 200.0",
+     "file": STEEL / "diy" / "Gantry_back_plate_plus_t8mm_x1.dxf",
+     "rework": "logo et « + » découpés, dessinés tête en bas dans le DXF (tournés de 180°, pas en miroir)"},
 ]
 
 

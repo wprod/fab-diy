@@ -479,7 +479,7 @@ Deux poutres 60×60 de 1530 mm, portant chacune un rail de 1500 mm, serrées ent
 | Article | Qté | Prix TTC | À quoi ça sert |
 |---|---:|---:|---|
 | [Pièce acier S235 découpée laser 10 mm : Gantry_V2_v25_t10mm_x2.dxf](https://www.laserboost.com) | 2 | 88,90 € (estimé) | les 2 flasques du portique ; aucun taraudage |
-| [Pièce acier S235 découpée laser 8 mm : Gantry_back_plate_v12_t8mm_x1.dxf](https://www.laserboost.com) | 1 | 40,56 € (estimé) | plaque arrière du portique |
+| [Pièce acier S235 découpée laser 8 mm : Gantry_back_plate_plus_t8mm_x1.dxf](https://www.laserboost.com) | 1 | 40,56 € (estimé) | plaque arrière du portique |
 
 **Mekanika (pièce d'origine)** : 114,00 €
 
@@ -527,7 +527,7 @@ Dans [`2-portique/documents/`](2-portique/documents/) :
 | Fichier | À qui | Remarque |
 |---|---|---|
 | `Gantry_V2_v25_t10mm_x2.dxf` | découpeur | les 2 flasques, acier de 10 mm. **Aucun taraudage** : le trou de Ø10,2 est le passage de la vis de pivot du bloc pignon |
-| `Gantry_back_plate_v12_t8mm_x1.dxf` | découpeur | plaque arrière de 550 × 200 mm. Elle porte le logo Mekanika découpé, dessiné tête en bas dans le DXF : la retourner au montage pour le lire à l'endroit |
+| `Gantry_back_plate_plus_t8mm_x1.dxf` | découpeur | plaque arrière de 550 × 200 mm. Elle porte le logo Mekanika suivi d'un « + », découpés et dessinés tête en bas dans le DXF : la retourner au montage pour les lire à l'endroit |
 | `liste-decoupe.csv` | découpeur | ces 2 références |
 | `fiche-de-coupe-profiles.csv` | Dold | 2 × 60×60 de 1530 mm, **4 taraudages M6 à chaque bout** |
 

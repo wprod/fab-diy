@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Plaque arrière du portique : le logo d'origine, suivi d'un « + » et d'une ligne de texte.
+"""Plaque arrière du portique : le logo d'origine, suivi d'un « + » (et, au choix, d'une ligne de texte).
 
 Part du DXF officiel (cad/steel/fab/dxf/Gantry_back_plate_v12_t8mm_x1.dxf). Le logo
 Mekanika est gardé tel quel, seulement déplacé. On lui ajoute un « + » dans le même
-trait arrondi, et dessous une ligne en lettres pochoir : chaque lettre fermée (O, P, R...)
-reçoit un pont vertical, pour que son îlot reste attaché à la plaque.
+trait arrondi. Avec un texte en argument, une ligne en lettres pochoir s'ajoute dessous :
+chaque lettre fermée (O, P, R...) reçoit un pont vertical, pour que son îlot reste attaché.
 Dans le DXF officiel, le logo est dessiné tête en bas (tourné de 180°, pas en miroir) : la
 plaque étant symétrique, il suffit de la retourner. Les ajouts suivent la même orientation.
 
 Usage :
-    python3 scripts/make_gantry_plate.py ["STEPPERS · MORE TORQUE"]
+    python3 scripts/make_gantry_plate.py                            # le logo et le « + »
+    python3 scripts/make_gantry_plate.py "STEPPERS · MORE TORQUE"   # avec une ligne dessous
 Sortie : cad/steel/diy/Gantry_back_plate_plus_t8mm_x1.dxf et un aperçu PNG.
 """
 import sys
@@ -86,7 +87,7 @@ def line_of_text(text: str, width: float) -> list:
 
 
 def main() -> None:
-    text = sys.argv[1] if len(sys.argv) > 1 else "STEPPERS · MORE TORQUE"
+    text = sys.argv[1] if len(sys.argv) > 1 else ""
     doc = ezdxf.readfile(SRC)
     msp = doc.modelspace()
     logo = [e for e in msp if (b := bbox.extents([e])).extmin.x > LOGO[0] and b.extmin.y > LOGO[1]
@@ -96,9 +97,9 @@ def main() -> None:
 
     # Tout est d'abord posé dans le sens de lecture, puis tourné de 180° pour le DXF : (x, y) -> (-x, -y).
     total_w = lw + PLUS_GAP + PLUS
-    tag = line_of_text(text, total_w)
-    th = unary_union(tag).bounds[3]
-    top = (lh + LINE_GAP + th) / 2                 # l'ensemble est centré en hauteur sur la plaque
+    tag = line_of_text(text, total_w) if text else []
+    th = unary_union(tag).bounds[3] if tag else 0.0
+    top = (lh + (LINE_GAP + th if tag else 0)) / 2  # l'ensemble est centré en hauteur sur la plaque
     assert top <= FREE, f"trop haut : {2 * top:.0f} mm pour {2 * FREE:.0f} mm de libre"
     x_left = -total_w / 2
     # Dans le sens de lecture, le logo va de x = -extmax à -extmin et monte jusqu'à y = -extmin.
@@ -119,12 +120,12 @@ def main() -> None:
     out = OUT / "Gantry_back_plate_plus_t8mm_x1.dxf"
     doc.saveas(out)
 
-    thin = max(k for k in (1.0, 1.25, 1.5, 1.75, 2.0, 2.5) if all(not p.buffer(-k).is_empty for p in tag))
-    gaps = min(a.distance(b) for i, a in enumerate(added) for b in added[i + 1:])
-    cap = TextPath((0, 0), "H", size=1000, prop=font()).get_extents().height
     print(f"logo et « + » : {total_w:.0f} mm de large ; ensemble : {2 * top:.0f} mm de haut (libre : {2 * FREE:.0f})")
-    print(f"ligne de texte : {th:.1f} mm de haut, trait d'au moins {2 * thin:.1f} mm, {len(tag)} contours")
-    print(f"plus petit écart entre deux contours ajoutés : {gaps:.1f} mm")
+    if tag:
+        thin = max(k for k in (1.0, 1.25, 1.5, 1.75, 2.0, 2.5) if all(not p.buffer(-k).is_empty for p in tag))
+        gaps = min(a.distance(b) for i, a in enumerate(added) for b in added[i + 1:])
+        print(f"ligne de texte : {th:.1f} mm de haut, trait d'au moins {2 * thin:.1f} mm, {len(tag)} contours")
+        print(f"plus petit écart entre deux contours ajoutés : {gaps:.1f} mm")
 
     fig, axes = plt.subplots(2, 1, figsize=(12, 9.6))
     views = ((axes[0], -1, "Dans le sens de lecture"), (axes[1], 1, "Tel que dans le DXF (tête en bas, comme le logo d'origine)"))
