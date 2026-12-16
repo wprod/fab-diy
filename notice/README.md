@@ -527,7 +527,7 @@ Dans [`2-portique/documents/`](2-portique/documents/) :
 | Fichier | À qui | Remarque |
 |---|---|---|
 | `Gantry_V2_v25_t10mm_x2.dxf` | découpeur | les 2 flasques, acier de 10 mm. **Aucun taraudage** : le trou de Ø10,2 est le passage de la vis de pivot du bloc pignon |
-| `Gantry_back_plate_v12_t8mm_x1.dxf` | découpeur | plaque arrière de 550 × 200 mm. Elle porte le logo Mekanika découpé, vu en miroir dans le DXF |
+| `Gantry_back_plate_v12_t8mm_x1.dxf` | découpeur | plaque arrière de 550 × 200 mm. Elle porte le logo Mekanika découpé, dessiné tête en bas dans le DXF : la retourner au montage pour le lire à l'endroit |
 | `liste-decoupe.csv` | découpeur | ces 2 références |
 | `fiche-de-coupe-profiles.csv` | Dold | 2 × 60×60 de 1530 mm, **4 taraudages M6 à chaque bout** |
 

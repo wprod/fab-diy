@@ -4,7 +4,7 @@ Fab_XL_X_Bearing_Z_v1_t8mm_x1.dxf,Fab XL - X_Bearing Z v1,acier S235,8,1,plaque 
 Fab_XL_X_Bearing_blocks_nuts_v10_t8mm_x1.dxf,Fab XL - X_Bearing blocks & nuts v10,acier S235,8,1,plaque (DXF),178.0 x 240.0,"4 × Ø5,5 ; 26 × Ø6,5",
 Fab_XL_X_Motor_Z_v1_t8mm_x1.dxf,Fab XL - X_Motor Z v1,acier S235,8,1,plaque (DXF),160.0 x 73.0,"4 × Ø4,5 ; 4 × Ø5,5 ; 2 × Ø6,5",
 Fab_XL_Z_plate_v4_t8mm_x1.dxf,Fab XL - Z_plate v4,acier S235,8,1,plaque (DXF),160.0 x 190.0,"8 × Ø5 ; 12 × Ø5,5","8 trous Ø5,04 à tarauder M6 (les pointer ou les percer à Ø5, puis tarauder)"
-Gantry_back_plate_v12_t8mm_x1.dxf,Gantry back plate v12,acier S235,8,1,plaque (DXF),550.0 x 200.0,"10 × Ø6,5","logo découpé, vu en miroir dans le DXF"
+Gantry_back_plate_v12_t8mm_x1.dxf,Gantry back plate v12,acier S235,8,1,plaque (DXF),550.0 x 200.0,"10 × Ø6,5","logo découpé, dessiné tête en bas dans le DXF (tourné de 180°, pas en miroir)"
 Limit_switches_support_02_v15_t8mm_x4.dxf,Limit switches support 02 v15,acier S235,8,4,plaque (DXF),80.0 x 120.0,"4 × Ø6,5",
 Nut_Offset_bracket_v2_t8mm_x2.dxf,Nut Offset bracket v2,acier S235,8,2,plaque (DXF),52.0 x 40.0,"4 × Ø6,5",
 Plaque_roulette_t8mm_x6.dxf,Plaque de roulette,acier S235,8,6,plaque (DXF),73.0 x 73.0,"4 × Ø5 ; 2 × Ø6,6","4 trous Ø5 à tarauder M6 ; 2 trous Ø6,6 à fraiser à 90° pour des vis M6 à tête fraisée, d'un seul côté"

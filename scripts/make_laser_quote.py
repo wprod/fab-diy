@@ -34,7 +34,7 @@ REWORK = {
     "Gantry_V2": "aucun taraudage : le trou Ø10,2 est un trou de passage (vis à épaulement Ø10)",
     "Rack & Pinion drive plate": "aucun taraudage : les 4 trous Ø4,3 sont des passages M4, à pointer puis percer ; découper 2 pièces identiques (une se retourne)",
     "Foot Plate 3060": "2 lamages Ø11 × 6 mm côté pied réglable ; trou central Ø10,3 à tarauder M12",
-    "Gantry back plate": "logo découpé, vu en miroir dans le DXF",
+    "Gantry back plate": "logo découpé, dessiné tête en bas dans le DXF (tourné de 180°, pas en miroir)",
     # Les 8 trous Ø9 logent les têtes des vis M5 de la plaque Z ; il n'y a pas d'alésage central.
     "Spindle plate": "aucune reprise par le découpeur (les trous du support de la fraiseuse seront percés à la main)",
     # Trous Ø4,22 = perçage d'un écrou à sertir M3 : 4 pour les vis du capot, 2 sur une paroi (relevé sur le STEP).
