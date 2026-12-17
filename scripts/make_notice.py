@@ -380,11 +380,20 @@ def write_documents(section: str) -> list[str]:
 
 def write_whole_orders() -> None:
     """Folder with what is needed to order the whole machine at once."""
+    pdf = WHOLE / "pieces-acier.pdf"
+    old_pdf = pdf.read_bytes() if pdf.exists() else None
     if WHOLE.exists():
         shutil.rmtree(WHOLE)
     WHOLE.mkdir(parents=True)
     shutil.copy2(LASER_ZIP, WHOLE / LASER_ZIP.name)
     shutil.copy2(LASER_LIST, WHOLE / LASER_LIST.name)
+    try:  # une page par pièce ; sans les bibliothèques de dessin, on garde le PDF déjà là
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import make_parts_pdf
+        make_parts_pdf.main()
+    except ImportError:
+        if old_pdf:
+            pdf.write_bytes(old_pdf)
     # The message to the laser cutter is the quoted block of docs/devis-decoupe.md.
     quote = [line[2:] if line.startswith("> ") else "" for line in QUOTE_DOC.read_text().splitlines()
              if line.startswith(">")]
