@@ -2,7 +2,7 @@
 
 Tout ce qui pouvait être vérifié dans les fichiers officiels l'a été. Ce qui reste se fait pièces en main, ou auprès des fournisseurs.
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 6 210 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes**, la moitié avant de la machine (1,9 × 1,6 m au sol, ≈ 6 460 € TTC), agrandissable plus tard. Une [variante inclinée](demi-fab-inclinee.md) a été étudiée puis écartée. Ce plan est écrit pour la version à plat :
 
 - **notice de montage et d'achat :** [`notice/`](../notice/README.md), section par section, en commençant par le chariot monté en lot pilote. Elle reprend ce plan dans l'ordre du montage, avec les fichiers à joindre à chaque commande ;
 - **listes de commande :** [`bom/variantes/demi-fab/commandes/`](../bom/variantes/demi-fab/commandes/README.md). Celles de [`bom/commandes/`](../bom/commandes/README.md) (Fab complète) et de la variante inclinée ne sont pas à utiliser ;
@@ -66,7 +66,7 @@ On peut acheter au fur et à mesure du montage. Les commandes sont réparties pa
 |---|---|---:|---|
 | 1. Châssis | profilés et cornières (Dold, aluprofile-express.de), tout l'acier découpé, visserie, roulettes et chaînes porte-câbles (Motedis.fr, TME) | ≈ 2 120 € | monter le châssis, le mettre d'équerre et sur roulettes ; préparer les plaques (taraudages) |
 | 2. Axes | rails et patins (Sorotec), pignon-poulie, crémaillères et vis à billes X d'origine (Mekanika), pièces mécaniques (Dold Mechatronik), vis à billes Z (AliExpress), poulies moteur (Z24.de) | ≈ 2 300 € | poser les rails, monter le portique et l'axe Z : tout doit glisser à la main, sans point dur |
-| 3. Électronique | moteurs (StepperOnline), carte et licence PlanetCNC, alimentations, câbles, capteurs, arrêt d'urgence, et les petites commandes de l'étape 3 | ≈ 1 680 € | faire bouger la machine, régler la prise d'origine et l'équerrage, dessiner au feutre fixé à la place de la Makita |
+| 3. Électronique | moteurs (StepperOnline), carte et licence PlanetCNC, alimentations, câbles, capteurs, arrêt d'urgence, et les petites commandes de l'étape 3 | ≈ 1 930 € | faire bouger la machine, régler la prise d'origine et l'équerrage, dessiner au feutre fixé à la place de la Makita |
 | 4. Usinage | martyr MDF et inserts, palpeur | ≈ 100 € | premières découpes |
 
 - **Monter seulement X, Y et l'électronique d'abord n'étale presque rien :** ensemble, c'est 95 % du budget. Les pièces mécaniques de l'axe Z viennent des mêmes fournisseurs que celles de X et Y, et coûtent peu : autant les prendre avec.

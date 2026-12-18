@@ -26,18 +26,18 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 
 ## Total
 
-**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 6 210 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 408 €, roulettes comprises, détaillés dans sa page.
+**Version retenue : la [demi-Fab](demi-fab.md) à plat, sur roulettes, ≈ 6 460 € TTC.** Les chiffres ci-dessous sont ceux de la Fab complète : la demi-Fab en retire 1 408 €, roulettes comprises, détaillés dans sa page.
 
 | | Montant TTC |
 |---|---|
-| **Total chiffré, port compris** | **≈ 7 620 €** |
-| dont prix lus sur la page produit | 5 412 € (71 %) |
-| dont estimations | 2 204 € (acier découpé, sécurité électrique, articles AliExpress, port) |
+| **Total chiffré, port compris** | **≈ 7 870 €** |
+| dont prix lus sur la page produit | 5 412 € (69 %) |
+| dont estimations | 2 459 € (acier découpé, sécurité électrique, articles AliExpress, port) |
 | Avec 10 % d'imprévus (outillage, oublis) | ≈ 8 400 € |
 | Variante économique (voir plus bas) | ≈ 6 090 € |
-| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 6 210 € (+ ≈ 1 600 € pour l'agrandir) |
-| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 610 € |
-| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 7 850 € (boîtier VFD compris) |
+| [Demi-Fab](demi-fab.md) : moitié avant, 1330 × 1170 mm, sur roulettes, agrandissable | ≈ 6 460 € (+ ≈ 1 600 € pour l'agrandir) |
+| [Demi-Fab inclinée](demi-fab-inclinee.md) (variante écartée) : la même, sans pieds, à 70° sur un berceau | ≈ 6 860 € |
+| Avec le kit broche 2,2 kW + VFD au lieu de la Makita | ≈ 8 100 € (boîtier VFD compris) |
 | **Kit officiel Mekanika**, « Pack Fab dès 12 463 € HT » | ≈ 14 960 € TTC |
 
 **Ce qui a changé depuis le premier chiffrage (~7 530 €) :**
@@ -62,6 +62,7 @@ Pour tout recalculer : `python3 scripts/price_bom.py`. Pour un chiffrage belge :
 | Pignon-poulie d'origine Mekanika en acier trempé au lieu de la v3 (lot Q, devis reçu : 372 € + 42 € de port) | ≈ −46 € |
 | Poulies moteur livrées finies par Z24.de, port compris (lot R, prix à vérifier au panier) | ≈ +41 € |
 | Crémaillères, vis à billes X et petites pièces du pignon achetées chez Mekanika (lot Q complété, devis reçu) : crémaillères de 1 m à 150 € au lieu de 296 €, port Mekanika porté de 42 à 91 € | ≈ −20 € (−63 € sur la demi-Fab) |
+| Alimentation 72 V 1500 W vendue en Europe (Ampul, marquée CE) au lieu du générique AliExpress, port compris (lot S, prix relevé par recherche web) | ≈ +255 € |
 
 ## Matériel déjà possédé
 
@@ -149,7 +150,8 @@ La revue finale a trouvé que la nomenclature n'avait **aucune coupure de puissa
 - Sorotec : 897 € (rails, patins, paliers, port compris).
 - DamenCNC : ~810 € (2 crémaillères de 2 m, port compris).
 - Découpe laser : ~590 € (acier, plaques de pied et port estimé ; ≈ 590 € aussi pour la demi-Fab, avec les plaques de roulette).
-- AliExpress : ~430 €.
+- AliExpress : ~350 €.
+- Ampul : ~335 € (alimentation 72 V 1500 W, port estimé compris).
 - StepperOnline : 451 € (4 kits en boucle fermée, câbles codeur longs, port des kits compris).
 - PlanetCNC : 240 € (carte Mk3/4, licence, port).
 - Motedis : 265 € (visserie sur motedis.fr, chaînes porte-câbles et pieds).
@@ -216,4 +218,4 @@ Le kit officiel inclut ce que ce budget ne compte pas :
 - des pièces livrées prêtes à monter : pignon-poulie, crémaillères et profilés appairés ;
 - un montage annoncé à ~25 h, contre plusieurs semaines de sourcing et d'usinage en DIY.
 
-L'économie réelle tourne autour de **6 580 à 7 340 €** (imprévus compris ou non), ou **~8 890 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.
+L'économie réelle tourne autour de **6 330 à 7 090 €** (imprévus compris ou non), ou **~8 890 €** en variante économique. Avec la Makita, la machine n'est pas tout à fait équivalente : compter ~145 € de plus pour la broche 2,2 kW.

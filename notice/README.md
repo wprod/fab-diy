@@ -23,11 +23,11 @@ Chaque section donne :
 | [2. Le portique (axe X)](#2-le-portique-axe-x) | 867,62 € |
 | [3. Le châssis sur roulettes](#3-le-châssis-sur-roulettes) | 1 315,81 € |
 | [4. Le portique sur le châssis et l'axe Y](#4-le-portique-sur-le-châssis-et-laxe-y) | 1 612,45 € |
-| [5. Le boîtier de commande](#5-le-boîtier-de-commande) | 645,28 € |
+| [5. Le boîtier de commande](#5-le-boîtier-de-commande) | 885,06 € |
 | [6. Les câbles et les chaînes](#6-les-câbles-et-les-chaînes) | 440,43 € |
 | [7. La mise en route et le martyr](#7-la-mise-en-route-et-le-martyr) | 119,79 € |
-| Frais de port, toutes commandes | 463,20 € |
-| **Total de la demi-Fab** | **6 208,45 €** |
+| Frais de port, toutes commandes | 478,20 € |
+| **Total de la demi-Fab** | **6 463,23 €** |
 <!-- /synthese -->
 
 Les sachets de visserie sont comptés dans la première section qui s'en sert : la section 1 paraît donc plus chère qu'un chariot seul, et les suivantes moins.
@@ -55,9 +55,10 @@ La liste d'achat d'origine est groupée **par fournisseur** : chacun est command
 | Découpe laser en ligne (Laserboost / Fractory / Xometry) - devis à faire | 44,63 € | estimé | 1 | 541,31 € |
 | Sorotec | 30,40 € | lu | 1 | 866,67 € |
 | AliExpress (vendeur entrepôt UE si dispo) | 19,83 € | estimé | 1 | 23,80 € |
+| Ampul (ampul.eu) | 15,00 € | estimé | 5 | 320,50 € |
 | PlanetCNC (planet-cnc.com) | 14,88 € | estimé | 1b | 225,60 € |
 | Z24.de | 12,10 € | estimé | 4 | 88,03 € |
-| AliExpress | 9,92 € | estimé | 1 | 258,93 € |
+| AliExpress | 9,92 € | estimé | 1 | 178,21 € |
 | JLCPCB | 7,93 € | estimé | 5 | 2,28 € |
 | Bits and Parts (bitsandparts.nl) | 7,88 € | estimé | 4 | 11,31 € |
 | TME (tme.eu/fr, Pologne, UE) | 7,08 € | lu | 1 | 125,34 € |
@@ -831,6 +832,12 @@ Le boîtier d'origine, avec quatre changements : drivers en boucle fermée, alim
 ### À acheter
 
 <!-- achats:5-boitier -->
+**Ampul (ampul.eu)** : 320,50 €
+
+| Article | Qté | Prix TTC | À quoi ça sert |
+|---|---:|---:|---|
+| [Alimentation à découpage industrielle Ampul 72 V 20,8 A 1500 W, entrée 190–265 V, refroidie par ventilateur, marquée CE](https://ampul.eu/en/switched-power-supply/5872-power-supply-72v-208a-1500w) | 1 | 320,50 € (estimé) | nom dans la nomenclature Mekanika : SMPS 1500W 72V 20A (CNC Fab) |
+
 **Reichelt / RS / Conrad** : 150,00 €
 
 | Article | Qté | Prix TTC | À quoi ça sert |
@@ -840,22 +847,6 @@ Le boîtier d'origine, avec quatre changements : drivers en boucle fermée, alim
 | Bouton poussoir Ø22 Schneider Harmony XB5, vert, 1 NO | 1 | 12,00 € (estimé) | nom dans la nomenclature Mekanika : Bouton marche vert 1 NO (réarmement du contacteur) |
 | Rail DIN 35×7,5 mm perforé, 30 cm | 1 | 5,00 € (estimé) | nom dans la nomenclature Mekanika : Rail DIN 35 mm (contacteur et relais) |
 | Relais de puissance modulaire rail DIN 25 A, bobine 24 V CC (ex. Finder 22.32 24 V), 2 NO | 1 | 38,00 € (estimé) | nom dans la nomenclature Mekanika : Relais de puissance 25 A pour la Makita |
-
-**AliExpress** : 120,49 €
-
-| Article | Qté | Prix TTC | À quoi ça sert |
-|---|---:|---:|---|
-| [Module relais 5 V 1 canal (SRD-05VDC, optocouplé)](https://www.aliexpress.com/w/wholesale-5v-relay-module-1-channel.html) | 1 | 1,49 € (estimé) | nom dans la nomenclature Mekanika : 5V Relay Module, 1 Channel |
-| [Alimentation à découpage 72 V 1500 W (20–25 A), entrée 110/220 V, sortie ajustable](https://www.aliexpress.com/w/wholesale-72v-1500w-power-supply.html) | 1 | 80,72 € (estimé) | nom dans la nomenclature Mekanika : SMPS 1500W 72V 20A (CNC Fab) |
-| [Prolongateur RJ45 mâle/femelle de façade 50 cm](https://www.aliexpress.com/w/wholesale-rj45-panel-mount-extension-cable.html) | 1 | 3,47 € (estimé) | nom dans la nomenclature Mekanika : Ethernet RJ45 female 50cm, panel mount |
-| [Connecteur aviation GX12 2 broches, embase mâle + fiche femelle](https://www.aliexpress.com/w/wholesale-gx12-aviation-connector.html) | 1 | 2,48 € (estimé) | nom dans la nomenclature Mekanika : GX12 male 2 pins aux 45cm, panel mount (Emergency Button) |
-| [Connecteur aviation GX12 2 broches, embase mâle + fiche femelle](https://www.aliexpress.com/w/wholesale-gx12-aviation-connector.html) | 2 | 4,96 € (estimé) | nom dans la nomenclature Mekanika : GX12 male 2 pins aux 45cm, panel mount (Safety Enclosure) |
-| [Connecteur aviation GX12 3 broches, embase mâle + fiche femelle](https://www.aliexpress.com/w/wholesale-gx12-aviation-connector.html) | 1 | 2,48 € (estimé) | nom dans la nomenclature Mekanika : GX12 male 3 pins aux 45cm, panel mount (Probe) |
-| [Connecteur aviation GX12 5 broches, embase mâle + fiche femelle](https://www.aliexpress.com/w/wholesale-gx12-aviation-connector.html) | 2 | 5,55 € (estimé) | nom dans la nomenclature Mekanika : GX12 male 5 pins output 45cm, panel mount (VFD, Laser) |
-| [Prolongateur HDMI femelle de façade vers micro-HDMI mâle](https://www.aliexpress.com/w/wholesale-hdmi-panel-mount-micro-hdmi.html) | 1 | 4,46 € (estimé) | nom dans la nomenclature Mekanika : HDMI (female) panel mount to micro HDMI (male) |
-| [Prolongateur USB-A mâle/femelle de façade 30 cm](https://www.aliexpress.com/w/wholesale-usb-panel-mount-extension-cable.html) | 2 | 4,96 € (estimé) | nom dans la nomenclature Mekanika : USB-A male to A female panel mount, 30cm |
-| [Prolongateur USB-A mâle/femelle de façade 50 cm](https://www.aliexpress.com/w/wholesale-usb-panel-mount-extension-cable.html) | 1 | 2,98 € (estimé) | nom dans la nomenclature Mekanika : USB-A male to A female panel mount, 50cm, Blue (FAB) |
-| [Toile inox ouverture 0,5 mm, feuille 30×30 cm](https://www.aliexpress.com/w/wholesale-stainless-steel-mesh-sheet-0.5mm.html) | 1 | 6,94 € (estimé) | nom dans la nomenclature Mekanika : Dust Filter Mesh, 13cmx20cmx0.375mm, 0.5mm aperture |
 
 **PlanetCNC (planet-cnc.com)** : 82,80 €
 
@@ -887,6 +878,21 @@ Le boîtier d'origine, avec quatre changements : drivers en boucle fermée, alim
 |---|---:|---:|---|
 | [Pièce acier S235 découpée laser 1,5 mm + pliage : Fab_Control_Unit_Base_v50_Base_t1.5mm_x1.step](https://www.laserboost.com) | 1 | 50,41 € (estimé) | fond du boîtier, tôle pliée |
 | [Pièce acier S235 découpée laser 1,5 mm + pliage : Fab_Control_Unit_Cover_v14_Cover_t1.5mm_x1.step](https://www.laserboost.com) | 1 | 29,15 € (estimé) | capot du boîtier, tôle pliée |
+
+**AliExpress** : 39,77 €
+
+| Article | Qté | Prix TTC | À quoi ça sert |
+|---|---:|---:|---|
+| [Module relais 5 V 1 canal (SRD-05VDC, optocouplé)](https://www.aliexpress.com/w/wholesale-5v-relay-module-1-channel.html) | 1 | 1,49 € (estimé) | nom dans la nomenclature Mekanika : 5V Relay Module, 1 Channel |
+| [Prolongateur RJ45 mâle/femelle de façade 50 cm](https://www.aliexpress.com/w/wholesale-rj45-panel-mount-extension-cable.html) | 1 | 3,47 € (estimé) | nom dans la nomenclature Mekanika : Ethernet RJ45 female 50cm, panel mount |
+| [Connecteur aviation GX12 2 broches, embase mâle + fiche femelle](https://www.aliexpress.com/w/wholesale-gx12-aviation-connector.html) | 1 | 2,48 € (estimé) | nom dans la nomenclature Mekanika : GX12 male 2 pins aux 45cm, panel mount (Emergency Button) |
+| [Connecteur aviation GX12 2 broches, embase mâle + fiche femelle](https://www.aliexpress.com/w/wholesale-gx12-aviation-connector.html) | 2 | 4,96 € (estimé) | nom dans la nomenclature Mekanika : GX12 male 2 pins aux 45cm, panel mount (Safety Enclosure) |
+| [Connecteur aviation GX12 3 broches, embase mâle + fiche femelle](https://www.aliexpress.com/w/wholesale-gx12-aviation-connector.html) | 1 | 2,48 € (estimé) | nom dans la nomenclature Mekanika : GX12 male 3 pins aux 45cm, panel mount (Probe) |
+| [Connecteur aviation GX12 5 broches, embase mâle + fiche femelle](https://www.aliexpress.com/w/wholesale-gx12-aviation-connector.html) | 2 | 5,55 € (estimé) | nom dans la nomenclature Mekanika : GX12 male 5 pins output 45cm, panel mount (VFD, Laser) |
+| [Prolongateur HDMI femelle de façade vers micro-HDMI mâle](https://www.aliexpress.com/w/wholesale-hdmi-panel-mount-micro-hdmi.html) | 1 | 4,46 € (estimé) | nom dans la nomenclature Mekanika : HDMI (female) panel mount to micro HDMI (male) |
+| [Prolongateur USB-A mâle/femelle de façade 30 cm](https://www.aliexpress.com/w/wholesale-usb-panel-mount-extension-cable.html) | 2 | 4,96 € (estimé) | nom dans la nomenclature Mekanika : USB-A male to A female panel mount, 30cm |
+| [Prolongateur USB-A mâle/femelle de façade 50 cm](https://www.aliexpress.com/w/wholesale-usb-panel-mount-extension-cable.html) | 1 | 2,98 € (estimé) | nom dans la nomenclature Mekanika : USB-A male to A female panel mount, 50cm, Blue (FAB) |
+| [Toile inox ouverture 0,5 mm, feuille 30×30 cm](https://www.aliexpress.com/w/wholesale-stainless-steel-mesh-sheet-0.5mm.html) | 1 | 6,94 € (estimé) | nom dans la nomenclature Mekanika : Dust Filter Mesh, 13cmx20cmx0.375mm, 0.5mm aperture |
 
 **Reichelt / achat local** : 35,00 €
 
@@ -951,7 +957,7 @@ Le boîtier d'origine, avec quatre changements : drivers en boucle fermée, alim
 |---|---:|---:|---|
 | [5 PCB 2 couches ≤ 100×100 mm, 1,6 mm, HASL (sans composants)](https://jlcpcb.com/) | 1 | 2,28 € (estimé) | nom dans la nomenclature Mekanika : PCB Custom for CNC Limit Switches |
 
-**Total de la section, hors port : 645,28 €**
+**Total de la section, hors port : 885,06 €**
 <!-- /achats:5-boitier -->
 
 Si l'essai 1 bis a été fait, la carte PlanetCNC, les alimentations 24 V et 48 V et l'optocoupleur sont déjà là.
@@ -1262,7 +1268,7 @@ Deux relectures, le 12 puis le 13 décembre 2026, sur les fichiers de ce dépôt
 - **Le 0 V du 24 V n'était pas relié à la terre,** et le fil qui part vers le bouton d'arrêt d'urgence n'avait pas de fusible.
 - **« Retenir la plaque à la main »** pour essayer la boucle fermée : retiré. Ce moteur pousse plus de 300 kg.
 
-Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 5 830 € le 12 décembre et de 5 774 € avant. Le 14 décembre, le pignon-poulie renforcé (v3, fait sur plan) l'a porté à ≈ 6 280 €. Le 15 décembre, la pièce d'origine achetée chez Mekanika (devis S34566, acier trempé) l'a ramené à ≈ 6 230 €, puis les poulies moteur livrées finies (Z24.de, à la place de la rainure faite par un atelier) l'ont porté à ≈ 6 270 €. Enfin, le devis Mekanika complété (crémaillères de 1 m et de 500 mm, vis à billes X, entretoises, vis à épaulement et ressorts d'origine : 1 105,37 € TTC port compris) l'a ramené à **≈ 6 210 €**.
+Total de la demi-Fab après ces corrections : **≈ 5 950 € TTC**, au lieu de 5 830 € le 12 décembre et de 5 774 € avant. Le 14 décembre, le pignon-poulie renforcé (v3, fait sur plan) l'a porté à ≈ 6 280 €. Le 15 décembre, la pièce d'origine achetée chez Mekanika (devis S34566, acier trempé) l'a ramené à ≈ 6 230 €, puis les poulies moteur livrées finies (Z24.de, à la place de la rainure faite par un atelier) l'ont porté à ≈ 6 270 €. Enfin, le devis Mekanika complété (crémaillères de 1 m et de 500 mm, vis à billes X, entretoises, vis à épaulement et ressorts d'origine : 1 105,37 € TTC port compris) l'a ramené à ≈ 6 210 €. Le 18 décembre, l'alimentation 72 V vendue en Europe (Ampul, à la place du générique AliExpress) l'a porté à **≈ 6 460 €**.
 
 ### Choix faits pendant la relecture, à valider
 

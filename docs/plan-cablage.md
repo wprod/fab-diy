@@ -208,6 +208,6 @@ Ces choix sont dans `bom/chiffrage/lot-K-cablage.csv`. Pour revenir en arrière,
 - **Sortie alarme des drivers : réglé d'après la notice du CL86T** (version 3.0, la seule publiée ; le kit est en 4.1). La sortie ALM est passante en marche normale et s'ouvre en défaut ; ce sens se change par logiciel. D'où le câblage des 4 sorties en série. À relire sur la notice livrée, avec les noms et l'ordre des bornes codeur.
 - **Entrées du PlanetCNC :** niveau actif de IN4 et de E-Stop, et type des sorties OUT1 (peut-elle commander directement le module relais ?).
 - **Sections :** 1,5 mm² pour tout le secteur derrière le fusible de 10 A et pour le 72 V jusqu'aux drivers, 0,25 à 0,5 mm² pour les signaux. Embouts sertis sur tous les fils souples.
-- **Alimentation 72 V :** elle a un sélecteur 110/220 V. Le vérifier sur 220 V avant la première mise sous tension.
+- **Alimentation 72 V :** le modèle retenu (Ampul, entrée 190–265 V) n'a pas de sélecteur de tension. Si tu en montes une autre qui a un sélecteur 110/220 V, le vérifier sur 220 V avant la première mise sous tension. Vérifier aussi ses dimensions et ses trous de fixation sur le fond du boîtier avant de percer.
 - **Alimentation 48 V :** la régler à 46 ou 47 V. Le driver CL57T est donné pour 48 V au plus, et le moteur renvoie de la tension quand il freine.
 - **Capteurs LJ12A3-4 :** ils ne sont pas « noyables ». Leur face doit dépasser du métal qui les porte, sinon ils détectent leur propre support.

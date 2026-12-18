@@ -9,10 +9,11 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Sorotec (Blue Line) | 6 | 867 € | 0 € | [`sorotec-blue-line.csv`](sorotec-blue-line.csv) |
 | StepperOnline (entrepôt DE) | 5 | 511 € | 159 € | [`stepperonline-entrepot-de.csv`](stepperonline-entrepot-de.csv) |
 | Découpe laser en ligne (Laserboost / Fractory / Xometry) - devis à faire | 16 | 475 € | 475 € | [`decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv`](decoupe-laser-en-ligne-laserboost-fractory-xometry-devis-a-f.csv) |
-| AliExpress | 23 | 276 € | 276 € | [`aliexpress.csv`](aliexpress.csv) |
+| Ampul (ampul.eu) | 2 | 336 € | 336 € | [`ampul-ampul-eu.csv`](ampul-ampul-eu.csv) |
 | Reichelt (reichelt.com/be) | 29 | 249 € | 180 € | [`reichelt-reichelt-com-be.csv`](reichelt-reichelt-com-be.csv) |
 | PlanetCNC (planet-cnc.com) | 3 | 240 € | 15 € | [`planetcnc-planet-cnc-com.csv`](planetcnc-planet-cnc-com.csv) |
 | Motedis (motedis.fr) | 31 | 229 € | 17 € | [`motedis-motedis-fr.csv`](motedis-motedis-fr.csv) |
+| AliExpress | 22 | 196 € | 196 € | [`aliexpress.csv`](aliexpress.csv) |
 | Dold Mechatronik | 8 | 162 € | 83 € | [`dold-mechatronik.csv`](dold-mechatronik.csv) |
 | Achat local (bricolage / grossiste électrique) | 9 | 151 € | 151 € | [`achat-local-bricolage-grossiste-electrique.csv`](achat-local-bricolage-grossiste-electrique.csv) |
 | Reichelt / RS / Conrad | 5 | 150 € | 150 € | [`reichelt-rs-conrad.csv`](reichelt-rs-conrad.csv) |
@@ -34,4 +35,4 @@ Générées par `scripts/make_orders.py` à partir de [`fab-diy-bom.csv`](../fab
 | Achat local (quincaillerie) | 1 | 6 € | 6 € | [`achat-local-quincaillerie.csv`](achat-local-quincaillerie.csv) |
 | Reichelt / Kubii | 1 | 6 € | 6 € | [`reichelt-kubii.csv`](reichelt-kubii.csv) |
 | Impression 3D maison (filament PETG) | 2 | 1 € | 1 € | [`impression-3d-maison-filament-petg.csv`](impression-3d-maison-filament-petg.csv) |
-| **Total** | | **6610 €** | | |
+| **Total** | | **6865 €** | | |
