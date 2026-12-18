@@ -41,15 +41,29 @@ Les plus gros fournisseurs : Dold Mechatronik (≈ 1 290 €), Mekanika (1 105 �
 | Commande | État | Montant |
 |---|---|---:|
 | **Mekanika** : 2 pignons-poulies en acier trempé, crémaillères de 1 m et de 500 mm, vis à billes X, entretoises, vis à épaulement, ressorts | **commandée** (devis S34566) | 1 105,37 € TTC |
-| **Découpe laser** : 44 pièces en 16 références | devis Laserboost LBP1050AYU reçu, **à compléter** | 432,38 € HT, hors port |
+| **Découpe laser** chez Laserboost : les pièces en acier | **commandée** | montant payé à reporter ici |
 | Tout le reste | pas encore commandé | |
 
-**Devis Laserboost, ce qu'il reste à corriger avant de payer :**
-- ajouter les 6 plaques de roulette (`Plaque_roulette_t8mm_x6.dxf`, 8 mm, DD11) ;
-- passer le support de chaîne de 3 à 4 pièces ;
-- lire le port et la TVA à la dernière étape. L'ordre de grandeur attendu est de 700 € TTC livré, à confirmer.
+**À confirmer sur la commande Laserboost :** le dernier devis relu (LBP1050AYU, 432,38 € HT) ne contenait pas les 6 plaques de roulette et ne comptait que 3 supports de chaîne sur 4. Si la commande passée est celle-là, ces 7 pièces sont à commander à part.
 
-Matières retenues sur ce site : DD11 pour le 8 et le 10 mm, DC01 pour les cales de 3 mm, inox 304L pour les 3 tôles pliées (le site ne plie pas l'acier ordinaire). Le devis est valable jusqu'au 16 janvier 2027.
+Matières de ce devis : DD11 pour le 8 et le 10 mm, DC01 pour les cales de 3 mm, inox 304L pour les 3 tôles pliées (le site ne plie pas l'acier ordinaire).
+
+## Ce que ces deux commandes figent
+
+Tout ce qui reste à acheter doit aller avec ces pièces. Les références de la liste d'achat ont été choisies pour ça ; ne pas les remplacer par un modèle « équivalent » sans contrôler la ligne correspondante.
+
+| Pièce déjà commandée | Ce qu'elle impose aux achats suivants |
+|---|---|
+| Plaques d'entraînement et flasques (acier) | moteurs à bride NEMA 34 pour X et Y, vis M6 ; entraxe moteur-pignon de 101,5 mm, donc poulie moteur de **20 dents** et courroie **HTD-5M de 95 dents, largeur 15 mm** |
+| Plaques du chariot (acier) | moteur à bride NEMA 23 pour Z ; rails et patins **HGR20** (patins HGH20CA et HGW20CC) ; support de fraiseuse Ø65 à percer d'après la pièce reçue |
+| Flasques et équerres d'écrou (acier) | paliers de vis à billes **FK12 et FF12**, logements d'écrou **DSG16H** |
+| Goussets et plaques de roulette (acier) | profilés à **rainure de 6** en 30×60 et 60×60, roulettes FM-60 |
+| Fond et capot du boîtier (inox) | intérieur de 380 × 450 mm, 128 mm de haut : alimentation 72 V de 243 × 130 × 78 mm au plus, drivers CL86T à l'emplacement des drivers d'origine, embases XLR Neutrik de façade |
+| Pignons-poulies Mekanika | roulements **6301 et 6801**, vis à épaulement Ø12 (commandée), crémaillère de **module 2** |
+| Crémaillères Mekanika | vis M6 dans les rainures des longerons 30×120 ; jauge de raccord de module 2 |
+| Vis à billes X Mekanika (SFS1620, 1500 mm) | paliers FK12 et FF12, logement DSG16H, accouplement avec un côté de **10 mm** |
+
+**Alimentation Ampul et boîtier :** la fiche Ampul annonce 240 × 125 × 76 mm (relevé par recherche web), pour un emplacement d'origine d'environ 243 × 130 × 78 mm dans le modèle 3D. Elle tient donc à la même place ; ses trous de fixation restent à comparer à ceux du fond, qui se reperce au besoin.
 
 ## Les décisions prises
 
@@ -68,7 +82,7 @@ Matières retenues sur ce site : DD11 pour le 8 et le 10 mm, DC01 pour les cales
 
 ## Ce qu'il reste à vérifier
 
-- **Alimentation Ampul :** son prix (relevé par recherche web) et surtout ses dimensions et ses trous de fixation par rapport au fond du boîtier.
+- **Alimentation Ampul :** son prix (relevé par recherche web) et ses trous de fixation par rapport au fond du boîtier.
 - **Poulies Z24.de :** alésage 14 H7, rainure de 5 mm et flasques, à lire au panier.
 - **Rails Sorotec :** leur confirmation écrite que les rails de 1500 mm se mettent bout à bout.
 - **Crémaillère de 500 mm :** sa longueur réelle, pour 502,7 mm de libre sur la machine.
@@ -79,12 +93,12 @@ Matières retenues sur ce site : DD11 pour le 8 et le 10 mm, DC01 pour les cales
 
 ## Prochaines étapes
 
-1. **Finir le devis de découpe laser** et le comparer à un ou deux ateliers locaux de tôlerie fine.
+1. **Contrôler la commande Laserboost :** les 6 plaques de roulette et le 4ᵉ support de chaîne y sont-ils ?
 2. **Écrire à Sorotec** pour la confirmation sur les rails.
 3. **Commander le support Ø65 de la Makita :** ses cotes décident de deux perçages du chariot.
 4. **Commander les embases XLR et la carte des fins de course** (≈ 60 €).
 5. **Commander les poulies Z24.de.**
-6. **Monter le chariot en lot pilote** dès que l'acier est là : il valide le découpeur, le guidage et la chaîne électronique avant les grosses commandes.
+6. **Monter le chariot en lot pilote** dès que l'acier est là : il valide les pièces découpées, le guidage et la chaîne électronique avant les grosses commandes.
 
 Ensuite, les achats se font en quatre vagues : châssis (≈ 2 120 €), axes (≈ 2 300 €, dont la commande Mekanika déjà passée), électronique (≈ 1 930 €), usinage (≈ 100 €).
 
