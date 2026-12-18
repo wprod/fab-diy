@@ -39,6 +39,7 @@ fab-diy/
 │       ├── diy/             Pièces redessinées : plaques de roulette, pattes de fixation des boîtiers, support de chaîne déplié
 │       └── preview.png      Aperçu de tous les DXF
 ├── docs/
+│   ├── recapitulatif.md     Où en est le projet : machine, budget, commandes, décisions, prochaines étapes
 │   ├── notes-de-montage.md  Ce qui diffère du guide de montage officiel pour cette machine, gabarits à faire
 │   ├── plan-d-action.md     Par où commencer : vérifications, devis, commandes, dans l'ordre
 │   ├── demi-fab.md          Version retenue : la moitié avant (1,9 × 1,6 m), sur roulettes, agrandissable plus tard
